@@ -932,7 +932,7 @@ function bEnd(){
 }
 
 // ---------- オンライン（Firebase） ----------
-const FBCFG={apiKey:"AIzaSyCYvV9zrSarJiPVhkPdU2Bk7958F4UMOcs",authDomain:"geostudy-2f144.firebaseapp.com",databaseURL:"https://geostudy-2f144-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"geostudy-2f144",storageBucket:"geostudy-2f144.firebasestorage.app",messagingSenderId:"30984785033",appId:"1:30984785033:web:13e1adfb39bc1b48e6ca58"};
+const FBCFG={apiKey:"AIzaSyC026k2hTIH9tkYktQMN5pj1sbqULiKJoE",authDomain:"geostudy-d1e09.firebaseapp.com",databaseURL:"https://geostudy-d1e09-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"geostudy-d1e09",storageBucket:"geostudy-d1e09.firebasestorage.app",messagingSenderId:"890754391447",appId:"1:890754391447:web:e7a336211dc0f2f1a1b8d2"};
 let fbP=null,SRV=0;
 const srvNow=()=>Date.now()+SRV;
 function loadScript(src){return new Promise((res,rej)=>{const sc=document.createElement("script");sc.src=src;sc.onload=res;sc.onerror=rej;document.head.append(sc)})}
