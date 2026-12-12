@@ -6,6 +6,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#1b2c47">
 <title>GEO STUDY</title>
+<meta name="description" content="ジオゲッサーの練習用クイズ。国旗・ナンバー・ボラード・標識などを見て、世界地図で国を当てよう。友達と早押し対戦も。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GEO STUDY">
+<meta property="og:title" content="GEO STUDY">
+<meta property="og:description" content="ジオゲッサーの練習用クイズ。国旗・ナンバー・ボラード・標識などを見て、世界地図で国を当てよう。友達と早押し対戦も。">
+<meta property="og:url" content="https://yabex0402.github.io/geostudy/">
+<meta property="og:image" content="https://yabex0402.github.io/geostudy/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
@@ -357,6 +365,7 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
     <button class="back" data-back>← メニュー</button>
     <h1 id="onTitle">フレンドと</h1>
     <div id="onBody"></div>
+    <div class="adslot"></div>
   </div>
 </div>
 <div class="panel" id="bend" hidden>
@@ -380,6 +389,7 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
     <div class="gnav"><button class="sub2" id="gPrev">← まえ</button><span id="gNo"></span><button class="start" id="gNext">つぎ →</button></div>
     <p class="gsrc">参考：GeoGuessrの攻略めも「はじめてのGeoGuessr」（https://geopinning.space/rule/beginner/）をもとに、内容をまとめ直しました。</p>
     <button class="sub2" id="gBack">トップへもどる</button>
+    <div class="adslot"></div>
   </div>
 </div>
 <div class="panel" id="jreg" hidden>
@@ -401,6 +411,7 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
     <div class="dleft" id="dLeftW" hidden><svg id="dLeftMap"></svg><p class="dlnote">黄色が左側通行の国・地域（小さい国は点）。それ以外は右側通行。</p></div>
     <div class="dgrid" id="dGrid"></div>
     <button class="sub2" id="dBack">もどる</button>
+    <div class="adslot"></div>
   </div>
 </div>
 <div class="modal" id="dDetail" hidden>
@@ -428,6 +439,7 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
     <div class="eds">
       <button class="ed" id="goJreg"><span class="en">日本（8地方）<i>10問</i></span><span class="es" id="s-jreg">手がかりから、日本のどの地方かを当てる</span></button>
     </div>
+    <div class="adslot"></div>
   </div>
 </div>
 <div class="panel" id="end" hidden>
@@ -757,28 +769,71 @@ body.home .top::after{content:"";flex:1}
 /* バージョン */
 .ver{position:fixed;right:12px;bottom:8px;font:600 11px Rubik,sans-serif;color:rgba(246,241,228,.55);letter-spacing:.06em;z-index:7;pointer-events:none}
 body:not(.home) .ver{display:none}
-/* 大きい画面ではトップを大きく */
-@media (min-width:1300px) and (min-height:800px){.home-card{zoom:1.2}}
-@media (min-width:1600px) and (min-height:940px){.home-card{zoom:1.38}}
-@media (min-width:1900px) and (min-height:1050px){.home-card{zoom:1.55}}
+/* ===== PCの見た目（スマホは変えない） ===== */
+@media (min-width:900px){
+  /* トップ：全体を小さくして1画面に収める */
+  .home-card{max-width:980px;padding:16px 22px 14px}
+  .logo{width:250px}
+  .hero .lead{font-size:14px}
+  .gban{padding-top:12px;padding-bottom:12px}
+  .hgrid{margin-top:12px;gap:16px}
+  .hbot{gap:16px}
+  .adslot{min-height:80px}
+  /* トップ以外：スマホ型の縦長の枠をやめて、トップと同じ横幅に */
+  body.home .panel:not(#menu){inset:52px 0 0 0;align-items:flex-start;padding-top:18px}
+  .panel:not(#menu)>.pcard{max-width:980px;width:min(96vw,980px);max-height:calc(100dvh - 90px);padding:22px 26px}
+  .panel#end>.pcard,.panel#bend>.pcard,.panel#online>.pcard{max-width:680px}
+  /* シングル：編を3列に、編ごとに色 */
+  #title .eds{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  #title .eds>.ed.daily{grid-column:1/-1}
+  #title .lead{margin-bottom:12px}
+  .ed[data-mode]{position:relative;border-left-width:10px}
+  .ed[data-mode] .en i{background:var(--ec,var(--yel));color:#fff}
+  .ed[data-mode] .bar i{background:var(--ec,var(--yel))}
+  .ed[data-mode="flag"]{--ec:#e8453c;border-left-color:#e8453c}
+  .ed[data-mode="lang"]{--ec:#7a4fc4;border-left-color:#7a4fc4}
+  .ed[data-mode="plate"]{--ec:#1f6fd0;border-left-color:#1f6fd0}
+  .ed[data-mode="bollard"]{--ec:#e07b14;border-left-color:#e07b14}
+  .ed[data-mode="road"]{--ec:#5d6b7c;border-left-color:#5d6b7c}
+  .ed[data-mode="sign"]{--ec:#1f8a4c;border-left-color:#1f8a4c}
+  .ed[data-mode="pole"]{--ec:#8a5a2b;border-left-color:#8a5a2b}
+  .ed[data-mode="domain"]{--ec:#1a9aa0;border-left-color:#1a9aa0}
+  .ed[data-mode="phone"]{--ec:#c2417a;border-left-color:#c2417a}
+  #goJreg{border-left:10px solid #c8102e}
+  /* 資料：国のボタンを多めの列に */
+  .dgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  /* はじめての人へ：読みやすい横幅に */
+  .guide-card .gbody{font-size:15px}
+  /* 結果：数字を大きく、ボタンを横に */
+  #end .stats{max-width:600px;margin-left:auto;margin-right:auto}
+  #end .start,#end .sub2,#bend .start,#bend .sub2{max-width:520px;margin-left:auto;margin-right:auto;display:block}
+  /* クイズ：右の問題の欄を広く、絵を大きく */
+  body:not(.home) #app{grid-template-columns:minmax(0,1fr) 440px}
+  .sheet{width:440px;max-width:440px}
+  body:not(.home) .qbar .ftile{width:300px}
+  body:not(.home) .qbar{justify-content:flex-start;grid-row:3/5}
+}
+@media (min-width:1500px) and (min-height:960px){.home-card{zoom:1.18}.panel:not(#menu)>.pcard{zoom:1.1}}
+@media (min-width:900px) and (max-height:820px){.home-card{zoom:.88}}
+@media (min-width:900px) and (max-height:700px){.home-card{zoom:.78}}
 </style>
-<div class="ver">v1.1.0</div>
+<div class="ver">v1.1.1</div>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-<script src="data.js?v=1.1.0"></script>
-<script src="plates.js?v=1.1.0"></script>
-<script src="plate-draw.js?v=1.1.0"></script>
-<script src="names-out.js?v=1.1.0"></script>
-<script src="flags.js?v=1.1.0"></script>
-<script src="feat.js?v=1.1.0"></script>
-<script src="feat-as.js?v=1.1.0"></script>
-<script src="feat-eu.js?v=1.1.0"></script>
-<script src="feat-am.js?v=1.1.0"></script>
-<script src="feat-oc.js?v=1.1.0"></script>
-<script src="codes.js?v=1.1.0"></script>
-<script src="jpreg.js?v=1.1.0"></script>
-<script src="fx.js?v=1.1.0"></script>
-<script src="app.js?v=1.1.0"></script>
+<script src="data.js?v=1.1.1"></script>
+<script src="plates.js?v=1.1.1"></script>
+<script src="plate-draw.js?v=1.1.1"></script>
+<script src="names-out.js?v=1.1.1"></script>
+<script src="flags.js?v=1.1.1"></script>
+<script src="feat.js?v=1.1.1"></script>
+<script src="feat-as.js?v=1.1.1"></script>
+<script src="feat-eu.js?v=1.1.1"></script>
+<script src="feat-am.js?v=1.1.1"></script>
+<script src="feat-oc.js?v=1.1.1"></script>
+<script src="codes.js?v=1.1.1"></script>
+<script src="jpreg.js?v=1.1.1"></script>
+<script src="fx.js?v=1.1.1"></script>
+<script src="app.js?v=1.1.1"></script>
 </body>
 </html>
