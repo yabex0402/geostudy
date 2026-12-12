@@ -36,7 +36,7 @@ for(const m of FEATM)MODES[m]={name:window.FEAT_ED[m].name,q:window.FEAT_ED[m].q
 
 // 文字・言語編：選んだときだけデータを読み込む
 let LQ=null;
-const LANG_FILES=["chars.js?v=1.1.1"];
+const LANG_FILES=["chars.js?v=1.1.2"];
 function loadLang(){
   if(LQ)return Promise.resolve();
   if(loadLang.p)return loadLang.p;
@@ -333,7 +333,7 @@ function renderQ(q){
   if(mode==="flag"){box.className="qimg";box.innerHTML=`<img class="flag" src="${flagURL(q.a)}" alt="この国旗はどこの国？">`}
   else if(mode==="lang"){box.className="qimg";box.innerHTML=signHTML(q)}
   else if(isFeat(mode)){box.className=q.text?"qimg":"qimg one";box.innerHTML=featHTML(q)}
-  else if(mode==="jreg"){box.className="qimg";box.innerHTML=`<div class="jtile">${escH(q.text)}</div>`}
+  else if(mode==="jreg"){box.className="qimg";box.innerHTML=`<div class="jwrap">${window.jregPic?window.jregPic(+String(q.id).split("|")[1]):""}<div class="jtile">${escH(q.text)}</div></div>`}
   else if(q.v.f==="same"){box.className="qimg one";box.innerHTML=plateBox("前・後ろ 同じ",q.v.r)}
   else{box.className="qimg";box.innerHTML=plateBox("前",q.front)+plateBox("後ろ",q.v.r)}
 }
@@ -580,7 +580,7 @@ $("gNext").onclick=()=>{FX.SFX.tap();if(gI<GUIDE.length-1){gI++;renderGuide()}el
 $("gBack").onclick=()=>{FX.SFX.tap();menu()};
 // ---- 地域編：日本（8地方） ----
 let JT=null;const J={};
-function jLoad(){if(JT)return Promise.resolve(JT);return fetch("japan-pref.json?v=1.1.1").then(r=>r.json()).then(t=>(JT=t))}
+function jLoad(){if(JT)return Promise.resolve(JT);return fetch("japan-pref.json?v=1.1.2").then(r=>r.json()).then(t=>(JT=t))}
 function jStart(){
   FX.SFX.tap();
   jLoad().then(t=>{
@@ -604,7 +604,7 @@ function jShow(){
   const q=J.qs[J.i];J.sel=null;J.done=false;
   d3.selectAll("#jMap .rg").classed("sel",false).classed("right",false).classed("wrong",false);
   $("jNo").textContent=`${J.i+1} / ${J.qs.length}`;$("jScore").textContent=`${J.score}点`;
-  $("jQ").textContent=q[0];$("jRes").hidden=true;$("jGuess").hidden=false;$("jGuess").disabled=true;$("jGuess").textContent="地方をえらんで GUESS";$("jNext").hidden=true;
+  $("jPic").innerHTML=window.jregPic?window.jregPic(window.JREG.q.indexOf(q)):"";$("jQ").textContent=q[0];$("jRes").hidden=true;$("jGuess").hidden=false;$("jGuess").disabled=true;$("jGuess").textContent="地方をえらんで GUESS";$("jNext").hidden=true;
 }
 function jGuess(){
   if(!J.sel||J.done)return;J.done=true;const q=J.qs[J.i],ok=q[1].includes(J.sel);
@@ -614,7 +614,7 @@ function jGuess(){
   $("jScore").textContent=`${J.score}点`;$("jGuess").hidden=true;$("jNext").hidden=false;$("jNext").textContent=J.i+1>=J.qs.length?"結果を見る":"次へ";
 }
 function jNext(){FX.SFX.tap();if(J.i+1<J.qs.length){J.i++;jShow();return}
-  $("jQ").textContent=`結果：${J.score} / ${J.qs.length}`;$("jRes").hidden=false;$("jRes").innerHTML="おつかれさま！もう一度遊ぶと、ちがう問題が出ます。";
+  $("jPic").innerHTML="";$("jQ").textContent=`結果：${J.score} / ${J.qs.length}`;$("jRes").hidden=false;$("jRes").innerHTML="おつかれさま！もう一度遊ぶと、ちがう問題が出ます。";
   $("jNext").hidden=true;$("jGuess").hidden=false;$("jGuess").disabled=false;$("jGuess").textContent="もう一回";J.done=true;J.end=true;addHist("日本（8地方）",`${J.score}/${J.qs.length}`,J.score>=7)}
 $("goJreg").onclick=jStart;
 $("jGuess").onclick=()=>{if(J.end){J.end=false;jStart();return}jGuess()};

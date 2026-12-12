@@ -78,18 +78,21 @@ function dedeen(at=0){
 const SMP={};
 function loadSmp(name){if(SMP[name])return SMP[name];const c=ac();if(!c)return null;
   const s=SMP[name]={};s.p=fetch("se/"+name+".mp3").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,ng)=>c.decodeAudioData(b,ok,ng))).then(buf=>(s.buf=buf)).catch(()=>{s.bad=1});return s}
-function playSmp(name,rate,vol){const c=ac();if(!c)return true;if(muted)return true;const s=loadSmp(name);if(!s||s.bad)return false;
-  const go=buf=>{const src=c.createBufferSource(),g=c.createGain();g.gain.value=vol==null?1:vol;src.buffer=buf;src.playbackRate.value=rate||1;src.connect(g);g.connect(master);src.start()};
-  if(s.buf)go(s.buf);else s.p.then(b=>{if(b)go(b)});return true}
+// at=何秒後に鳴らすか、fb=素材が読めなかったときに代わりに鳴らす合成音
+function playSmp(name,rate,vol,at,fb){const c=ac();if(!c)return true;if(muted)return true;const s=loadSmp(name);if(!s||s.bad)return false;
+  const go=buf=>{const src=c.createBufferSource(),g=c.createGain();g.gain.value=vol==null?1:vol;src.buffer=buf;src.playbackRate.value=rate||1;src.connect(g);g.connect(master);src.start(c.currentTime+(at||0))};
+  if(s.buf)go(s.buf);else{const t0=c.currentTime;s.p.then(b=>{if(b&&c.currentTime-t0<.35)go(b);else if(fb)fb()})}return true}
 addEventListener("pointerdown",()=>{if(ac())["den","dedeen","shot","reload"].forEach(loadSmp)},{once:true,passive:true});
 // 正解の音：銃声（ショットガン）。2連続から「デン」を重ね、1つずつ高く。5連続からは「ででんででん」
 // 1〜4連続：ミ・ファ#・ソ・ラ（den.mp3はミ）。5連続から：ミ・ミ・ミ・ミ・ソ
 const KILL=[0,2,3,5];
+// 銃声を先に大きめに鳴らし、「デン」は少し遅らせて重ねる（同時だと銃声がかき消される）
+const DEN_LAG=.06;
 function hitSound(n){
-  if(!playSmp("shot",1,1))gun(0);
-  if(n>=5){if(!playSmp("dedeen",1,.9))dedeen();return}
+  if(!playSmp("shot",1,1.4,0,()=>gun(0)))gun(0);
+  if(n>=5){if(!playSmp("dedeen",1,.8,DEN_LAG,()=>dedeen(DEN_LAG)))dedeen(DEN_LAG);return}
   const s=KILL[Math.max(1,Math.min(4,n))-1];
-  if(!playSmp("den",Math.pow(2,s/12),.95))den(n);
+  if(!playSmp("den",Math.pow(2,s/12),.8,DEN_LAG,()=>den(n,DEN_LAG)))den(n,DEN_LAG);
 }
 // ガラスが割れる音：高い音の粒をたくさん
 function glass(at=0){noise(.25,{vol:.32,at,from:9000,to:4000,q:1.2,type:"highpass"});
