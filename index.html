@@ -185,6 +185,7 @@ button:disabled{opacity:.45;cursor:default}
     <div><div class="nm" id="rname"></div><div class="drive" id="rdrive"></div></div>
   </div>
   <div class="tip" id="rtip"></div>
+  <div class="trv" id="rtrv"></div>
   <div class="memo" id="rmemo" hidden><b>覚え方</b><span></span></div>
   <div class="yours" id="rsame"></div>
   <div class="yours" id="ryours"></div>
@@ -317,6 +318,7 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
           <button class="av" id="pfIcon" aria-label="アイコンを変える">🌏</button>
           <label class="pfn"><input id="pfName" maxlength="10" placeholder="名前を入力"><small>対戦でもこの名前 ・ アイコンはタップで変更</small></label>
         </div>
+        <div class="pfrow"><button class="pfhome" id="pfHome">🏳 出身国をえらぶ</button><div class="pftt" id="pfTT"></div></div>
         <div class="pst">
           <div><b id="pfRate">—</b><small>正解率</small></div>
           <div><b id="pfPlays">0</b><small>遊んだ回数</small></div>
@@ -351,11 +353,25 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
   <div class="pcard rkcard">
     <h1 class="rkh">全国ランキング</h1>
     <div class="seg rktabs" id="rkTabs"></div>
+    <div class="seg rkmon" id="rkMon"><button data-m="0">今月</button><button data-m="-1">先月</button></div>
     <p class="rknote" id="rkNote"></p>
     <div class="rklist" id="rkList"></div>
     <div class="rkme" id="rkMe"></div>
     <button class="sub2" id="rkClose">とじる</button>
   </div>
+</div>
+<div class="panel" id="awd" hidden>
+  <div class="pcard awcard">
+    <button class="back" id="awBack">← メニュー</button>
+    <h1>称号</h1>
+    <p class="lead" id="awSum"></p>
+    <div class="seg awtabs" id="awTabs"><button data-t="all">すべて</button><button data-t="got">もっている</button><button data-t="no">まだ</button></div>
+    <div class="awwrap"><div class="awgrid" id="awGrid"></div><div class="awdet" id="awDet"></div></div>
+    <div class="adslot"></div>
+  </div>
+</div>
+<div class="modal" id="ctyPick" hidden>
+  <div class="pcard ctycard"><p>出身国をえらぶ</p><input id="ctyQ" class="ctyq" placeholder="国名でさがす"><div class="ctyg" id="ctyGrid"></div><button class="sub2" id="ctyClose">閉じる</button></div>
 </div>
 <div class="modal" id="iconPick" hidden>
   <div class="pcard"><p>アイコンをえらぶ</p><div class="icg" id="icGrid"></div><button class="sub2" id="icClose">閉じる</button></div>
@@ -434,12 +450,14 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
       <button class="ed daily" id="dailyBtn"><span class="en">今日の5問<i>DAILY</i></span><span class="es" id="s-daily"></span></button>
       <div class="edw"><button class="ed" data-mode="flag"><span class="en">国旗編<i>10問</i></span><span class="es" id="s-flag"></span><span class="bar"><i id="b-flag" style="width:0"></i></span></button><button class="rv" id="r-flag" data-mode="flag" hidden></button></div>
       <div class="edw"><button class="ed" data-mode="lang"><span class="en">文字編<i>10問</i></span><span class="es" id="s-lang"></span><span class="es">特別な文字・略語・文字の種類から出題</span><span class="bar"><i id="b-lang" style="width:0"></i></span></button><button class="rv" id="r-lang" data-mode="lang" hidden></button></div>
+      <div class="edw"><button class="ed" data-mode="cap"><span class="en">地域・首都編<i>10問</i></span><span class="es" id="s-cap"></span><span class="es">首都や有名な地域・都市の名前から国を当てる（はじめての人にも）</span><span class="bar"><i id="b-cap" style="width:0"></i></span></button><button class="rv" id="r-cap" data-mode="cap" hidden></button></div>
       <div class="edw"><button class="ed" data-mode="plate"><span class="en">ナンバー編<i>10問</i></span><span class="es" id="s-plate"></span><span class="bar"><i id="b-plate" style="width:0"></i></span></button><button class="rv" id="r-plate" data-mode="plate" hidden></button></div>
     </div>
     <h3 class="oh rgh">詳細編</h3>
     <div class="eds">
       <button class="ed" id="goJreg"><span class="en">日本（8地方）<i>10問</i></span><span class="es" id="s-jreg">手がかりから、日本のどの地方かを当てる</span></button>
     </div>
+    <div class="rset"><span>集めた国をリセット（称号は残ります）</span><select id="rsetEd"></select><button class="sub2" id="rsetBtn">リセット</button></div>
     <div class="adslot"></div>
   </div>
 </div>
@@ -453,7 +471,7 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
       <div class="st"><b id="eNew">0</b><span>新しく集めた国</span></div>
       <div class="st"><b id="eGot">0</b><span>集めた国</span></div>
     </div>
-    <div class="share" id="share" hidden><pre id="shareTxt"></pre><button id="copyBtn">結果をコピー</button></div>
+    <div class="share" id="share" hidden><pre id="shareTxt"></pre><button id="copyBtn">結果をコピー</button><div class="shb"><button id="shX">Xでシェア</button><button id="shLine">LINEで送る</button></div></div>
     <button class="start" id="againBtn">もう一回</button>
     <button class="sub2" id="endRank">🏆 全国ランキングを見る</button>
     <button class="sub2" id="homeBtn">もどる</button>
@@ -793,6 +811,7 @@ body:not(.home) .ver{display:none}
   .ed[data-mode] .bar i{background:var(--ec,var(--yel))}
   .ed[data-mode="flag"]{--ec:#e8453c;border-left-color:#e8453c}
   .ed[data-mode="lang"]{--ec:#7a4fc4;border-left-color:#7a4fc4}
+  .ed[data-mode="cap"]{--ec:#e0559a;border-left-color:#e0559a}
   .ed[data-mode="plate"]{--ec:#1f6fd0;border-left-color:#1f6fd0}
   .ed[data-mode="bollard"]{--ec:#e07b14;border-left-color:#e07b14}
   .ed[data-mode="road"]{--ec:#5d6b7c;border-left-color:#5d6b7c}
@@ -815,6 +834,88 @@ body:not(.home) .ver{display:none}
   body:not(.home) .qbar{justify-content:flex-start;grid-row:3/5}
 }
 @media (min-width:1500px) and (min-height:960px){.home-card{zoom:1.18}.panel:not(#menu)>.pcard{zoom:1.1}}
+/* 初心者はこちら：半分の大きさ */
+.gban{padding:7px 40px 7px 14px;margin-bottom:10px;border-radius:14px}
+.gban .gb1{font-size:10px;padding:1px 8px;margin:0 8px 0 0}
+.gban b{display:inline;font-size:15px}
+.gban .gb2{display:none}
+.gban i{font-size:22px;right:12px}
+/* 出身国・ランキングの追加 */
+.pfrow{display:flex;align-items:center;justify-content:flex-start;gap:6px;flex-wrap:wrap;margin:-2px 0 8px;text-align:left}
+.pfhome{display:inline-flex;align-items:center;gap:6px;font:800 12px "M PLUS Rounded 1c",sans-serif;padding:4px 10px;border-radius:99px;background:#fff;border:2px solid var(--deep);color:var(--navy);cursor:pointer}
+.pfhome img{width:22px;height:15px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px var(--deep)}
+.modal .ctycard{max-width:560px;width:min(94vw,560px);max-height:86dvh;display:flex;flex-direction:column}
+.ctyq{width:100%;padding:8px 12px;border:2px solid var(--deep);border-radius:10px;font:700 15px "M PLUS Rounded 1c",sans-serif;margin-bottom:8px}
+.ctyg{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-bottom:10px}
+.cty{display:flex;align-items:center;gap:6px;padding:6px;border-radius:10px;background:#fff;border:2px solid var(--deep);font:700 12px "M PLUS Rounded 1c",sans-serif;text-align:left;cursor:pointer}
+.cty img{width:26px;height:18px;object-fit:cover;border-radius:2px;flex:none}
+.cty span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cty.on{background:var(--yel)}
+.rkf{width:20px;height:14px;object-fit:cover;border-radius:2px;vertical-align:-2px;margin-right:5px;box-shadow:0 0 0 1px rgba(15,26,44,.4)}
+.rk .rd{font:600 11px Rubik,sans-serif;color:#8a93a3;width:74px;text-align:right}
+.rk.top1{background:linear-gradient(90deg,#fff2b8,transparent)}.rk.top2{background:linear-gradient(90deg,#eef1f5,transparent)}.rk.top3{background:linear-gradient(90deg,#f8e1cf,transparent)}
+.rkmon{margin-top:-4px;grid-template-columns:1fr 1fr}
+.rkcard .rktabs{flex-wrap:wrap}
+.rset{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 4px;font-size:12px;color:#5f6b80;font-weight:700}
+.rset select{flex:1;min-width:140px;padding:6px;border:2px solid var(--deep);border-radius:8px;font:700 13px "M PLUS Rounded 1c",sans-serif}
+.rset .sub2{width:auto;padding:6px 14px;margin:0}
+@media (max-width:899px){.rk .rd{display:none}}
+/* 称号・レベル */
+.pftt{display:flex;align-items:center;justify-content:flex-start;gap:6px;flex-wrap:wrap;flex:1 1 100%}
+.glv{font:900 10px Rubik,sans-serif;background:var(--navy);color:var(--yel);border-radius:6px;padding:1px 5px;margin-right:4px;vertical-align:1px}
+.glv.big{font-size:13px;padding:2px 8px;margin:0}
+.gxp{display:inline-block;width:60px;height:6px;border-radius:9px;background:#e6dfcc;overflow:hidden;border:1.5px solid var(--deep)}
+.gxp i{display:block;height:100%;background:var(--teal,#2fa58c)}
+.gtt{font:900 11px "M PLUS Rounded 1c",sans-serif;background:linear-gradient(90deg,#ffd23f,#ffb03a);color:var(--deep);border:1.5px solid var(--deep);border-radius:99px;padding:0 7px;margin-right:4px;vertical-align:1px;white-space:nowrap}
+.gbd{font-size:13px;margin-right:4px;letter-spacing:1px}
+.gstreak{font:900 12px Rubik,sans-serif;color:var(--red)}
+.pfbtn{font:800 11px "M PLUS Rounded 1c",sans-serif;padding:3px 9px;border-radius:99px;background:#fff;border:2px solid var(--deep);color:var(--navy);cursor:pointer}
+.pfbtn.on{background:var(--yel)}.pfbtn.gg{background:#eaf2ff}
+.gtoast{position:fixed;left:50%;top:70px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--cream);border:3px solid var(--deep);box-shadow:0 5px 0 var(--deep);border-radius:16px;padding:10px 16px;font:900 15px "M PLUS Rounded 1c",sans-serif;color:var(--navy);pointer-events:none;max-width:92vw}
+.gtoast i{font-style:normal;font-size:26px}
+.awtabs{grid-template-columns:repeat(3,1fr)}
+.awwrap{display:grid;gap:12px}
+.awgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.awc{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px 8px;border-radius:14px;background:#efe9da;border:2.5px solid #b9b09a;color:#8a8372;cursor:pointer;text-align:center}
+.awc i{font-style:normal;font-size:28px;filter:grayscale(1);opacity:.45}
+.awc b{font:900 12.5px "M PLUS Rounded 1c",sans-serif}
+.awc small{font-size:10px;opacity:.8}
+.awc.got{background:#fff;border-color:var(--deep);color:var(--navy);box-shadow:0 3px 0 var(--deep)}
+.awc.got i{filter:none;opacity:1}
+.awc.h3{border-style:dashed}.awc.h3.got{background:linear-gradient(160deg,#fff7d1,#ffe38a)}
+.awc.sel{outline:3px solid var(--red);outline-offset:2px}
+.awc em{position:absolute;top:4px;right:6px;font:900 11px Rubik,sans-serif;font-style:normal;color:var(--red)}
+.awc u{position:absolute;top:4px;left:6px;font:900 9px "M PLUS Rounded 1c",sans-serif;text-decoration:none;background:var(--navy);color:var(--yel);border-radius:5px;padding:0 4px}
+.awdet{background:#fff;border:2.5px solid var(--deep);border-radius:14px;padding:12px 14px}
+.awd1{display:flex;gap:12px;align-items:center}.awd1>i{font-style:normal;font-size:42px}
+.awd1 b{font:900 18px "M PLUS Rounded 1c",sans-serif;color:var(--navy)}.awd1 em{font:900 14px Rubik;font-style:normal;color:var(--red)}
+.awd1 p{margin:4px 0 0;font-size:13px;font-weight:700;color:#5f6b80}.awms{font-size:11px!important}
+.awbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.awbtn button{margin:0}
+.awno{margin:0;font-size:13px;color:#8a93a3;font-weight:700;text-align:center}
+@media (min-width:900px){
+  .panel#awd>.pcard{max-width:1080px;width:min(96vw,1080px)}
+  .awwrap{grid-template-columns:minmax(0,1fr) 320px;align-items:start}
+  .awgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));max-height:calc(100dvh - 300px);overflow:auto;padding:4px}
+  .awdet{position:sticky;top:0}
+}
+/* 対戦：ハンデ・国旗 */
+.hpf{width:16px;height:11px;object-fit:cover;border-radius:2px;vertical-align:-1px;margin-right:3px}
+.hcm{font-size:10px;margin-left:2px}
+.blh{display:block!important}.blh .blt{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hcrow{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.hcb{font:800 10.5px "M PLUS Rounded 1c",sans-serif;padding:2px 8px;border-radius:99px;background:#f1ece0;border:1.5px solid #b9b09a;color:#6f6a5c;cursor:pointer}
+.hcb.on{background:#c8f0d8;border-color:var(--deep);color:var(--navy)}
+.hcnone{font-size:11px;color:#8a93a3;font-weight:700}
+.bhint{margin-top:6px;font:900 13px "M PLUS Rounded 1c",sans-serif;color:var(--navy);background:#fff8d6;border:2px solid var(--deep);border-radius:10px;padding:4px 10px;display:inline-flex;align-items:center;gap:6px}
+.bhint img{height:22px;border-radius:2px;box-shadow:0 0 0 1px var(--deep)}
+.qimg{flex-wrap:wrap}
+/* 豆知識・シェア・おしい */
+.trv{margin-top:6px;font-size:12.5px;font-weight:700;color:#5f6b80;line-height:1.5}
+.trv:empty{display:none}
+.shb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.shb button{font:800 13px "M PLUS Rounded 1c",sans-serif;padding:8px;border-radius:10px;border:2px solid var(--deep);background:#fff;color:var(--navy);cursor:pointer}
+#shX{background:#1b1b1b;color:#fff}#shLine{background:#06c755;color:#fff}
+.mark.near{background:#ffb03a}
 /* 日本編の絵 */
 .jwrap{display:flex;flex-direction:column;align-items:center;gap:8px}
 .ftile.jpic{width:min(40vw,170px)}
@@ -871,24 +972,27 @@ body:not(.home) .ver{display:none}
 @media (min-width:900px) and (max-height:820px){.home-card{zoom:.88}}
 @media (min-width:900px) and (max-height:700px){.home-card{zoom:.78}}
 </style>
-<div class="ver">v1.1.2</div>
+<div class="ver">v1.2.0</div>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-<script src="data.js?v=1.1.2"></script>
-<script src="plates.js?v=1.1.2"></script>
-<script src="plate-draw.js?v=1.1.2"></script>
-<script src="names-out.js?v=1.1.2"></script>
-<script src="flags.js?v=1.1.2"></script>
-<script src="feat.js?v=1.1.2"></script>
-<script src="feat-as.js?v=1.1.2"></script>
-<script src="feat-eu.js?v=1.1.2"></script>
-<script src="feat-am.js?v=1.1.2"></script>
-<script src="feat-oc.js?v=1.1.2"></script>
-<script src="codes.js?v=1.1.2"></script>
-<script src="jpreg.js?v=1.1.2"></script>
-<script src="jreg-art.js?v=1.1.2"></script>
-<script src="fx.js?v=1.1.2"></script>
-<script src="app.js?v=1.1.2"></script>
+<script src="data.js?v=1.2.0"></script>
+<script src="plates.js?v=1.2.0"></script>
+<script src="plate-draw.js?v=1.2.0"></script>
+<script src="names-out.js?v=1.2.0"></script>
+<script src="flags.js?v=1.2.0"></script>
+<script src="feat.js?v=1.2.0"></script>
+<script src="feat-as.js?v=1.2.0"></script>
+<script src="feat-eu.js?v=1.2.0"></script>
+<script src="feat-am.js?v=1.2.0"></script>
+<script src="feat-oc.js?v=1.2.0"></script>
+<script src="codes.js?v=1.2.0"></script>
+<script src="jpreg.js?v=1.2.0"></script>
+<script src="jreg-art.js?v=1.2.0"></script>
+<script src="fx.js?v=1.2.0"></script>
+<script src="capitals.js?v=1.2.0"></script>
+<script src="trivia.js?v=1.2.0"></script>
+<script src="app.js?v=1.2.0"></script>
+<script src="gsx.js?v=1.2.0"></script>
 </body>
 </html>

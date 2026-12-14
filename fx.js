@@ -17,6 +17,9 @@ function bus(){
   drive=c.createWaveShaper();const n=1024,cv=new Float32Array(n);for(let i=0;i<n;i++){const x=i/(n-1)*2-1;cv[i]=Math.tanh(x*1.8)}drive.curve=cv;
   drive.connect(comp);comp.connect(master);return drive;
 }
+// 録音した音どうしが重なっても音割れしないように、上限をおさえる（リミッター）
+let lim=null;
+function limiter(){if(lim)return lim;const c=ctx;lim=c.createDynamicsCompressor();lim.threshold.value=-8;lim.knee.value=2;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.12;lim.connect(master);return lim}
 function tone(f,d,{type="square",vol=.2,at=0,slide=0,attack=.004,lp=0,detune=0}={}){
   const c=ac();if(!c||muted)return;const t=c.currentTime+at;
   const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.detune.value=detune;
@@ -80,19 +83,19 @@ function loadSmp(name){if(SMP[name])return SMP[name];const c=ac();if(!c)return n
   const s=SMP[name]={};s.p=fetch("se/"+name+".mp3").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,ng)=>c.decodeAudioData(b,ok,ng))).then(buf=>(s.buf=buf)).catch(()=>{s.bad=1});return s}
 // at=何秒後に鳴らすか、fb=素材が読めなかったときに代わりに鳴らす合成音
 function playSmp(name,rate,vol,at,fb){const c=ac();if(!c)return true;if(muted)return true;const s=loadSmp(name);if(!s||s.bad)return false;
-  const go=buf=>{const src=c.createBufferSource(),g=c.createGain();g.gain.value=vol==null?1:vol;src.buffer=buf;src.playbackRate.value=rate||1;src.connect(g);g.connect(master);src.start(c.currentTime+(at||0))};
+  const go=buf=>{const src=c.createBufferSource(),g=c.createGain();g.gain.value=vol==null?1:vol;src.buffer=buf;src.playbackRate.value=rate||1;src.connect(g);g.connect(limiter());src.start(c.currentTime+(at||0))};
   if(s.buf)go(s.buf);else{const t0=c.currentTime;s.p.then(b=>{if(b&&c.currentTime-t0<.35)go(b);else if(fb)fb()})}return true}
 addEventListener("pointerdown",()=>{if(ac())["den","dedeen","shot","reload"].forEach(loadSmp)},{once:true,passive:true});
 // 正解の音：銃声（ショットガン）。2連続から「デン」を重ね、1つずつ高く。5連続からは「ででんででん」
 // 1〜4連続：ミ・ファ#・ソ・ラ（den.mp3はミ）。5連続から：ミ・ミ・ミ・ミ・ソ
 const KILL=[0,2,3,5];
 // 銃声を先に大きめに鳴らし、「デン」は少し遅らせて重ねる（同時だと銃声がかき消される）
-const DEN_LAG=.06;
+const DEN_LAG=.1;
 function hitSound(n){
-  if(!playSmp("shot",1,1.4,0,()=>gun(0)))gun(0);
-  if(n>=5){if(!playSmp("dedeen",1,.8,DEN_LAG,()=>dedeen(DEN_LAG)))dedeen(DEN_LAG);return}
+  if(!playSmp("shot",1,.9,0,()=>gun(0)))gun(0);
+  if(n>=5){if(!playSmp("dedeen",1,.6,DEN_LAG,()=>dedeen(DEN_LAG)))dedeen(DEN_LAG);return}
   const s=KILL[Math.max(1,Math.min(4,n))-1];
-  if(!playSmp("den",Math.pow(2,s/12),.8,DEN_LAG,()=>den(n,DEN_LAG)))den(n,DEN_LAG);
+  if(!playSmp("den",Math.pow(2,s/12),.6,DEN_LAG,()=>den(n,DEN_LAG)))den(n,DEN_LAG);
 }
 // ガラスが割れる音：高い音の粒をたくさん
 function glass(at=0){noise(.25,{vol:.32,at,from:9000,to:4000,q:1.2,type:"highpass"});
