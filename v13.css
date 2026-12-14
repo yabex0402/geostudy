@@ -1,0 +1,134 @@
+/* v1.3.0 で足した見た目。スタンダードの見た目は index.html の中のまま。
+   index.html の <style> のあとに読みこむ */
+
+/* ---- 上のボタン ---- */
+body.home .top::after{content:none}
+.gbtn{margin-left:auto;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body:not(.home) .hbtn{display:none}
+@media (max-width:420px){body.home .top{gap:5px;padding:7px 8px}body.home .top .icon{padding-left:9px;padding-right:9px;font-size:13px}}
+
+/* 長いページ（10人の部屋など）でカードから中身がはみ出さないように */
+body.home .panel:not(#menu)>.pcard{max-height:none}
+
+/* ---- 息抜きのボタン ---- */
+body .mnu .mb-w{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:auto auto 1fr;gap:12px;align-items:center;background:var(--teal);padding:9px 14px}
+body .mb-w .mi{background:#fff;color:var(--red);margin:0;width:34px;height:34px}body .mb-w b{margin:0;color:#fff;font-size:17px}body .mb-w span{color:#fff;margin:0}
+@media (min-width:900px){body .mnu{grid-template-rows:1fr 1fr auto}}
+
+/* ---- アイコン・バナー ---- */
+.aic{width:1em;height:1em;display:inline-block;vertical-align:-.12em;overflow:visible}
+.av .aic{width:1.25em;height:1.25em;vertical-align:middle}
+.lic{font-style:normal;margin-right:4px;font-size:1.15em}
+.bnr{display:inline-block;max-width:100%;padding:1px 9px;border-radius:6px;border:1.5px solid var(--deep);font-weight:900;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+body .pfn input.bn{padding:4px 10px;border:2px solid var(--deep);border-radius:8px}
+.nm2 .bnr{padding:0 5px;border-width:1px;line-height:1.25}
+.modal .ipcard{width:min(94vw,620px);max-width:620px;max-height:88dvh;display:flex;flex-direction:column}
+.iptabs{grid-template-columns:1fr 1fr;margin:0 0 8px}
+.iphow{margin:0 0 8px;font-size:12.5px;font-weight:800;min-height:1.5em;text-align:left}
+body .ipcard .icg{overflow:auto;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));padding:4px;min-height:200px}
+body .ipcard .icg.bng{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+body .ipcard .icg{align-content:start;grid-auto-rows:min-content}
+body .ipcard .ic{display:grid;place-items:center;padding:4px 2px;min-height:50px;line-height:1.2}
+body .bng .ic{font-size:14px;font-weight:800}
+.ic.lock{filter:grayscale(1);opacity:.42}
+.ic.sel{outline:3px solid var(--red);outline-offset:1px;opacity:1}
+.rws{font:800 11px "M PLUS Rounded 1c",sans-serif;font-style:normal;color:var(--red);margin-left:6px;white-space:nowrap}
+.prec em{font-style:normal;font-weight:900;color:var(--red)}
+.prec .wsb{background:var(--yel);font-weight:900}
+.liven{align-self:center;font-size:12px;font-weight:800;color:#5f6b80}
+
+/* ---- 設定 ---- */
+.setg{display:grid;gap:12px;text-align:left}
+.setg section{background:#fff;border:2px solid var(--deep);border-radius:14px;padding:12px 14px}
+.setg h3.oh{margin:0 0 8px}
+.setn{margin:8px 0 0;font-size:12px;font-weight:700;color:#5f6b80;line-height:1.6;overflow-wrap:anywhere}
+.setrow{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13.5px}
+.setrow>:first-child{flex:1}
+body .setrow .sub2,body .setg .rset .sub2{width:auto;margin:0;padding:6px 16px;white-space:nowrap}
+.setg .rset{margin:0}.setg .rset select{background:#fff;color:var(--navy);min-height:40px}
+.setcard h1{margin-bottom:12px}
+.volw{display:flex;align-items:center;gap:12px}
+.volw input{flex:1;accent-color:var(--red);height:32px}
+.volw b{min-width:58px;text-align:right;font:900 17px Rubik,"M PLUS Rounded 1c",sans-serif}
+.setsel{width:100%;padding:9px;border:2px solid var(--deep);border-radius:10px;background:#fff;color:var(--navy);font:700 15px "M PLUS Rounded 1c",sans-serif}
+.thg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.thc{display:flex;flex-direction:column;gap:3px;text-align:left;padding:0 0 9px;background:#fff;border:2px solid var(--deep);border-radius:12px;overflow:hidden;color:var(--navy)}
+.thc b{padding:4px 11px 0;font-weight:900;font-size:14.5px}.thc small{padding:0 11px;font-size:11.5px;font-weight:700;color:#5f6b80;line-height:1.45}
+.thsw{display:flex;width:100%;height:42px;flex:none;border-bottom:2px solid var(--deep)}.thsw i{flex:1}.thsw i:first-child{flex:2.4}
+.thc.on{outline:3px solid var(--red);outline-offset:2px}
+.thc.lock .thsw{filter:grayscale(.75);opacity:.6}
+@media (min-width:900px){.setg{grid-template-columns:1fr 1fr}.setg .wide{grid-column:1/-1}.thg{grid-template-columns:repeat(5,1fr)}}
+
+/* ---- 利用状況 ---- */
+#usBody{text-align:left}
+.ustb{width:100%;border-collapse:collapse;background:#fff;border:2px solid var(--deep);border-radius:12px;overflow:hidden;font-size:13.5px}
+.ustb th,.ustb td{padding:8px 12px;border-bottom:1.5px dashed rgba(15,26,44,.15);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.ustb th:first-child{text-align:left}.ustb tr:last-child>*{border-bottom:0}.ustb tr:first-child th{font-size:12px;color:#5f6b80}
+.ustb td{font:800 16px Rubik,"M PLUS Rounded 1c",sans-serif}
+.usp{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--deep);border-radius:12px;padding:10px 14px}
+.usp>i{font-style:normal;font-size:34px;line-height:1}.usp b{display:block;font-size:16px}.usp span{font-size:13px;font-weight:700}
+.usnote{font-size:12px;font-weight:700;color:#5f6b80;margin:0 0 8px}
+.usc{display:grid;grid-template-columns:26px 8.5em 1fr auto;gap:8px;align-items:center;font-size:13px;font-weight:700;padding:3px 0}
+.usc img{width:26px;height:18px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px var(--deep)}
+.usc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.usc i{height:10px}.usc u{display:block;height:100%;background:var(--teal);border-radius:0 4px 4px 0}
+
+/* ---- 対戦のモード ---- */
+.lbmd{grid-template-columns:repeat(4,1fr)}.lbmd button{font-size:13px;padding:8px 2px}
+body .note.lbmdn{min-height:0;margin:6px 0 10px;font-size:12.5px;font-weight:700;color:#5f6b80;text-align:left}
+.tmb{min-height:28px;padding:2px 12px;border-radius:99px;border:2px solid var(--deep);font:900 12px "M PLUS Rounded 1c",sans-serif;color:#fff}
+.tmb:disabled{opacity:1}
+.tmb.tm-a{background:#d4342b}.tmb.tm-b{background:#1f64c0}
+.bstreak{text-align:center;font-weight:900;font-size:18px;color:var(--red)}.bstreak:empty{display:none}
+/* 体力バー：5人以上 */
+body .hp.many{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+body .hp.many .pc{padding:3px 5px 4px}body .hp.many .pc .v{font-size:13px}body .hp.many .pc .nm2{font-size:10px}
+body .hp.many .pc.me{order:-1}
+/* 体力バー：チーム */
+body .hp.duo{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+body .hp.duo .pc,body .hp.duo .pc.me{order:0;padding:5px 8px 6px}body .hp.duo .pc .v{font-size:18px}body .hp.duo .pc .nm2{font-size:11px}
+body .pc.tm-a{border-top:6px solid #d4342b}body .pc.tm-b{border-top:6px solid #1f64c0}
+/* レース：1人1本の道 */
+body .hp.lanes{display:grid;grid-template-columns:1fr;gap:3px}
+.lane{display:grid;grid-template-columns:20px minmax(0,8.5em) minmax(40px,1fr) 46px;gap:7px;align-items:center;background:var(--cream);color:var(--navy);border:2px solid var(--deep);border-radius:8px;padding:1px 8px;font-size:12px;font-weight:800;min-height:25px}
+.lane.me{background:#fff0b3}.lane.gone{opacity:.45}
+.lane>b{font:900 14px Rubik,sans-serif}.lane em{font:800 12px Rubik,"M PLUS Rounded 1c",sans-serif;font-style:normal;text-align:right}
+.lnm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ltr{position:relative;height:12px;border-radius:3px;background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,204,51,.9) 6px 14px) 0 50%/100% 2px no-repeat,#47505c}
+.ltr i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--red);transition:width .4s}
+body.racing .rxbar{display:none}
+.goalf{font-size:64px;line-height:1}
+@media (max-width:899px){
+  body .hp.lanes:has(.lane:nth-child(5)){grid-template-columns:1fr 1fr}
+  body .hp.lanes:has(.lane:nth-child(5)) .lane{grid-template-columns:13px minmax(0,1fr) 40px;padding:0 5px;gap:4px;min-height:21px;font-size:11px}
+  body .hp.lanes:has(.lane:nth-child(5)) .ltr{display:none}
+}
+
+/* ================= デザイン（スタンダード以外） ================= */
+/* 案内標識：高速道路の緑の看板。白い内ふち */
+:root[data-theme="sign"]{--navy:#0d3b2a;--navy2:#0b5a39;--deep:#072417;--cream:#f4f8f3;--cream2:#dbe8dc;--land:#d9dfc9;--red:#d9500f;--red2:#ef7a3a;--yel:#ffd400;--teal:#1f7ac2;--got:#1f7ac2;--sea1:#3c7f90;--sea2m:#2a6272;--sea3:#1b4653}
+:root[data-theme="sign"] body.home #app{background:linear-gradient(#0b6b43,#0a5f3b)!important}
+:root[data-theme="sign"] body.home .panel>.pcard{border:5px solid #fff;border-radius:18px;box-shadow:0 0 0 5px #0b6b43,0 0 0 8px var(--deep)}
+:root[data-theme="sign"] .gban{background:#1f64c0;color:#fff}
+/* エアメール：赤と青のしまのふち、角ばった封筒 */
+:root[data-theme="mail"]{--navy:#173a63;--navy2:#1d4e89;--deep:#16365c;--cream:#fcfdff;--cream2:#dfeaf5;--land:#e6e3d0;--red:#cf2438;--red2:#e9596a;--yel:#ffcf5c;--teal:#2481b3;--got:#2481b3;--sea1:#8fc3e2;--sea2m:#6fabd1;--sea3:#5592bc}
+:root[data-theme="mail"] body.home #app{background:#bcd9ee!important}
+:root[data-theme="mail"] body.home .ver{color:#173a63}
+:root[data-theme="mail"] body.home .panel>.pcard{border:12px solid;border-image:repeating-linear-gradient(-45deg,#cf2438 0 14px,#fcfdff 14px 28px,#1d4e89 28px 42px,#fcfdff 42px 56px) 12;border-radius:0;box-shadow:0 8px 22px rgba(22,54,92,.28)}
+:root[data-theme="mail"] :is(.prof,.hist,.mb,.dcard,.gban,.hero,.ed,.dsec){border-radius:6px}
+:root[data-theme="mail"] .gban{background:#2481b3;color:#fff}
+/* 夕焼けドライブ：海にしずむ大きな太陽 */
+:root[data-theme="dusk"]{--navy:#43224a;--navy2:#5a2c58;--deep:#2b1230;--cream:#fff4ea;--cream2:#f6dcc6;--land:#eccdaa;--red:#d94a26;--red2:#f17a55;--yel:#ffb627;--teal:#4d8577;--got:#4d8577;--sea1:#85517c;--sea2m:#643b69;--sea3:#472a52}
+:root[data-theme="dusk"] body.home #app{background:radial-gradient(circle at 50% 74vh,#ffcf6b 0 17vh,transparent calc(17vh + 1px)),linear-gradient(180deg,#4a2545 0,#8d3a55 38vh,#e4704a 74vh,#5b2f5c 74vh,#3a1c40 100vh)!important}
+:root[data-theme="dusk"] .gban{background:#8d3a55;color:#fff}
+/* 地形図：紙の地図。ふちは細く、かげはなし */
+:root[data-theme="topo"]{--navy:#3a3a26;--navy2:#5f6f47;--deep:#51422c;--cream:#fffef8;--cream2:#e7ead4;--land:#f3f1da;--red:#b8412a;--red2:#d56b52;--yel:#efcf5a;--teal:#34809a;--got:#34809a;--sea1:#b9dde9;--sea2m:#a3cfdf;--sea3:#8cc0d4}
+:root[data-theme="topo"] body.home #app{background:#dfe8d0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='260' fill='none' stroke='%23b08d57' stroke-opacity='.5'%3E%3Cpath d='M60 130c0-50 50-88 104-80s96 40 90 86-60 78-112 72S60 180 60 130z'/%3E%3Cpath d='M88 130c0-36 38-62 78-56s66 28 62 62-42 54-80 50-60-20-60-56z'/%3E%3Cpath d='M114 130c0-22 26-40 52-36s40 18 38 40-26 34-50 31-40-13-40-35z' stroke-width='2'/%3E%3Cpath d='M138 130c0-11 13-19 26-17s20 9 19 19-13 16-25 15-20-6-20-17zM0 40c30-6 44-24 48-40M0 220c34-4 60 14 66 40M320 40c-28-2-46-18-50-40M320 220c-30-4-52 14-56 40'/%3E%3C/svg%3E")!important}
+:root[data-theme="topo"] body.home .ver{color:#51422c}
+:root[data-theme="topo"] body.home .panel>.pcard{border-width:2px;border-radius:4px;box-shadow:none}
+:root[data-theme="topo"] :is(.prof,.hist,.mb,.dcard,.gban,.hero,.ed,.dsec,.st,.sub2,.start){border-width:2px;border-radius:6px;box-shadow:none}
+:root[data-theme="topo"] .gban{background:#5f6f47;color:#fff}
+/* 4つに共通：カードの中の字と地図の海 */
+:root[data-theme] .pcard{--ink:var(--navy);--goldd:var(--deep)}
+:root[data-theme] .mapbox{background:radial-gradient(120% 90% at 50% 40%,var(--sea1),var(--sea2m) 60%,var(--sea3))}
+:root[data-theme] .c.wrong{fill:#e8453c}
+:root[data-theme="mail"] .grat,:root[data-theme="topo"] .grat{stroke:rgba(30,60,90,.18)}

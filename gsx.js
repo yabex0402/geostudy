@@ -75,6 +75,10 @@ add("bs5","連勝街道","📈","対戦で5連勝する",2,()=>S.bwMax>=5);
 add("bs20","無敗伝説","🐉","対戦で20連勝する",3,()=>S.bwMax>=20);
 add("q1","電光石火","🌩️","対戦で1秒以内に正解する",1,()=>S.fast<=1);
 add("q05","瞬間移動","🌀","対戦で0.5秒以内に正解する",3,()=>S.fast<=.5);
+// 連勝（誰かと・フレンド。CPUは数えない）
+for(const [n,r,b,f,g,h] of [[5,"5連勝の挑戦者","🔥","なかまうちの強者","🎯",1],[10,"10連勝の覇気","🌪️","部屋の主","🏠",2],[30,"30連勝の怪物","☄️","宿命のライバル","🤝",3]]){
+  add("ws"+n,r,b,`「誰かと」で${n}連勝する`,h,()=>store.ws.rm>=n);add("fs"+n,f,g,`フレンド戦で${n}連勝する`,h,()=>store.ws.fm>=n)}
+add("tester","公認テスター","🧪","製作者にテスターとして登録される",2,()=>!!store.tester);
 // レベル
 add("lv5","かけだし旅人","🌱","レベル5になる",0,()=>lvOf(S.xp)>=5);
 add("lv15","見習い探検家","🧳","レベル15になる",1,()=>lvOf(S.xp)>=15);
@@ -82,6 +86,7 @@ add("lv30","ベテラン探検家","🏕️","レベル30になる",2,()=>lvOf(S
 add("lv50","地球の案内人","🌍","レベル50になる",2,()=>lvOf(S.xp)>=50);
 add("lv100","伝説の旅人","🪐","レベル100になる",3,()=>lvOf(S.xp)>=100);
 // おまけ
+add("app","いつでもGEO","📲","ホーム画面に追加して、アプリにする",0,()=>!!store.installed);
 add("night","夜ふかし地理人","🦉","夜中の2時〜4時に10問遊ぶ",0,()=>S.night>=1);
 add("reset","もう一周","🔄","集めた国をリセットして、もう一度コンプリートする",2,()=>Object.values(MODES).length&&Object.keys(MODES).some(m=>compN(m)>=2));
 const AB=new Map(A.map(a=>[a.id,a]));
@@ -98,13 +103,19 @@ function check(){
   let got=[];
   for(const a of A){const v=a.test();const n=v===true?1:(+v||0);const old=store.aw[a.id]||0;if(n>old){store.aw[a.id]=n;got.push(a)}}
   if(got.length){save();got.slice(0,3).forEach((a,i)=>setTimeout(()=>toast(`称号ゲット！「${a.nm}」`,a.bd),400+i*1600))}
+  if(window.GSX)LOOK.check(); // 新しいデザイン・アイコン・バナー
 }
+const awN=()=>all().filter(x=>x.n).length,awNm=id=>{const a=AB.get(id);return a&&a.nm};
+// トップに出す、連勝のいちばん上のバッジ
+function wsBadge(){const a=[30,10,5].map(n=>AB.get("ws"+n)).find(x=>store.aw[x.id]);return a?`<span class="wsb">${a.bd} ${a.nm}</span>`:""}
+// テスター：Firebaseの testers/あなたのID に true が入っていれば登録ずみ
+async function tester(){try{const {db,uid}=await GS.fb();const v=(await db.ref("testers/"+uid).once("value")).val()===true;if(v&&!store.tester){store.tester=1;save();check();GS.renderProf()}return v}catch(e){return GS.fbErr(e)}}
 // ---- できごと ----
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 function ev(k,o){
   if(k==="ans"){S.ans++;if(o.ok){S.ok++;addXP(10)}else addXP(2);if(o.isNew)S.newC++}
   if(k==="fin"){
-    S.fin++;const perf=o.n>=5&&o.score>=o.n;addXP(15+(perf?20:0));
+    S.fin++;const perf=!o.beg&&o.n>=5&&o.score>=o.n;addXP(15+(perf?20:0));
     if(o.kind==="normal"&&o.n===10&&perf){S.perf++;S.edPerf[o.mode]=(S.edPerf[o.mode]||0)+1;if(o.time>0&&o.time<=40000)S.perfFast++}
     if(o.kind==="jreg"&&perf)S.jPerf++;
     if(o.kind==="daily"){const t=GS.today();if(S.dLast!==t){S.dCur=S.dLast===yday()?S.dCur+1:1;S.dLast=t;S.dMax=Math.max(S.dMax,S.dCur);addXP(25);if(perf)S.dPerf++}}
@@ -117,12 +128,12 @@ function ev(k,o){
 }
 
 // ---- ちいさなお知らせ ----
-function toast(t,ic){const el=document.createElement("div");el.className="gtoast";el.innerHTML=`<i>${escH(ic||"🎉")}</i><span>${escH(t)}</span>`;document.body.append(el);
+function toast(t,ic){const el=document.createElement("div");el.className="gtoast";el.innerHTML=`<i>${escH(ic||"🎉")}</i><span>${escH(t)}</span>`;el.style.top=70+document.querySelectorAll(".gtoast").length*62+"px";document.body.append(el); // 重なるときは下にずらす
   try{FX.SFX.coin?FX.SFX.coin():FX.SFX.tap()}catch(e){}
   el.animate([{transform:"translate(-50%,-30px)",opacity:0},{transform:"translate(-50%,0)",opacity:1,offset:.12},{transform:"translate(-50%,0)",opacity:1,offset:.85},{transform:"translate(-50%,-20px)",opacity:0}],{duration:2600,easing:"ease-out"}).onfinish=()=>el.remove()}
 
 // ---- 見た目（ランキング・対戦に送る） ----
-function look(){const t=store.eq.tt&&find(store.eq.tt);const b=(store.eq.bd||[]).map(find).filter(x=>x&&x.n).map(x=>x.bd).join("");return {tt:t&&t.n?t.nm.slice(0,14):"",bd:b.slice(0,12),lv:lvOf(S.xp)}}
+function look(){const t=store.eq.tt&&find(store.eq.tt);const b=(store.eq.bd||[]).map(find).filter(x=>x&&x.n).map(x=>x.bd).join("");return {tt:t&&t.n?t.nm.slice(0,14):"",bd:b.slice(0,12),lv:lvOf(S.xp),bn:store.bn||"",ws:store.ws.r||0}}
 function rkTitle(r){let h="";if(r.lv)h+=`<span class="glv">Lv${+r.lv|0}</span>`;if(r.tt)h+=`<span class="gtt">${escH(String(r.tt).slice(0,14))}</span>`;if(r.bd)h+=`<span class="gbd">${escH(String(r.bd).slice(0,12))}</span>`;return h}
 
 // ---- プロフィール ----
@@ -131,12 +142,9 @@ function renderProf(){
   const lv=lvOf(S.xp),cur=S.xp-xpFor(lv),need=xpFor(lv+1)-xpFor(lv),L=look();
   const nAw=all().filter(x=>x.n).length,nAll=all().length;
   el.innerHTML=`<span class="glv big">Lv.${lv}</span><span class="gxp"><i style="width:${Math.min(100,cur/need*100)}%"></i></span>${L.tt?`<span class="gtt">${escH(L.tt)}</span>`:""}${L.bd?`<span class="gbd">${escH(L.bd)}</span>`:""}
-    <button class="pfbtn" id="pfAw">🏅 称号 ${nAw}/${nAll}</button>${S.dCur?`<span class="gstreak" title="今日の5問の連続日数">🔥${S.dLast===GS.today()||S.dLast===yday()?S.dCur:0}日</span>`:""}
-    <button class="pfbtn${store.autoSkip?" on":""}" id="pfAuto">解説の自動スキップ ${store.autoSkip?"ON":"OFF"}</button>
-    <button class="pfbtn gg" id="pfG">${gUser?`☁️ ${escH(gUser)}`:"Googleでログイン"}</button>`;
+    <button class="pfbtn" id="pfAw">🏅 称号 ${nAw}/${nAll}</button>${S.dCur?`<span class="gstreak" title="今日の5問の連続日数">🔥${S.dLast===GS.today()||S.dLast===yday()?S.dCur:0}日</span>`:""}`;
+  $("gBtn").textContent=gUser?"☁️ "+gUser:"Googleログイン";$("gBtn").title=gUser?"ログアウトするときに押す":"記録をほかの端末でも使えるようにする";
   $("pfAw").onclick=()=>{FX.SFX.tap();openAw()};
-  $("pfAuto").onclick=()=>{store.autoSkip=!store.autoSkip;save();renderProf()};
-  $("pfG").onclick=()=>{FX.SFX.tap();gLogin()};
 }
 
 // ---- 称号一覧のページ ----
@@ -161,7 +169,7 @@ document.addEventListener("click",e=>{
   const c=e.target.closest&&e.target.closest(".awc");if(c){FX.SFX.tap();awSel=c.dataset.id;renderAw();if(innerWidth<900)$("awDet").scrollIntoView({block:"nearest",behavior:"smooth"})}
   const t=e.target.closest&&e.target.closest("#awTabs button");if(t){awTab=t.dataset.t;renderAw()}
 });
-$("awBack").onclick=()=>GS.menu();
+$("awBack").onclick=()=>GS.menu();$("gBtn").onclick=()=>{FX.SFX.tap();gLogin()};
 
 // ---- 毎月のランキング上位3名（前の月の結果を、月が変わってから受け取る） ----
 async function rankAwards(){
@@ -180,32 +188,46 @@ async function rankAwards(){
 }
 
 // ---- Googleログイン（遊んだ記録をFirebaseに預ける） ----
-let gUser="",syncT=0,loading=false;
+let gUser="",syncT=0,loading=false,cloudOk=false; // cloudOk：預けた記録を読めたか
 const isG=u=>u&&!u.isAnonymous;
-function cloudPut(){if(loading)return;GS.fb().then(({db})=>{const u=firebase.auth().currentUser;if(!isG(u))return;
+function cloudPut(){if(loading||!cloudOk)return;GS.fb().then(({db})=>{const u=firebase.auth().currentUser;if(!isG(u))return;
   db.ref("users/"+u.uid).set({d:JSON.stringify(store),ts:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{})}).catch(()=>{})}
 function saved(){clearTimeout(syncT);if(gUser)syncT=setTimeout(cloudPut,4000)}
 function sync(){if(gUser){clearTimeout(syncT);cloudPut()}}
+// 前の版でこわれた国別の成績を直す（[3]→[3,3]、[5,2,6,3]→[5,2]）
+function fixC(v){if(!Array.isArray(v))return null;const n=v.filter(i=>typeof i==="number"&&i>=0).slice(0,2);if(!n.length)return null;return n.length<2?[n[0],n[0]]:[Math.max(...n),Math.min(...n)]}
+{const c=GS.store.prof&&GS.store.prof.c||{};for(const k of Object.keys(c)){const f=fixC(c[k]);if(f)c[k]=f;else delete c[k]}}
 // 2つの記録をまとめる（多いほう・集めた国は合わせる）
 function merge(a,b){
-  const mx=(x,y)=>{if(typeof x==="number"&&typeof y==="number")return Math.max(x,y);if(Array.isArray(x)&&Array.isArray(y))return [...new Set(x.concat(y).map(v=>typeof v==="object"?JSON.stringify(v):v))].map(v=>{try{return v[0]==="{"?JSON.parse(v):v}catch(e){return v}});
+  const unit=v=>Array.isArray(v)&&v.some(i=>typeof i!=="string"&&(typeof i!=="object"||i===null)); // 数や○×の並び（成績・今日の5問）は混ぜない
+  const mx=(x,y)=>{if(typeof x==="number"&&typeof y==="number")return Math.max(x,y);if(unit(x)||unit(y))return Array.isArray(x)&&x.length>=(y||[]).length?x:y;if(Array.isArray(x)&&Array.isArray(y))return [...new Set(x.concat(y).map(v=>typeof v==="object"?JSON.stringify(v):v))].map(v=>{try{return v[0]==="{"?JSON.parse(v):v}catch(e){return v}});
     if(x&&y&&typeof x==="object"&&typeof y==="object"){const o=Object.assign({},y,x);for(const k of Object.keys(o))if(k in x&&k in y)o[k]=mx(x[k],y[k]);return o}return x!==undefined&&x!==""&&x!==null?x:y};
-  const keep={name:a.name||b.name,icon:a.icon||b.icon,home:a.home||b.home,eq:a.eq&&(a.eq.tt||a.eq.bd.length)?a.eq:b.eq,hist:a.hist||b.hist,miss:a.miss||b.miss,autoSkip:a.autoSkip};
+  const keep={name:a.name||b.name,icon:a.icon||b.icon,home:a.home||b.home,eq:a.eq&&(a.eq.tt||a.eq.bd.length)?a.eq:b.eq||a.eq,hist:a.hist||b.hist,miss:a.miss||b.miss,autoSkip:a.autoSkip,theme:a.theme!==undefined?a.theme:b.theme,bn:a.bn!==undefined?a.bn:b.bn};
   const m=mx(a,b);Object.assign(m,keep);
+  // 国別の成績 [出た数,正解数] は、出た数が多いほうを使う
+  if(m.prof&&m.prof.c){const ca=a.prof&&a.prof.c||{},cb=b.prof&&b.prof.c||{};for(const k of Object.keys(m.prof.c)){const x=fixC(ca[k]),y=fixC(cb[k]);const z=!y||x&&x[0]>=y[0]?x:y;if(z)m.prof.c[k]=z;else delete m.prof.c[k]}}
+  // 最高順位は小さいほう、月間ベストは正解数→タイムの順で良いほう
+  for(const k of Object.keys(m.rec||{})){const r=[a,b].map(s=>s.rec&&s.rec[k]&&s.rec[k].b).filter(Boolean);if(r.length)m.rec[k].b=Math.min(...r)}
+  for(const mo of Object.keys(m.rk2||{}))for(const e of Object.keys(m.rk2[mo])){const x=a.rk2&&a.rk2[mo]&&a.rk2[mo][e],y=b.rk2&&b.rk2[mo]&&b.rk2[mo][e];m.rk2[mo][e]=!y||x&&(x.s>y.s||x.s===y.s&&x.t<=y.t)?x:y}
+  // 連勝は「最後に変わった時刻」が新しいほう、最高は多いほう
+  if(a.ws&&b.ws){const n=(a.ws.t||0)>=(b.ws.t||0)?a.ws:b.ws;m.ws={r:n.r,f:n.f,t:n.t,p:a.ws.p,rm:Math.max(a.ws.rm,b.ws.rm),fm:Math.max(a.ws.fm,b.ws.fm)}}
   // 連続日数は「最後に遊んだ日」が新しいほうを使う
   if(a.sx&&b.sx){const n=(a.sx.dLast||"")>=(b.sx.dLast||"")?a.sx:b.sx;m.sx.dCur=n.dCur;m.sx.dLast=n.dLast;m.sx.fast=Math.min(a.sx.fast??99,b.sx.fast??99)}
   return m;
 }
 async function loadCloud(){
   const {db}=await GS.fb();const u=firebase.auth().currentUser;if(!isG(u))return;
-  loading=true;
+  loading=true;cloudOk=false;
   try{const s=(await db.ref("users/"+u.uid).once("value")).val();
-    if(s&&s.d){const c=JSON.parse(s.d),m=merge(JSON.parse(JSON.stringify(store)),c);for(const k of Object.keys(m))store[k]=m[k]}
-  }catch(e){}
+    if(s&&s.d){const c=JSON.parse(s.d),m=merge(JSON.parse(JSON.stringify(store)),c);
+      // prof と sx はほかの場所でも使っているので、入れ物はそのままで中身だけ入れかえる（かえると、その後の記録が保存されない）
+      for(const k of Object.keys(m)){if((k==="prof"||k==="sx"||k==="ws")&&store[k]){for(const j of Object.keys(store[k]))delete store[k][j];Object.assign(store[k],m[k])}else store[k]=m[k]}}
+    cloudOk=true;
+  }catch(e){console.warn(e);loading=false;return} // 読めなかったときは、預けた記録を上書きしない
   loading=false;save();cloudPut();GS.renderProf();GS.renderTitle();
 }
 async function gLogin(){
-  if(gUser){if(confirm(`Googleアカウント（${gUser}）からログアウトしますか？\nこの端末の記録はそのまま残ります。`)){await firebase.auth().signOut();gUser="";location.reload()}return}
+  if(gUser){if(confirm(`Googleアカウント（${gUser}）からログアウトしますか？\nこの端末の記録はそのまま残ります。`)){await firebase.auth().signOut();gFlag("0");gUser="";location.reload()}return}
   try{
     await GS.fb();const prov=new firebase.auth.GoogleAuthProvider();const cur=firebase.auth().currentUser;
     try{await cur.linkWithPopup(prov)}
@@ -214,15 +236,20 @@ async function gLogin(){
       else throw e;
     }
     const u=firebase.auth().currentUser;gUser=(u.displayName||u.email||"Google").slice(0,16);
-    await loadCloud();toast("Googleでログインしました。記録はどの端末でも続きから遊べます","☁️");
+    gFlag("1");await loadCloud();rankAwards();toast("Googleでログインしました。記録はどの端末でも続きから遊べます","☁️");
   }catch(e){
     const c=e&&e.code||"";
     alert(c==="auth/operation-not-allowed"?"FirebaseでGoogleのログインがオンになっていません。":c==="auth/unauthorized-domain"?"Firebaseの「承認済みドメイン」にこのサイトのドメインを追加してください。":c==="auth/popup-blocked"||c==="auth/web-storage-unsupported"||/disallowed_useragent/.test(String(e&&e.message))?"このブラウザではGoogleのログインが使えません。ChromeやSafariで開いてください（LINEの中のブラウザでは使えません）。":c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"?"ログインをやめました。":"ログインできませんでした（"+c+"）");
   }
 }
-// すでにGoogleでログインしていれば、記録を合わせる
-setTimeout(()=>{GS.fb().then(()=>{const u=firebase.auth().currentUser;if(isG(u)){gUser=(u.displayName||u.email||"Google").slice(0,16);loadCloud()}rankAwards()}).catch(()=>{})},1500);
+// 開いたときにFirebaseへつなぐのは、Googleでログイン中の人と、先月ランキングに参加した人（月に1回の順位の確認）だけ
+// geo-g：1＝Googleでログイン中、0＝していない、なし＝前の版から来た人（1回だけつないで確かめる）
+const gFlag=v=>{try{if(v===undefined)return localStorage.getItem("geo-g");localStorage.setItem("geo-g",v)}catch(e){}return null};
+setTimeout(()=>{
+  const g=gFlag(),cur=GS.mon(0),needG=g==="1"||(g===null&&store.prof&&store.prof.plays>0),needR=store.rkChk!==cur&&!!(store.rk2&&store.rk2[GS.mon(-1)]);
+  if(!needG&&!needR){if(g===null)gFlag("0");if(store.rkChk!==cur){store.rkChk=cur;save()}return}
+  GS.fb().then(async()=>{const u=firebase.auth().currentUser;gFlag(isG(u)?"1":"0");if(isG(u)){gUser=(u.displayName||u.email||"Google").slice(0,16);await loadCloud();if(!store.tester)tester()}rankAwards()}).catch(()=>{})},1500);
 
-window.GSX={ev,look,rkTitle,renderProf,renderTitle:()=>{},sync,saved,toast,lvOf:()=>lvOf(S.xp)};
+window.GSX={awN,awNm,wsBadge,tester,ev,look,rkTitle,renderProf,renderTitle:()=>{},sync,saved,toast,lvOf:()=>lvOf(S.xp)};
 check();renderProf();
 })();

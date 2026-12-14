@@ -40,8 +40,10 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 button:disabled{opacity:.45;cursor:default}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="preload" as="style" href="v13.css?v=1.4.0">
+<script src="look.js?v=1.4.0"></script>
 </head>
-<body class="home">
+<body class="home noad">
 
 <style>
 #app{display:flex;flex-direction:column;height:100dvh;background:radial-gradient(130% 80% at 50% 0%,#14284a 0%,var(--bg) 60%)}
@@ -107,7 +109,7 @@ button:disabled{opacity:.45;cursor:default}
     <img class="tlogo" src="logo.png" alt="GEO STUDY"><div class="t" id="ttl"></div>
     <span class="pill num" id="qno" hidden>1 / 10</span>
     <span class="pill combo num" id="combo" hidden>0 コンボ</span>
-    <button class="icon" id="muteBtn">音 ON</button>
+    <button class="icon hbtn gbtn" id="gBtn">Googleログイン</button><button class="icon hbtn" id="setBtn">設定</button><button class="icon" id="muteBtn">音 ON</button>
   </div>
   <div class="hud" id="hud" hidden><div class="hp" id="hpRow"></div><div class="tbar"><i id="tbar"></i></div><div class="btoast" id="btoast"></div><div class="rxbar" id="rxBar"><button data-e="👍">👍</button><button data-e="😂">😂</button><button data-e="😱">😱</button><button data-e="🔥">🔥</button><button data-e="👏">👏</button><button data-e="😭">😭</button></div><button class="bskip" id="bSkip" hidden>観戦中・結果へ</button></div>
   <div class="qbar" id="qbar" hidden>
@@ -156,7 +158,7 @@ button:disabled{opacity:.45;cursor:default}
     <svg id="map" role="img" aria-label="世界地図"></svg>
     <div class="load" id="load">地図を読み込み中…</div>
     <div class="zbtn"><button id="zin" aria-label="拡大">＋</button><button id="zout" aria-label="縮小">－</button><button id="zreset" aria-label="全体表示" style="font-size:13px">全体</button></div>
-    <div class="guess" id="guessBar" hidden><span id="guessLbl">国をえらんでください</span><button id="guessBtn" disabled>GUESS</button></div>
+    <div class="guess" id="guessBar" hidden><span id="guessLbl">国をえらんでください</span><button class="idk" id="idkBtn" hidden>わからない</button><button id="guessBtn" disabled>GUESS</button></div>
   </div>
 </div>
 
@@ -189,7 +191,7 @@ button:disabled{opacity:.45;cursor:default}
   <div class="memo" id="rmemo" hidden><b>覚え方</b><span></span></div>
   <div class="yours" id="rsame"></div>
   <div class="yours" id="ryours"></div>
-  <button class="go" id="next">次へ</button>
+  <div class="nxrow"><button class="autotg" id="autoTg" hidden>自動スキップ OFF</button><button class="go" id="next">次へ</button></div>
 </div>
 
 <style>
@@ -316,9 +318,10 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
       <div class="prof">
         <div class="phead">
           <button class="av" id="pfIcon" aria-label="アイコンを変える">🌏</button>
-          <label class="pfn"><input id="pfName" maxlength="10" placeholder="名前を入力"><small>対戦でもこの名前 ・ アイコンはタップで変更</small></label>
+          <label class="pfn"><input id="pfName" maxlength="10" placeholder="名前を入力"><small>左の丸を押すと、アイコンとバナーを変えられます</small></label>
+          <button class="pfhome" id="pfHome">🏳 出身国をえらぶ</button>
         </div>
-        <div class="pfrow"><button class="pfhome" id="pfHome">🏳 出身国をえらぶ</button><div class="pftt" id="pfTT"></div></div>
+        <div class="pfrow"><div class="pftt" id="pfTT"></div></div>
         <div class="pst">
           <div><b id="pfRate">—</b><small>正解率</small></div>
           <div><b id="pfPlays">0</b><small>遊んだ回数</small></div>
@@ -336,6 +339,7 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
         <button class="mb t-navy" id="goRand"><i class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke-width="2.4"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke-width="2"/></svg></i><b>誰かと</b><span>オンラインの人と勝負</span></button>
         <button class="mb t-yel" id="goSingle"><i class="mi"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.8" fill="#fff"/></svg></i><b>シングル</b><span>国旗・文字・ナンバー</span></button>
         <button class="mb t-gray" id="goDocs"><i class="mi"><svg viewBox="0 0 24 24"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/></svg></i><b>資料</b><span>国ごとの図鑑</span></button>
+        <button class="mb mb-w" id="goMini"><i class="mi"><svg viewBox="0 0 24 24"><path d="M12 3v3M4 7h16l-4.5 7L12 21l-3.500-7z" fill="currentColor" stroke-width="1.600" stroke-linejoin="round"/></svg></i><b>息抜き</b><span>国の形やカードで遊ぶ、4つのミニゲーム</span></button>
       </div>
       <div class="hbot">
         <button class="dcard" id="hDaily"><span class="dt">今日の5問<i>DAILY</i></span><span class="ds" id="hDailyS"></span></button>
@@ -343,6 +347,7 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
       </div>
     </div>
     <div class="adslot"></div>
+    <div class="hfoot"><button class="pfbtn" id="instBtn" hidden>📲 ホーム画面に追加（アプリにする）</button><button class="pfbtn" id="usBtn">📊 利用状況</button><span class="liven" id="liveN" hidden></span></div>
     <div class="credit">収録：<span id="sTotal"></span>か国・地域（ストリートビュー公式撮影あり）<br>国旗：flag-icons（MIT）／地図：Natural Earth・地球地図日本（国土地理院）／ナンバーの図：自作／解説の参考：Plonk It・GeoHints・GeoPinning（GeoGuessrの攻略めも https://geopinning.space/）</div>
   </div>
 </div>
@@ -374,8 +379,29 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
   <div class="pcard ctycard"><p>出身国をえらぶ</p><input id="ctyQ" class="ctyq" placeholder="国名でさがす"><div class="ctyg" id="ctyGrid"></div><button class="sub2" id="ctyClose">閉じる</button></div>
 </div>
 <div class="modal" id="iconPick" hidden>
-  <div class="pcard"><p>アイコンをえらぶ</p><div class="icg" id="icGrid"></div><button class="sub2" id="icClose">閉じる</button></div>
+  <div class="pcard ipcard"><div class="seg iptabs" id="ipTabs"><button data-t="i">アイコン</button><button data-t="b">バナー（名前の帯）</button></div><p class="iphow" id="ipHow"></p><div class="icg" id="icGrid"></div><button class="sub2" id="icClose">閉じる</button></div>
 </div>
+<div class="panel" id="usage" hidden>
+  <div class="pcard"><button class="back" data-back>← メニュー</button><h1>利用状況</h1><div id="usBody"></div><div class="adslot"></div></div>
+</div>
+<div class="panel" id="setp" hidden>
+  <div class="pcard setcard"><button class="back" data-back>← メニュー</button><h1>設定</h1>
+    <div class="setg">
+      <section><h3 class="oh">音量</h3><div class="volw"><input type="range" id="volR" min="0" max="100" step="5" aria-label="音量"><b id="volN"></b></div><p class="setn">音を消すときは、右上の「音 ON」を押します。</p></section>
+      <section><h3 class="oh">言語</h3><select class="setsel" id="langS" aria-label="言語"><option value="ja">日本語</option><option value="en" disabled>English（準備中）</option></select><p class="setn">画面の項目と国名の翻訳は、これから追加します。</p></section>
+      <section class="wide"><h3 class="oh">デザイン</h3><div class="thg" id="thG"></div></section>
+      <section><h3 class="oh">出身国</h3><div class="setrow"><b id="stHome"></b><button class="sub2" id="stHomeB">えらぶ</button></div></section>
+      <section><h3 class="oh">集めた国のリセット</h3><div class="rset"><select id="rsetEd" aria-label="リセットする編"></select><button class="sub2" id="rsetBtn">リセット</button></div><p class="setn">称号は残ります。</p></section>
+      <section><h3 class="oh">テスター</h3><div class="setrow"><span id="stTest"></span><button class="sub2" id="stChk">確認する</button></div><p class="setn">あなたのID：<span id="stUid"></span> <button class="pfbtn" id="stCopy">コピー</button></p></section>
+      <section><h3 class="oh">クレジット</h3><div class="setrow"><span>製作者・テスター・使わせてもらった素材</span><button class="sub2" id="credBtn">見る</button></div></section>
+    </div><div class="adslot"></div></div>
+</div>
+<div class="panel" id="mini" hidden><div class="pcard"><button class="back" data-back>← メニュー</button><h1>息抜き</h1><div id="mnBody"></div></div></div>
+<div class="panel" id="mgp" hidden><div class="mgw">
+  <div class="mgtop"><div id="mgSc"></div><div class="mgtm"><i id="mgT"></i></div></div>
+  <div id="mgSt"><canvas id="mgCv"></canvas><div id="mgDom" hidden></div></div>
+  <div class="mgbot"><div id="mgMsg" aria-live="polite"></div><div id="mgCtl"></div></div>
+</div><div id="mgEnd" hidden><div class="mgeb"><h1 id="mgEt"></h1><div id="mgEl"></div><span id="mgEr"></span><button class="start" id="mgAgain">もう一回</button><button class="sub2" id="mgBack">ゲームをえらぶ</button></div></div></div>
 <div class="panel" id="online" hidden>
   <div class="pcard">
     <button class="back" data-back>← メニュー</button>
@@ -388,7 +414,7 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
   <div class="pcard">
     <h1 id="bTitle">結果</h1>
     <div class="big" id="bRank"></div>
-    <div class="rec" id="bSub"></div>
+    <div class="rec" id="bSub"></div><div class="bstreak" id="bStreak"></div>
     <div id="bList" class="blist"></div>
     <p class="note" id="bNote" style="color:var(--sub);text-align:center"></p>
     <button class="start" id="bAgain">もう一回</button>
@@ -434,6 +460,8 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
 <div class="modal" id="dDetail" hidden>
   <div class="pcard dcardx">
     <div class="dhead"><img id="ddFlag" alt=""><div><h1 id="ddName"></h1><div class="ddsub" id="ddSub"></div></div></div>
+    <div class="ddmap" id="ddMapW"><svg id="ddMap"></svg><div class="zbtn dz"><button id="ddzi" aria-label="拡大">＋</button><button id="ddzo" aria-label="縮小">－</button></div></div>
+    <div class="dwarn" id="ddSame" hidden></div>
     <div class="dsec"><h4>見分け方</h4><p id="ddTip"></p></div>
     <div class="dsec" id="ddPlateW"><h4>ナンバー</h4><div id="ddPlate"></div></div>
     <div class="dsec" id="ddFeatW"><h4>手がかり（ボラード・道路・標識・電柱・ドメイン・電話番号）</h4><div id="ddFeat"></div></div>
@@ -446,6 +474,7 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
     <button class="back" data-back>← メニュー</button>
     <h1>シングル</h1>
     <p class="lead">ヒントを見て、世界地図で国をえらんで GUESS。<br>正解した国は地図に色がついて、編ごとにコレクションになります。</p>
+    <div class="begw"><button class="pfbtn begtg" id="begTg">🔰 初心者モード OFF</button><span class="begnote">ONにすると、地域のヒントが出て、同じ地域の国を選ぶと +0.5点（日本編は隣の地方）。ランキングには載りません（今日の5問はいつもふつう）。</span></div>
     <div class="eds">
       <button class="ed daily" id="dailyBtn"><span class="en">今日の5問<i>DAILY</i></span><span class="es" id="s-daily"></span></button>
       <div class="edw"><button class="ed" data-mode="flag"><span class="en">国旗編<i>10問</i></span><span class="es" id="s-flag"></span><span class="bar"><i id="b-flag" style="width:0"></i></span></button><button class="rv" id="r-flag" data-mode="flag" hidden></button></div>
@@ -457,7 +486,6 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
     <div class="eds">
       <button class="ed" id="goJreg"><span class="en">日本（8地方）<i>10問</i></span><span class="es" id="s-jreg">手がかりから、日本のどの地方かを当てる</span></button>
     </div>
-    <div class="rset"><span>集めた国をリセット（称号は残ります）</span><select id="rsetEd"></select><button class="sub2" id="rsetBtn">リセット</button></div>
     <div class="adslot"></div>
   </div>
 </div>
@@ -477,6 +505,22 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
     <button class="sub2" id="homeBtn">もどる</button>
     <div class="adslot"></div>
   </div>
+</div>
+<div class="modal" id="credits" hidden>
+  <div class="pcard crcard">
+    <h1 class="rkh">クレジット</h1>
+    <div class="crsec"><h4>製作者</h4><p class="crbig">YABEX</p></div>
+    <div class="crsec"><h4>スペシャルサンクス（テスター）</h4><p class="crbig">Kg_yossy　HAGEKOMA117　ktmblank　ガリレオ・ガリ</p></div>
+    <div class="crsec"><h4>参考にした資料</h4><p>Plonk It（plonkit.net）／GeoHints（geohints.com）／GeoGuessrの攻略めも（geopinning.space）<br><small>解説の文章と図は、これらを参考に自分の言葉と自作の絵で作り直しています。</small></p></div>
+    <div class="crsec"><h4>使わせてもらった素材</h4><p>国旗：flag-icons（MIT License）<br>世界地図：Natural Earth（パブリックドメイン）／world-atlas（ISC License）<br>日本地図：地球地図日本（国土地理院）<br>地図の表示：D3.js・TopoJSON（ISC License）<br>息抜きの物理計算：matter-js・poly-decomp（MIT License）<br>息抜きの面積・人口：世界銀行 World Development Indicators（CC BY 4.0、2026年11月版）、台湾は台湾の内政部（2023年）<br>文字：Google Fonts（M PLUS Rounded 1c・Rubik・Noto Sans ほか、SIL Open Font License）<br>オンライン機能：Firebase（Google）<br>BGM・効果音：GEO STUDY オリジナル</p></div>
+    <button class="sub2" id="crClose">とじる</button>
+  </div>
+</div>
+<div class="modal" id="instHelp" hidden>
+  <div class="pcard"><p><b>ホーム画面に追加するには</b></p><p style="text-align:left;font-size:14px">iPhone・iPad（Safari）：<br>① 画面の下の「共有」ボタン（□に↑）を押す<br>② 「ホーム画面に追加」を押す<br><br>うまくいかないときは、ブラウザのメニューから「ホーム画面に追加」または「アプリをインストール」を選んでください。</p><button class="sub2" id="ihClose">とじる</button></div>
+</div>
+<div class="modal" id="netMsg" hidden>
+  <div class="pcard"><p id="nmTxt"></p><button class="start" id="nmOk">OK</button></div>
 </div>
 <div class="modal" id="confirm" hidden>
   <div class="pcard"><p id="cfMsg">対戦をやめてトップにもどりますか？</p><button class="start" id="cfYes">やめる</button><button class="sub2" id="cfNo">続ける</button></div>
@@ -971,28 +1015,122 @@ body:not(.home) .ver{display:none}
 }
 @media (min-width:900px) and (max-height:820px){.home-card{zoom:.88}}
 @media (min-width:900px) and (max-height:700px){.home-card{zoom:.78}}
+
+/* ===== v1.2.1 ===== */
+/* ページ全体をスクロール（拡大しても広告まで見える） */
+body.home .panel{display:block;overflow-y:auto;padding:14px 14px calc(24px + env(safe-area-inset-bottom))}
+body.home .panel>.pcard{max-height:none;overflow:visible;margin:0 auto}
+.home-card,.panel>.pcard{zoom:normal!important}
+/* プロフィール：出身国はネーム枠の右端 */
+.phead .pfhome{flex:none;align-self:center;max-width:42%;overflow:hidden;white-space:nowrap}
+.phead .pfn{min-width:0}
+.pfrow{margin-top:8px}
+.hfoot{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* 初心者モード */
+.begw{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.begtg{font-size:13px;padding:6px 14px}.begtg.on{background:#c8f0d8}
+.begnote{font-size:11.5px;color:#5f6b80;font-weight:700;flex:1;min-width:200px}
+.bhint.beg{background:#e6f7ec}
+/* わからない・自動スキップ */
+.guess .idk{white-space:nowrap;min-height:48px;padding:0 16px;font:800 14px "M PLUS Rounded 1c",sans-serif!important;font-style:normal;letter-spacing:0;background:#fff;color:var(--navy);border:3px solid var(--deep);box-shadow:0 3px 0 var(--deep)}
+.nxrow{display:flex;gap:8px;align-items:stretch}.nxrow .go{flex:1}
+.autotg{margin-top:10px;font:800 12px "M PLUS Rounded 1c",sans-serif;padding:0 12px;border-radius:12px;border:2px solid var(--deep);background:#fff;color:var(--navy);white-space:nowrap;cursor:pointer}
+.autotg.on{background:var(--yel)}
+.dwarn{background:#fff3c4;border:2px solid var(--deep);border-radius:10px;padding:8px 12px;font-weight:800;font-size:14px;margin:0 0 10px;text-align:left;color:var(--navy)}
+.yours.warn{color:#a52a22;font-weight:800}
+/* 資料の地図 */
+.ddmap{position:relative;height:230px;border:2px solid var(--deep);border-radius:12px;overflow:hidden;background:#bcd7ee;margin:0 0 10px;touch-action:none;cursor:grab}
+.ddmap svg{width:100%;height:100%;display:block}
+.ddmap path.c{fill:#f4eedf;stroke:#8f8672;stroke-width:.7;vector-effect:non-scaling-stroke}
+.ddmap path.c.me{fill:#e8453c;stroke:#0f1a2c;stroke-width:1.6}
+.ddmap path.c.nb{fill:#e9dfc6}
+.ddmap circle.me{fill:#e8453c;stroke:#fff;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.ddmap text{font:800 12px "M PLUS Rounded 1c",sans-serif;fill:#0f1a2c;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.zbtn.dz{bottom:8px;right:8px}.zbtn.dz button{width:34px;min-height:34px;font-size:17px}
+/* クレジット */
+.modal .crcard{max-width:560px;width:min(94vw,560px);text-align:left;max-height:88dvh;overflow:auto}
+.crsec{margin:0 0 12px}.crsec h4{margin:0 0 4px;font-size:12px;color:var(--red);letter-spacing:.1em}
+.crsec p{margin:0;font-size:13px;font-weight:700;line-height:1.7;color:var(--navy)}.crsec small{color:#5f6b80}
+.crbig{font:900 17px "M PLUS Rounded 1c",sans-serif!important}
+/* 対戦の部屋など：2列 */
+.ocols{display:grid;gap:14px}
+.ocols>div{min-width:0}
+/* 広告：両脇（PCの広い画面）とスマホの下 */
+.sad,.mad{display:none}
+.sad,.mad{place-items:center;color:rgba(246,241,228,.4);font:700 11px "M PLUS Rounded 1c",sans-serif;letter-spacing:.2em;border:2px dashed rgba(246,241,228,.25);border-radius:12px;overflow:hidden}
+.sad:empty::before,.mad:empty::before{content:"広告"}
+@media (min-width:1280px){
+  body.home .sad{display:grid;position:fixed;top:70px;width:160px;height:600px;max-height:calc(100dvh - 90px);z-index:7}
+  #adL{left:16px}#adR{right:16px}
+  body.home .pcard .adslot{display:none}
+}
+@media (max-width:899px){
+  body.home .mad{display:grid;position:fixed;left:0;right:0;bottom:0;height:56px;z-index:8;background:var(--navy);border-radius:0;border-width:2px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+  body.home .pcard .adslot{display:none}
+  body.home .panel{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+  body.home .ver{bottom:60px}
+}
+/* 広告が入るまでは、枠を出さない */
+body.noad .sad,body.noad .mad,body.noad .adslot{display:none!important}
+@media (max-width:899px){body.home.noad .panel{padding-bottom:calc(24px + env(safe-area-inset-bottom))}body.home.noad .ver{bottom:8px}
+  .pfn input::placeholder{font-size:14px}}
+/* PC：全部の画面を横に広く */
+:root{--cw:1080px}
+@media (min-width:1280px){:root{--cw:min(1240px,calc(100vw - 400px))}}
+@media (min-width:900px){
+  body.home .panel{padding:18px 22px 40px}
+  body.home .panel>.pcard,body.home .panel#online>.pcard,body.home .panel#awd>.pcard{width:min(var(--cw),100%);max-width:var(--cw)}
+  .home-card{padding:16px 20px 14px}
+  .hero{background:#fff;border:2px solid var(--deep);border-radius:18px;box-shadow:0 4px 0 var(--deep);padding:8px 22px;margin-bottom:12px}
+  .logo{width:250px}
+  .hero .lead{max-width:420px}
+  .hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"prof mnu" "daily hist";gap:18px;align-items:start}
+  .prof{grid-area:prof;align-self:stretch;padding:18px 18px 14px}
+  .mnu{grid-area:mnu;align-self:stretch}.mb{min-height:150px}
+  .hbot{display:contents}.dcard{grid-area:daily}.hist{grid-area:hist}
+  .av{width:68px;height:68px;font-size:36px}
+  .pfn input{font-size:22px}
+  .ocols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+  .ocols h3.oh:first-child{margin-top:0}
+  /* 解説：縦に広く、字を大きく */
+  .sheet{min-height:min(64dvh,660px);padding:20px 22px}
+  .res .nm{font-size:26px}.res img{height:58px}.drive{font-size:14px}.mark{font-size:46px;width:48px}
+  .tip{font-size:18px;line-height:1.65;padding:14px 16px}
+  .memo{font-size:17px}.trv{font-size:15px}.yours{font-size:15px}
+  .sheet .go{font-size:19px;padding:14px}
+  /* 資料の国：左に地図、右に解説 */
+  .modal .dcardx{grid-template-columns:420px minmax(0,1fr);column-gap:22px}
+  .dcardx>.ddmap{grid-column:1;grid-row:2/span 30;height:min(520px,calc(88dvh - 150px));position:sticky;top:0;align-self:start;margin:0}
+  .modal .dcardx>*:not(.dhead):not(.ddmap),.dcardx>#ddFeatW,.dcardx>#ddCharW,.dcardx>#ddClose{grid-column:2}
+  #ddFeat{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.rkdel{margin-left:6px;font:900 11px Rubik,sans-serif;border:1.5px solid #a52a22;color:#a52a22;background:#fff;border-radius:6px;padding:1px 6px;cursor:pointer}
 </style>
-<div class="ver">v1.2.0</div>
+<link rel="stylesheet" href="v13.css?v=1.4.0">
+<div class="sad" id="adL"></div><div class="sad" id="adR"></div><div class="mad" id="adM"></div>
+<div class="ver">v1.4.0</div>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-<script src="data.js?v=1.2.0"></script>
-<script src="plates.js?v=1.2.0"></script>
-<script src="plate-draw.js?v=1.2.0"></script>
-<script src="names-out.js?v=1.2.0"></script>
-<script src="flags.js?v=1.2.0"></script>
-<script src="feat.js?v=1.2.0"></script>
-<script src="feat-as.js?v=1.2.0"></script>
-<script src="feat-eu.js?v=1.2.0"></script>
-<script src="feat-am.js?v=1.2.0"></script>
-<script src="feat-oc.js?v=1.2.0"></script>
-<script src="codes.js?v=1.2.0"></script>
-<script src="jpreg.js?v=1.2.0"></script>
-<script src="jreg-art.js?v=1.2.0"></script>
-<script src="fx.js?v=1.2.0"></script>
-<script src="capitals.js?v=1.2.0"></script>
-<script src="trivia.js?v=1.2.0"></script>
-<script src="app.js?v=1.2.0"></script>
-<script src="gsx.js?v=1.2.0"></script>
+<script src="data.js?v=1.4.0"></script>
+<script src="plates.js?v=1.4.0"></script>
+<script src="plate-draw.js?v=1.4.0"></script>
+<script src="names-out.js?v=1.4.0"></script>
+<script src="flags.js?v=1.4.0"></script>
+<script src="feat.js?v=1.4.0"></script>
+<script src="feat-as.js?v=1.4.0"></script>
+<script src="feat-eu.js?v=1.4.0"></script>
+<script src="feat-am.js?v=1.4.0"></script>
+<script src="feat-oc.js?v=1.4.0"></script>
+<script src="codes.js?v=1.4.0"></script>
+<script src="jpreg.js?v=1.4.0"></script>
+<script src="jreg-art.js?v=1.4.0"></script>
+<script src="fx.js?v=1.4.0"></script>
+<script src="capitals.js?v=1.4.0"></script>
+<script src="trivia.js?v=1.4.0"></script>
+<script src="app.js?v=1.4.0"></script>
+<script src="gsx.js?v=1.4.0"></script>
+<script src="stats.js?v=1.4.0"></script>
+<script src="set.js?v=1.4.0"></script>
 </body>
 </html>

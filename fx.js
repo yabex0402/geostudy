@@ -1,14 +1,18 @@
 // 音と演出。音はプログラムで作っている（あとで素材ファイルに差し替えるときは SFX の中身を入れ替える）
 (function(){
-let ctx=null,master=null,muted=false;
+let ctx=null,master=null,muted=false,volume=1;
+try{const v=parseFloat(localStorage.getItem("geo-vol"));if(v>=0&&v<=1)volume=v}catch(e){}
 try{muted=localStorage.getItem("kuniate-mute")==="1"}catch(e){}
 function ac(){
-  if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A();master=ctx.createGain();master.gain.value=muted?0:0.8;master.connect(ctx.destination)}
+  if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A();master=ctx.createGain();master.gain.value=muted?0:0.8*volume;master.connect(ctx.destination)}
   if(ctx.state==="suspended")ctx.resume();
   return ctx;
 }
 // 画面をさわったときに音の準備をする（スマホは最初のタップまで音を出せないため）
 addEventListener("pointerdown",()=>ac(),{once:false,passive:true});
+// 画面を消したり、ほかのアプリに切り替えたりしたら、音を止める（もどったら再開）
+document.addEventListener("visibilitychange",()=>{if(!ctx)return;if(document.hidden)ctx.suspend().catch(()=>{});else ctx.resume().catch(()=>{})});
+addEventListener("pagehide",()=>{if(ctx)ctx.suspend().catch(()=>{})});
 let comp=null,drive=null;
 function bus(){
   // 音をまとめて太く・大きくする（コンプレッサー＋軽いひずみ）
@@ -317,5 +321,6 @@ function hitFx(){if(reduce)return;const L=layer(),W=innerWidth,H=innerHeight;
   const fl=document.createElement("div");fl.className="fx-muz big";fl.style.left=W/2+"px";fl.style.top=H*.5+"px";L.append(fl);
   fl.animate([{opacity:1,transform:"translate(-50%,-50%) scale(.4)"},{opacity:0,transform:"translate(-50%,-50%) scale(2.4)"}],{duration:260,easing:"ease-out"}).onfinish=()=>fl.remove();
   flash("rgba(255,245,220,.55)");shake(document.getElementById("app"),1.4)}
-window.FX={hitFx,slash,bullets,chipText,SFX,bgm,setMute,isMuted:()=>muted,shoot,popNum,shake,flash,big,burst,rays,shock,stars,pillar,shards,level,edgePulse};
+function setVol(v){volume=Math.max(0,Math.min(1,v));try{localStorage.setItem("geo-vol",volume)}catch(e){}if(master)master.gain.value=muted?0:.8*volume}
+window.FX={setVol,vol:()=>volume,hitFx,slash,bullets,chipText,SFX,bgm,setMute,isMuted:()=>muted,shoot,popNum,shake,flash,big,burst,rays,shock,stars,pillar,shards,level,edgePulse};
 })();
