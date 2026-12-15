@@ -2,7 +2,7 @@
 // 読み書きは「つなぎっぱなしにしない方法（REST）」を使うので、同時接続100人の枠を使わない
 (function(){
 const GS=window.GS;if(!GS)return;
-const $=id=>document.getElementById(id),{store,byA,flagURL,escH}=GS;
+const $=id=>document.getElementById(id),{store,flagURL,escH}=GS,byA=GS.WB;
 // 自分のパソコンで開いたとき（localhostやファイル）は数えない
 const ON=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.|\[::1\])/.test(location.hostname)||!!window.GEO_STAT_TEST;
 const url=(p,q)=>GS.dbURL+"/"+p+".json"+(q?"?"+q:"");
@@ -34,7 +34,7 @@ async function open(){
   GS.toHome("usage");$("usBody").innerHTML='<div class="hnone">読み込み中…</div>';
   try{const d=day();const [D,T,C,W,R]=await Promise.all([read("stats/d/"+d),read("stats/t"),read("stats/c"),read("top/"+d,'orderBy="w"&limitToLast=1'),read("rank/d/"+d,'orderBy="k"&limitToFirst=1')]);count();
     const a=D||{},t=T||{},m=x=>(+x.on||0)+(+x.cpu||0)+(+x.mg||0),cs=Object.entries(C||{}).filter(([k,n])=>n>0&&byA.has(k)).sort((x,y)=>y[1]-x[1]),mx=cs.length?cs[0][1]:1;
-    const best=(o,f)=>{const r=Object.values(o||{})[0];return r?`<div class="usp"><i>${LOOK.ic(r.i)}</i><div><b>${r.c&&byA.has(r.c)?`<img class="rkf" src="${flagURL(r.c)}" alt="">`:""}${LOOK.nm(r.n||"ななし",r.bn)}</b><span>${f(r)}</span></div></div>`:'<p class="hnone">今日はまだいません</p>'};
+    const best=(o,f)=>{const r=Object.values(o||{})[0];return r?`<div class="usp"><i>${LOOK.ic(r.i)}</i><div><b>${r.c&&byA.has(r.c)?`<img class="rkf" src="${flagURL(r.c)}" alt="">`:""}${LOOK.nm(GS.shN(r.n),r.bn)}</b><span>${f(r)}</span></div></div>`:'<p class="hnone">今日はまだいません</p>'};
     $("usBody").innerHTML=`<div class="ocols"><div>
       <h3 class="oh">遊ばれた回数</h3><table class="ustb"><tr><th></th><th>今日</th><th>これまで</th></tr>
       ${[["開かれた回数",a.acc,t.acc],["遊びに来た人（のべ）",a.uu,t.uu],["対戦の数",m(a),m(t)],["シングルの数",a.sg,t.sg]].map(([k,x,y])=>`<tr><th>${k}</th><td>${num(x)}</td><td>${num(y)}</td></tr>`).join("")}</table>

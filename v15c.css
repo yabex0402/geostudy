@@ -1,0 +1,15 @@
+/* v1.5.0：収集地図の見た目 */
+.cms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.cms div{background:var(--card,#fff);color:var(--tx,var(--navy));border:3px solid var(--deep);border-bottom:8px solid var(--c,var(--yel));border-radius:14px;padding:8px 6px;text-align:center}
+.cms b{display:block;font:900 34px/1.1 Rubik,sans-serif}.cms span{font-size:15px;font-weight:800;color:var(--tx2,#5f6b80)}
+.cmm{height:min(54vh,520px);border:3px solid var(--deep);border-radius:16px;overflow:hidden;background:#cfe3ee;box-shadow:0 5px 0 var(--deep)}.cmm canvas{display:block;cursor:grab}
+.cml{display:flex;flex-wrap:wrap;gap:6px 6px;align-items:center;margin:14px 0;font-size:15px;font-weight:800}.cml i{width:20px;height:20px;border:2px solid #0f1a2c;border-radius:6px;margin-left:10px}.cml i:first-child{margin-left:0}
+.cmtab{grid-template-columns:1fr 1fr;margin-bottom:12px}
+.cmq{width:100%;box-sizing:border-box;background:var(--card,#fff);color:var(--tx,var(--navy));border:2px solid var(--deep);border-radius:12px;padding:10px 12px;font:800 17px "M PLUS Rounded 1c",sans-serif;margin-bottom:8px}
+.cmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;max-height:300px;overflow:auto;padding:3px}
+.cmg button{display:flex;align-items:center;gap:8px;text-align:left;background:var(--card,#fff);color:var(--tx,var(--navy));border:2px solid var(--deep);border-radius:10px;padding:6px 8px;font:800 14.5px/1.25 "M PLUS Rounded 1c",sans-serif}.cmg img{width:30px;height:21px;object-fit:contain;flex:none}.cmg button.on{background:#3a86c8;color:#fff}
+.cmcl{display:flex;flex-wrap:wrap;gap:6px;max-height:230px;overflow:auto;margin-bottom:14px}.cmcl .hnone{margin:0}
+.cmc{display:inline-flex;align-items:center;gap:6px;background:var(--card,#fff);color:var(--tx,var(--navy));border:2px solid var(--deep);border-radius:99px;padding:3px 10px 3px 6px;font-weight:800;font-size:15px}.cmc img{width:26px;height:18px;object-fit:contain;cursor:pointer}.cmc button{background:none;border:0;padding:0 2px;font-size:18px;line-height:1;color:var(--tx2,#5f6b80)}
+.cmr p{margin:10px 0;font-weight:800;font-size:16px;color:var(--red)}.cmh{display:flex;align-items:center;gap:14px;background:var(--card,#fff);border:3px solid var(--deep);border-radius:14px;padding:10px 14px;margin:12px 0;animation:mgfa2 .3s}.cmh img{width:84px;height:60px;object-fit:contain;filter:drop-shadow(0 0 1px #0f1a2c)}.cmh span,.cmh small{display:block;font-size:14.5px;font-weight:800;color:var(--tx2,#5f6b80)}.cmh b{font-size:25px;font-weight:900}@keyframes mgfa2{from{transform:scale(.8);opacity:0}}
+#cmap .mgj{display:grid;grid-template-columns:1fr auto;gap:8px}#cmap .mgj input{min-width:0;background:var(--card,#fff);border:2px solid var(--deep);border-radius:12px;padding:10px 12px;font:800 20px Rubik,sans-serif;color:var(--tx,var(--navy))}#cmap .mgj .sub2{width:auto;margin:0;padding:8px 20px}
+#mini .mgg .mgc i{font-style:normal}

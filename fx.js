@@ -1,10 +1,12 @@
 // 音と演出。音はプログラムで作っている（あとで素材ファイルに差し替えるときは SFX の中身を入れ替える）
 (function(){
-let ctx=null,master=null,muted=false,volume=1;
-try{const v=parseFloat(localStorage.getItem("geo-vol"));if(v>=0&&v<=1)volume=v}catch(e){}
+let ctx=null,master=null,muted=false;
+// 音量は BGM（b）と効果音（s）で別々。前の版の1つの音量（geo-vol）があれば、両方に使う
+const VOL={b:1,s:1},CHG={};let CH="s";
+try{const o=parseFloat(localStorage.getItem("geo-vol"));for(const k of ["b","s"]){const v=parseFloat(localStorage.getItem("geo-vol-"+k));if(v>=0&&v<=1)VOL[k]=v;else if(o>=0&&o<=1)VOL[k]=o}}catch(e){}
 try{muted=localStorage.getItem("kuniate-mute")==="1"}catch(e){}
 function ac(){
-  if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A();master=ctx.createGain();master.gain.value=muted?0:0.8*volume;master.connect(ctx.destination)}
+  if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A();master=ctx.createGain();master.gain.value=muted?0:.8;master.connect(ctx.destination);for(const k of ["b","s"]){const g=CHG[k]=ctx.createGain();g.gain.value=VOL[k];g.connect(master)}}
   if(ctx.state==="suspended")ctx.resume();
   return ctx;
 }
@@ -13,17 +15,17 @@ addEventListener("pointerdown",()=>ac(),{once:false,passive:true});
 // 画面を消したり、ほかのアプリに切り替えたりしたら、音を止める（もどったら再開）
 document.addEventListener("visibilitychange",()=>{if(!ctx)return;if(document.hidden)ctx.suspend().catch(()=>{});else ctx.resume().catch(()=>{})});
 addEventListener("pagehide",()=>{if(ctx)ctx.suspend().catch(()=>{})});
-let comp=null,drive=null;
-function bus(){
+const BUS={};
+function bus(){const k=CH;let comp,drive;
   // 音をまとめて太く・大きくする（コンプレッサー＋軽いひずみ）
-  if(comp)return drive;const c=ctx;
+  if(BUS[k])return BUS[k];const c=ctx;
   comp=c.createDynamicsCompressor();comp.threshold.value=-18;comp.knee.value=6;comp.ratio.value=5;comp.attack.value=.003;comp.release.value=.18;
   drive=c.createWaveShaper();const n=1024,cv=new Float32Array(n);for(let i=0;i<n;i++){const x=i/(n-1)*2-1;cv[i]=Math.tanh(x*1.8)}drive.curve=cv;
-  drive.connect(comp);comp.connect(master);return drive;
+  drive.connect(comp);comp.connect(CHG[k]);return BUS[k]=drive;
 }
 // 録音した音どうしが重なっても音割れしないように、上限をおさえる（リミッター）
 let lim=null;
-function limiter(){if(lim)return lim;const c=ctx;lim=c.createDynamicsCompressor();lim.threshold.value=-8;lim.knee.value=2;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.12;lim.connect(master);return lim}
+function limiter(){if(lim)return lim;const c=ctx;lim=c.createDynamicsCompressor();lim.threshold.value=-8;lim.knee.value=2;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.12;lim.connect(CHG.s);return lim}
 function tone(f,d,{type="square",vol=.2,at=0,slide=0,attack=.004,lp=0,detune=0}={}){
   const c=ac();if(!c||muted)return;const t=c.currentTime+at;
   const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.detune.value=detune;
@@ -209,15 +211,20 @@ function pinchTick(){
 // 素材のBGM（se/bgm-pinch.mp3 があればくり返し再生）
 let loopSrc=null;
 function playLoop(name){const c=ac();if(!c)return false;const s=loadSmp(name);if(!s||s.bad)return false;
-  const k=bgmK,go=buf=>{if(bgmK!==k||loopSrc)return;loopSrc=c.createBufferSource();loopSrc.buffer=buf;loopSrc.loop=true;const g=c.createGain();g.gain.value=.5;loopSrc.connect(g);g.connect(master);loopSrc.start()};
+  const k=bgmK,go=buf=>{if(bgmK!==k||loopSrc)return;loopSrc=c.createBufferSource();loopSrc.buffer=buf;loopSrc.loop=true;const g=c.createGain();g.gain.value=.5;loopSrc.connect(g);g.connect(CHG.b);loopSrc.start()};
   if(s.buf){go(s.buf);return true}
-  s.p.then(b=>{if(b)go(b);else if(bgmK===k&&!bgmT)bgmT=setInterval(k==="single"?calmTick:k==="pinch"?pinchTick:bgmTick,50)});return true}
+  s.p.then(b=>{if(b)go(b);else if(bgmK===k&&!bgmT)bgmT=setInterval(tickOf(k),50)});return true}
 function stopLoop(){if(loopSrc){try{loopSrc.stop()}catch(e){}loopSrc=null}}
+// 曲のファイル（se/名前.mp3）。息抜きの曲は snd.js で合成している。差し替えるときは、ここに koma:"koma" のように足して se/koma.mp3 を置く
+const FILES={b:"battle",single:"single",pinch:"bgm-pinch"};
+const EXTRA={}; // snd.js が登録する曲 {bpm,play(i,at,st)}
+function seqTick(q){return ()=>{const c=ac();if(!c)return;if(bgmNext<c.currentTime-.5)bgmNext=c.currentTime+.05;while(bgmNext<c.currentTime+.22){const st=60/(typeof q.bpm==="function"?q.bpm():q.bpm)/4;if(!muted)q.play(bgmStep,bgmNext-c.currentTime,st);bgmStep++;bgmNext+=st}}}
+const tickOf=k=>{const f=EXTRA[k]?seqTick(EXTRA[k]):k==="single"?calmTick:k==="pinch"?pinchTick:bgmTick;return ()=>{CH="b";try{f()}finally{CH="s"}}};
 function bgm(on,kind){
   const k=kind||"b";
   if(on){if(bgmK===k&&(bgmT||loopSrc))return;clearInterval(bgmT);bgmT=null;stopLoop();const c=ac();if(!c)return;bgmK=k;bgmNext=c.currentTime+.08;bgmStep=0;
-    if(playLoop(k==="pinch"?"bgm-pinch":k==="single"?"single":"battle"))return; // 用意した曲（se/）があればそれを流す
-    bgmT=setInterval(k==="single"?calmTick:k==="pinch"?pinchTick:bgmTick,50)}
+    const f=FILES[k];if(f&&playLoop(f))return; // 用意した曲（se/）があればそれを流す
+    bgmT=setInterval(tickOf(k),50)}
   else{clearInterval(bgmT);bgmT=null;stopLoop();bgmK=null;level(0)}
 }
 let bgmK=null;
@@ -321,6 +328,6 @@ function hitFx(){if(reduce)return;const L=layer(),W=innerWidth,H=innerHeight;
   const fl=document.createElement("div");fl.className="fx-muz big";fl.style.left=W/2+"px";fl.style.top=H*.5+"px";L.append(fl);
   fl.animate([{opacity:1,transform:"translate(-50%,-50%) scale(.4)"},{opacity:0,transform:"translate(-50%,-50%) scale(2.4)"}],{duration:260,easing:"ease-out"}).onfinish=()=>fl.remove();
   flash("rgba(255,245,220,.55)");shake(document.getElementById("app"),1.4)}
-function setVol(v){volume=Math.max(0,Math.min(1,v));try{localStorage.setItem("geo-vol",volume)}catch(e){}if(master)master.gain.value=muted?0:.8*volume}
-window.FX={setVol,vol:()=>volume,hitFx,slash,bullets,chipText,SFX,bgm,setMute,isMuted:()=>muted,shoot,popNum,shake,flash,big,burst,rays,shock,stars,pillar,shards,level,edgePulse};
+function setVol(v,k){k=k||"s";VOL[k]=Math.max(0,Math.min(1,v));try{localStorage.setItem("geo-vol-"+k,VOL[k])}catch(e){}if(CHG[k])CHG[k].gain.value=VOL[k]}
+window.FX={setVol,vol:k=>VOL[k||"s"],synth:{tone,noise,kick,snare,hat,chord,ac},addBgm:(k,q)=>{EXTRA[k]=q},get bgmKind(){return bgmK},hitFx,slash,bullets,chipText,SFX,bgm,setMute,isMuted:()=>muted,shoot,popNum,shake,flash,big,burst,rays,shock,stars,pillar,shards,level,edgePulse};
 })();

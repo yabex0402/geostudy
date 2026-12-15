@@ -8,6 +8,10 @@ const save=()=>GS.save();
 
 // ---- 記録 ----
 store.sx=Object.assign({xp:0,ok:0,ans:0,fin:0,perf:0,perfFast:0,wins:0,bplay:0,win4:0,winFull:0,fast:99,dCur:0,dMax:0,dLast:"",dPerf:0,jPerf:0,night:0,newC:0,comp:{},edPerf:{},bwStreak:0,bwMax:0,ko:0},store.sx||{});
+store.mx=store.mx||{};          // 息抜き・世界一周・収集地図の記録（称号の判定に使う。連勝や対戦の勝ち数には入れない）
+store.cal=store.cal||{};        // 今日の5問のカレンダー {"2026-12":{"15":1}}（2＝全問正解）
+store.tm=store.tm||{};      // タイムの記録（ミリ秒。小さいほど良い）
+const X=store.mx;
 store.aw=store.aw||{};          // もらった称号 {id:回数}
 store.rkAw=store.rkAw||[];      // ランキングの上位3名 [{ed,m,p}]
 store.eq=Object.assign({tt:"",bd:[]},store.eq||{});
@@ -21,6 +25,8 @@ const addXP=n=>{const b=lvOf(S.xp);S.xp+=n;const a=lvOf(S.xp);if(a>b)toast(`レ�
 // ---- 称号の一覧（約50）：二つ名とバッジがセット。hard 0=かんたん 1=ふつう 2=むずかしい 3=超難関 ----
 const ED=m=>(MODES[m]&&MODES[m].name||m).replace("編","");
 const compN=m=>Object.keys(S.comp).filter(k=>k.split(":")[0]===m).length;
+// スタンプが全部そろった月の数
+const fullMon=()=>Object.keys(store.cal).filter(m=>{const [y,n]=m.split("-").map(Number);return Object.keys(store.cal[m]).length>=new Date(y,n,0).getDate()}).length;
 const A=[];
 const add=(id,nm,bd,how,hard,test)=>A.push({id,nm,bd,how,hard,test});
 // はじめの一歩
@@ -63,6 +69,7 @@ add("d3","三日坊主こえ","📅","今日の5問を3日続ける",0,()=>S.dMa
 add("d7","毎日コツコツ","🗓️","今日の5問を7日続ける",1,()=>S.dMax>=7);
 add("d30","皆勤賞","🎖️","今日の5問を30日続ける",2,()=>S.dMax>=30);
 add("d100","地理の鉄人","🦾","今日の5問を100日続ける",3,()=>S.dMax>=100);
+add("mstamp","ひと月の花丸","💮","今日の5問のスタンプを、1か月ぜんぶ押す",2,()=>fullMon());
 add("dp","今日の主役","🌟","今日の5問で5問全問正解",0,()=>S.dPerf>=1);
 add("dp30","完全無欠","💎","今日の5問の全問正解を30回",3,()=>S.dPerf>=30);
 // 対戦
@@ -85,6 +92,29 @@ add("lv15","見習い探検家","🧳","レベル15になる",1,()=>lvOf(S.xp)>=
 add("lv30","ベテラン探検家","🏕️","レベル30になる",2,()=>lvOf(S.xp)>=30);
 add("lv50","地球の案内人","🌍","レベル50になる",2,()=>lvOf(S.xp)>=50);
 add("lv100","伝説の旅人","🪐","レベル100になる",3,()=>lvOf(S.xp)>=100);
+// 息抜きのゲームごとの称号
+add("mk1","コマ回し名人","🌀","国ゴマで1回勝つ",0,()=>X.mk1>=1);
+add("mk2","こなごなクラッシャー","💥","国ゴマで、相手の国をこわして勝つ",1,()=>X.mk2>=1);
+add("mk3","小さな巨人","🐜","国ゴマで、重さ3以下の国を使い、重さ8以上の国をたおして勝つ",2,()=>X.mk3>=1);
+add("mt1","大ジャンプ","🪂","国ぶっ飛ばしの1回で5000kmをこえる",0,()=>X.mtk>=5000);
+add("mt2","ひろい食い","🍌","国ぶっ飛ばしの1回で、アイテムを5個ひろう",1,()=>X.mti>=5);
+add("mt3","地球半周","☄️","国ぶっ飛ばしの1回で20000kmをこえる",3,()=>X.mtk>=20000);
+add("mc1","コンボ使い","🃏","国カードの1試合で、コンボを3種類決める",1,()=>X.mcc>=3);
+add("mc2","まさかの一撃","⚡","国カードで、まさかの一撃を決めて試合に勝つ",2,()=>X.mc2>=1);
+add("mw1","積み上げ職人","🧱","国つみで10か国積む",0,()=>X.mwn>=10);
+add("mw2","天までとどけ","🗼","国つみで30か国積む",3,()=>X.mwn>=30);
+add("mp1","地図職人","🧩","世界地図パズルの全世界をクリアする",1,()=>!!store.tm["pz:all"]);
+add("mp2","神の手","🖐️","世界地図パズルの全世界を10分以内にクリアする",3,()=>store.tm["pz:all"]<=600000);
+add("mm1","大国の生みの親","🐻","国の合体でロシアを作る",2,()=>X.mm1>=1);
+add("mj1","はじめての上がり","🀄","国の麻雀で上がる",0,()=>X.mj1>=1);
+add("mj2","リーチ一発勝負","📣","国の麻雀で、リーチをかけて上がる",1,()=>X.mj2>=1);
+add("mj3","大陸の主","🗺️","国の麻雀で「大陸ひと色」を上がる",2,()=>X.mj3>=1);
+add("mj4","役満の人","🐲","国の麻雀で役満を上がる",3,()=>X.mj4>=1);
+// 世界一周・収集地図
+add("tr1","世界一周達成","🛫","世界一周タイムアタックの全世界をクリアする",1,()=>!!store.tm["tr:all"]);
+add("tr2","光の旅人","🚄","世界一周タイムアタックの全世界を15分以内にクリアする",3,()=>store.tm["tr:all"]<=900000);
+add("cm1","スタンプ集め","📮","収集地図で10か国に色をつける",0,()=>(X.cm||0)>=10);
+add("cm2","世界コレクター","🗃️","収集地図で50か国に色をつける",2,()=>(X.cm||0)>=50);
 // おまけ
 add("app","いつでもGEO","📲","ホーム画面に追加して、アプリにする",0,()=>!!store.installed);
 add("night","夜ふかし地理人","🦉","夜中の2時〜4時に10問遊ぶ",0,()=>S.night>=1);
@@ -111,6 +141,13 @@ function wsBadge(){const a=[30,10,5].map(n=>AB.get("ws"+n)).find(x=>store.aw[x.i
 // テスター：Firebaseの testers/あなたのID に true が入っていれば登録ずみ
 async function tester(){try{const {db,uid}=await GS.fb();const v=(await db.ref("testers/"+uid).once("value")).val()===true;if(v&&!store.tester){store.tester=1;save();check();GS.renderProf()}return v}catch(e){return GS.fbErr(e)}}
 // ---- できごと ----
+// 息抜きなどの記録を足して、称号を調べる。mode："max"＝大きいほうを残す、"add"＝足す、"min"＝タイム（store.tm）
+function mini(k,v,mode){if(mode==="min"){const o=store.tm[k];if(o&&o<=v)return false;store.tm[k]=v;save();check();return true}X[k]=mode==="add"?(X[k]||0)+v:mode==="set"?v:Math.max(X[k]||0,v);save();check()}
+// 今日の5問のカレンダー（今月）
+function calHTML(){const t=GS.today(),mo=t.slice(0,7),[y,n]=mo.split("-").map(Number),c=store.cal[mo]||{},days=new Date(y,n,0).getDate(),w0=new Date(y,n-1,1).getDay(),td=+t.slice(8);let h="";
+  for(let i=0;i<w0;i++)h+="<i></i>";for(let d=1;d<=days;d++)h+=`<i class="${c[d]?"s":""}${d===td?" t":""}${d>td?" f":""}">${d}${c[d]?`<u>${c[d]===2?"💮":"済"}</u>`:""}</i>`;
+  const run=S.dLast===t||S.dLast===yday()?S.dCur:0,nx=[7,30,100].find(x=>x>S.dMax);
+  return `<div class="calh"><b>${n}月のスタンプ</b><span>${Object.keys(c).length}/${days}</span></div><div class="cal"><em>日</em><em>月</em><em>火</em><em>水</em><em>木</em><em>金</em><em>土</em>${h}</div><p class="caln">${run?`いま${run}日れんぞく。`:""}${nx?`${nx}日つづけると、限定のアイコン・バナー${nx===7?"・背景":nx===100?"・背景・アクセサリー":"・デザイン"}がもらえます。`:"100日達成ずみ。"}1か月ぜんぶ押すと、特別な称号とバナーがもらえます。</p>`}
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 function ev(k,o){
   if(k==="ans"){S.ans++;if(o.ok){S.ok++;addXP(10)}else addXP(2);if(o.isNew)S.newC++}
@@ -118,7 +155,10 @@ function ev(k,o){
     S.fin++;const perf=!o.beg&&o.n>=5&&o.score>=o.n;addXP(15+(perf?20:0));
     if(o.kind==="normal"&&o.n===10&&perf){S.perf++;S.edPerf[o.mode]=(S.edPerf[o.mode]||0)+1;if(o.time>0&&o.time<=40000)S.perfFast++}
     if(o.kind==="jreg"&&perf)S.jPerf++;
-    if(o.kind==="daily"){const t=GS.today();if(S.dLast!==t){S.dCur=S.dLast===yday()?S.dCur+1:1;S.dLast=t;S.dMax=Math.max(S.dMax,S.dCur);addXP(25);if(perf)S.dPerf++}}
+    if(o.kind==="daily"){const t=GS.today();if(S.dLast!==t){S.dCur=S.dLast===yday()?S.dCur+1:1;S.dLast=t;S.dMax=Math.max(S.dMax,S.dCur);const mo=t.slice(0,7),dd=String(+t.slice(8));(store.cal[mo]=store.cal[mo]||{})[dd]=perf?2:1;
+      // 毎日の報酬：基本60、全問正解で+60、続けた日数で+5ずつ（50まで）。7・30・100日は、さらにボーナス
+      const st=Math.min(50,(S.dCur-1)*5),big={7:200,30:800,100:3000}[S.dCur]||0,got=60+(perf?60:0)+st+big;addXP(got);if(perf)S.dPerf++;
+      setTimeout(()=>toast(`今日の報酬：経験値+${got}${perf?"（全問正解ボーナスつき）":""}`,"🎁"),300);if(big)setTimeout(()=>toast(`${S.dCur}日れんぞく！ 限定のごほうびが使えるようになりました`,"🎉"),2200)}}
     const h=new Date().getHours();if(h>=2&&h<4&&o.n>=10)S.night++;
     if(o.total&&o.col>=o.total&&o.kind!=="jreg"){const key=o.mode+":"+((store.resets||{})[o.mode]||0);if(!S.comp[key]){S.comp[key]=1;setTimeout(()=>toast(`${ED(o.mode)}編 コンプリート！`,"🎉"),200)}}
   }
@@ -128,7 +168,9 @@ function ev(k,o){
 }
 
 // ---- ちいさなお知らせ ----
-function toast(t,ic){const el=document.createElement("div");el.className="gtoast";el.innerHTML=`<i>${escH(ic||"🎉")}</i><span>${escH(t)}</span>`;el.style.top=70+document.querySelectorAll(".gtoast").length*62+"px";document.body.append(el); // 重なるときは下にずらす
+// 対戦と息抜きの最中は、問題や手札をかくさないように、終わってから出す（🤖＝人が抜けた知らせだけは、すぐ出す）
+function toast(t,ic){const g=window.GS;if(ic!=="🤖"&&g&&(g.B&&g.B.on||g.RC&&g.RC.on||window.MINI&&MINI.on))return void setTimeout(()=>toast(t,ic),1500);
+  const el=document.createElement("div");el.className="gtoast";el.innerHTML=`<i>${escH(ic||"🎉")}</i><span>${escH(t)}</span>`;el.style.top=70+document.querySelectorAll(".gtoast").length*62+"px";document.body.append(el); // 重なるときは下にずらす
   try{FX.SFX.coin?FX.SFX.coin():FX.SFX.tap()}catch(e){}
   el.animate([{transform:"translate(-50%,-30px)",opacity:0},{transform:"translate(-50%,0)",opacity:1,offset:.12},{transform:"translate(-50%,0)",opacity:1,offset:.85},{transform:"translate(-50%,-20px)",opacity:0}],{duration:2600,easing:"ease-out"}).onfinish=()=>el.remove()}
 
@@ -202,13 +244,15 @@ function merge(a,b){
   const unit=v=>Array.isArray(v)&&v.some(i=>typeof i!=="string"&&(typeof i!=="object"||i===null)); // 数や○×の並び（成績・今日の5問）は混ぜない
   const mx=(x,y)=>{if(typeof x==="number"&&typeof y==="number")return Math.max(x,y);if(unit(x)||unit(y))return Array.isArray(x)&&x.length>=(y||[]).length?x:y;if(Array.isArray(x)&&Array.isArray(y))return [...new Set(x.concat(y).map(v=>typeof v==="object"?JSON.stringify(v):v))].map(v=>{try{return v[0]==="{"?JSON.parse(v):v}catch(e){return v}});
     if(x&&y&&typeof x==="object"&&typeof y==="object"){const o=Object.assign({},y,x);for(const k of Object.keys(o))if(k in x&&k in y)o[k]=mx(x[k],y[k]);return o}return x!==undefined&&x!==""&&x!==null?x:y};
-  const keep={name:a.name||b.name,icon:a.icon||b.icon,home:a.home||b.home,eq:a.eq&&(a.eq.tt||a.eq.bd.length)?a.eq:b.eq||a.eq,hist:a.hist||b.hist,miss:a.miss||b.miss,autoSkip:a.autoSkip,theme:a.theme!==undefined?a.theme:b.theme,bn:a.bn!==undefined?a.bn:b.bn};
+  const keep={name:a.name||b.name,icon:a.icon||b.icon,home:a.home||b.home,eq:a.eq&&(a.eq.tt||a.eq.bd.length)?a.eq:b.eq||a.eq,hist:a.hist||b.hist,miss:a.miss||b.miss,autoSkip:a.autoSkip,theme:a.theme!==undefined?a.theme:b.theme,bn:a.bn!==undefined?a.bn:b.bn,bg:a.bg!==undefined?a.bg:b.bg,av:a.av||b.av,strm:a.strm,pubc:a.pubc||b.pubc};
   const m=mx(a,b);Object.assign(m,keep);
   // 国別の成績 [出た数,正解数] は、出た数が多いほうを使う
   if(m.prof&&m.prof.c){const ca=a.prof&&a.prof.c||{},cb=b.prof&&b.prof.c||{};for(const k of Object.keys(m.prof.c)){const x=fixC(ca[k]),y=fixC(cb[k]);const z=!y||x&&x[0]>=y[0]?x:y;if(z)m.prof.c[k]=z;else delete m.prof.c[k]}}
   // 最高順位は小さいほう、月間ベストは正解数→タイムの順で良いほう
   for(const k of Object.keys(m.rec||{})){const r=[a,b].map(s=>s.rec&&s.rec[k]&&s.rec[k].b).filter(Boolean);if(r.length)m.rec[k].b=Math.min(...r)}
   for(const mo of Object.keys(m.rk2||{}))for(const e of Object.keys(m.rk2[mo])){const x=a.rk2&&a.rk2[mo]&&a.rk2[mo][e],y=b.rk2&&b.rk2[mo]&&b.rk2[mo][e];m.rk2[mo][e]=!y||x&&(x.s>y.s||x.s===y.s&&x.t<=y.t)?x:y}
+  // タイムの記録は、速いほう
+  for(const k of Object.keys(m.tm||{})){const v=[a,b].map(s=>s.tm&&s.tm[k]).filter(Boolean);if(v.length)m.tm[k]=Math.min(...v)}
   // 連勝は「最後に変わった時刻」が新しいほう、最高は多いほう
   if(a.ws&&b.ws){const n=(a.ws.t||0)>=(b.ws.t||0)?a.ws:b.ws;m.ws={r:n.r,f:n.f,t:n.t,p:a.ws.p,rm:Math.max(a.ws.rm,b.ws.rm),fm:Math.max(a.ws.fm,b.ws.fm)}}
   // 連続日数は「最後に遊んだ日」が新しいほうを使う
@@ -221,7 +265,7 @@ async function loadCloud(){
   try{const s=(await db.ref("users/"+u.uid).once("value")).val();
     if(s&&s.d){const c=JSON.parse(s.d),m=merge(JSON.parse(JSON.stringify(store)),c);
       // prof と sx はほかの場所でも使っているので、入れ物はそのままで中身だけ入れかえる（かえると、その後の記録が保存されない）
-      for(const k of Object.keys(m)){if((k==="prof"||k==="sx"||k==="ws")&&store[k]){for(const j of Object.keys(store[k]))delete store[k][j];Object.assign(store[k],m[k])}else store[k]=m[k]}}
+      for(const k of Object.keys(m)){if(["prof","sx","ws","mx","tm","cal"].includes(k)&&store[k]){for(const j of Object.keys(store[k]))delete store[k][j];Object.assign(store[k],m[k])}else store[k]=m[k]}}
     cloudOk=true;
   }catch(e){console.warn(e);loading=false;return} // 読めなかったときは、預けた記録を上書きしない
   loading=false;save();cloudPut();GS.renderProf();GS.renderTitle();
@@ -250,6 +294,6 @@ setTimeout(()=>{
   if(!needG&&!needR){if(g===null)gFlag("0");if(store.rkChk!==cur){store.rkChk=cur;save()}return}
   GS.fb().then(async()=>{const u=firebase.auth().currentUser;gFlag(isG(u)?"1":"0");if(isG(u)){gUser=(u.displayName||u.email||"Google").slice(0,16);await loadCloud();if(!store.tester)tester()}rankAwards()}).catch(()=>{})},1500);
 
-window.GSX={awN,awNm,wsBadge,tester,ev,look,rkTitle,renderProf,renderTitle:()=>{},sync,saved,toast,lvOf:()=>lvOf(S.xp)};
-check();renderProf();
+window.GSX={mini,calHTML,awN,awNm,wsBadge,tester,ev,look,rkTitle,renderProf,renderTitle:()=>{},sync,saved,toast,lvOf:()=>lvOf(S.xp)};
+check();renderProf();{const h=document.getElementById("hCal");if(h)h.innerHTML=calHTML()}
 })();
