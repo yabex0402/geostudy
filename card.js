@@ -16,7 +16,7 @@ async function draw(o){
   const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim(),navy=v("--navy")||"#1b2c47",cream="#f6f1e4",red=v("--red")||"#e8453c",yel=v("--yel")||"#ffcc33";
   c.fillStyle=navy;c.fillRect(0,0,W,H);
   // うしろに世界地図
-  if(window.d3&&GS.feats.length){const pj=d3.geoNaturalEarth1().fitExtent([[-60,-40],[W+60,H+60]],{type:"Sphere"}),p=d3.geoPath(pj,c);c.beginPath();for(const f of GS.feats)p(f);c.fillStyle="rgba(255,255,255,.07)";c.fill()}
+  if(window.d3&&GS.feats.length){const pj=GS.merc(W+120,W/2,H/2+100),p=d3.geoPath(pj,c);c.beginPath();for(const f of GS.feats)p(f);c.fillStyle="rgba(255,255,255,.07)";c.fill()}
   box(c,36,42,W-72,H-84,34,N);box(c,36,32,W-72,H-84,34,cream,N,7);
   const lg=await img("logo.png");if(lg){const w=230;c.drawImage(lg,W-72-w,58,w,w*lg.height/lg.width)}
   // 左：アバター・名前・称号

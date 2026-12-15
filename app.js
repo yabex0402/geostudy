@@ -14,7 +14,7 @@ const byNum=new Map(C.filter(c=>c.id).map(c=>[c.id,c.a]));
 const TINY=new Set(["ad","mc","sm","li","mt","sg","hk","mo","gi","cx","cc","je","im","cw","vi","gu","mp","as","st","lu","mu","re","bm","pm","mq","sj","ax"]);
 const PTS={gi:[-5.35,36.14],cx:[105.63,-10.49],cc:[96.83,-12.17],re:[55.53,-21.12],mq:[-61.02,14.64],sj:[15.65,78.22],mu:[57.55,-20.25],bm:[-64.75,32.3],pm:[-56.2,46.9],ax:[19.95,60.2]};
 // 収録外で、国名を出さない地域
-const NOLABEL=new Set(["Antarctica","Siachen Glacier","Indian Ocean Ter.","Heard I. and McDonald Is.","Fr. S. Antarctic Lands","Br. Indian Ocean Ter."]);
+const NOLABEL=new Set(["Siachen Glacier","Indian Ocean Ter.","Heard I. and McDonald Is.","Fr. S. Antarctic Lands","Br. Indian Ocean Ter."]);
 
 // ナンバー編の問題一覧（国×型）。見た目が同じ組み合わせはどれを選んでも正解
 const PQ=[];
@@ -44,7 +44,7 @@ for(const m of FEATM)MODES[m]={name:window.FEAT_ED[m].name,q:window.FEAT_ED[m].q
 
 // 文字・言語編：選んだときだけデータを読み込む
 let LQ=null;
-const LANG_FILES=["chars.js?v=1.5.0"];
+const LANG_FILES=["chars.js?v=1.5.1"];
 function loadLang(){
   if(LQ)return Promise.resolve();
   if(loadLang.p)return loadLang.p;
@@ -136,12 +136,19 @@ function largestPart(f){
   return {type:"Feature",geometry:best};
 }
 
+// ---- 地図の図法：メルカトル（本家の右下の地図と同じ見え方） ----
+// 北と南は、上下にどこまでも伸びるので約85度で切る（世界全体がほぼ正方形になる）。南極は、いちばん下の帯
+const MLAT=85.0511;
+// 世界の横幅を w にそろえた図法。(cx,cy) が経度0・赤道の場所
+const merc=(w,cx,cy)=>d3.geoMercator().scale(w/(2*Math.PI)).translate([cx,cy]);
+// 国の中心。南極は重心が南極点（地図の外）になるので、帯の中ほどにする
+const geoCen=f=>f.id==="010"?[20,-78]:d3.geoCentroid(largestPart(f));
 function draw(){
   const box=$("box");W=box.clientWidth;H=box.clientHeight;
   if(!W||!H)return; // ホーム画面では地図を隠しているので描かない
   svg.attr("viewBox",`0 0 ${W} ${H}`);
   if(mode==="jreg"&&JT)return drawJP();
-  proj=d3.geoNaturalEarth1();if(MAPFX==="flip")proj.reflectX(true);if(MAPFX==="up")proj.angle(180);proj.fitExtent([[6,6],[W-6,H-6]],{type:"Sphere"});
+  proj=merc(W-12,W/2,H/2);if(MAPFX==="flip")proj.reflectX(true);if(MAPFX==="up")proj.angle(180);
   path=d3.geoPath(proj);
   root.selectAll("*").remove();
   mapDefs();
@@ -157,7 +164,7 @@ function draw(){
   LOD=-1;
   const mk=C.filter(c=>TINY.has(c.a)).map(c=>{
     const f=featByA.get(c.a);
-    const p=PTS[c.a]||d3.geoCentroid(f?largestPart(f):null);
+    const p=PTS[c.a]||geoCen(f);
     return {c,xy:proj(p)};
   });
   const g=root.selectAll("g.mk").data(mk).join("g").attr("class","mk").attr("data-a",d=>d.c.a)
@@ -169,19 +176,21 @@ function draw(){
   const lb=[];
   for(const c of C){
     const f=featByA.get(c.a);
-    if(TINY.has(c.a)){const p=PTS[c.a]||d3.geoCentroid(largestPart(f));lb.push({name:c.ja,xy:proj(p),area:0,tiny:1});continue}
+    if(TINY.has(c.a)){const p=PTS[c.a]||geoCen(f);lb.push({name:c.ja,xy:proj(p),area:0,tiny:1});continue}
     if(!f)continue;
-    const part=largestPart(f);lb.push({name:c.ja,xy:proj(d3.geoCentroid(part)),area:path.area(part)});
+    const part=largestPart(f);lb.push({name:c.ja,xy:proj(geoCen(f)),area:path.area(part)});
   }
   for(const f of feats){
     if(byNum.get(f.id)||NOLABEL.has(f.properties.name))continue;
-    const part=largestPart(f);lb.push({name:outName(f),xy:proj(d3.geoCentroid(part)),area:path.area(part),out:1});
+    const part=largestPart(f);lb.push({name:outName(f),xy:proj(geoCen(f)),area:path.area(part),out:1});
   }
   const pri=d=>d.tiny?-1:d.area*(d.out?0.4:1);lb.sort((a,b)=>pri(b)-pri(a));
   root.append("g").attr("class","pins");root.append("g").attr("class","rings");
   lblNodes=root.selectAll("text.lbl").data(lb).join("text").attr("class",d=>d.out?"lbl out":"lbl")
     .attr("text-anchor",d=>d.tiny?"start":"middle").text(d=>d.name).nodes();
-  svg.call(zoom.translateExtent([[-W*.3,-H*.3],[W*1.3,H*1.3]]).extent([[0,0],[W,H]]));
+  // いちばん引くと、南極の帯まで全部入る
+  const wb=path.bounds({type:"Sphere"});
+  svg.call(zoom.scaleExtent([Math.min(1,(H-12)/(wb[1][1]-wb[0][1])),40]).translateExtent([[-W*.3,wb[0][1]-H*.3],[W*1.3,wb[1][1]+H*.3]]).extent([[0,0],[W,H]]));
   svg.call(zoom.transform,homeT());
   paint();settle();
 }
@@ -202,7 +211,7 @@ function drawJP(){
     JRC[r]=[d3.sum(cs,c=>c[0][0]*c[1])/A,d3.sum(cs,c=>c[0][1]*c[1])/A];lb.push({name:window.JREG.names[r],xy:JRC[r],area:1e9})}
   root.append("g").attr("class","pins");root.append("g").attr("class","rings");
   lblNodes=root.selectAll("text.lbl").data(lb).join("text").attr("class","lbl").attr("text-anchor","middle").text(d=>d.name).nodes();
-  svg.call(zoom.translateExtent([[-W*.3,-H*.3],[W*1.3,H*1.3]]).extent([[0,0],[W,H]]));
+  svg.call(zoom.scaleExtent([1,40]).translateExtent([[-W*.3,-H*.3],[W*1.3,H*1.3]]).extent([[0,0],[W,H]]));
   svg.call(zoom.transform,d3.zoomIdentity);
   settle();
 }
@@ -236,8 +245,8 @@ function doGuess(){if(!sel||!canPick())return;const s=sel;clearSel();answer(s.a,
 // 国の地図上の位置（ピンや光の輪に使う）
 function posOf(a,fid){
   if(mode==="jreg")return JRC[a]||null;
-  if(a){if(PTS[a])return proj(PTS[a]);const f=featByA.get(a);return f?proj(d3.geoCentroid(largestPart(f))):null}
-  const f=feats.find(x=>String(x.id||x.properties.name)===String(fid));return f?proj(d3.geoCentroid(largestPart(f))):null;
+  if(a){if(PTS[a])return proj(PTS[a]);const f=featByA.get(a);return f?proj(geoCen(f)):null}
+  const f=feats.find(x=>String(x.id||x.properties.name)===String(fid));return f?proj(geoCen(f)):null;
 }
 const PINC=["#f6d98c","#6fd3c6","#ff8a8e","#a9b8ff"];
 function addPin(name,a,fid,color,ok){
@@ -258,13 +267,12 @@ function pulseAt(a,mine){
   try{const pt=svg.node().createSVGPoint();pt.x=xy[0];pt.y=xy[1];const sp=pt.matrixTransform(root.node().getScreenCTM());if(mine)FX.slash(sp.x,sp.y)}catch(e){}
 }
 function outName(f){const N=window.NAMES_OUT||{};return N[f.id]||N[f.properties.name]||f.properties.name}
-// 最初の表示：スマホでも世界が大きく見えるよう、高さに合わせて拡大
+// 最初の表示：人が住んでいる範囲（北緯77度〜南緯57度）が入る大きさで、横はできるだけいっぱいに
 function homeT(){
   if(mode==="jreg")return d3.zoomIdentity;
-  const [[x0,y0],[x1,y1]]=path.bounds({type:"Sphere"});
-  const k=Math.max(1,Math.min(3,(H*0.8)/(y1-y0)));
-  const cy=st.playing?H/2:H*0.3;
-  return d3.zoomIdentity.translate(W/2,cy).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2);
+  const y0=proj([0,77])[1],y1=proj([0,-57])[1],h=Math.abs(y1-y0);
+  const k=Math.max(zoom.scaleExtent()[0],Math.min(H>W?1.25:1,H/h));
+  return d3.zoomIdentity.translate(W/2,st.playing?H*0.47:H*0.45).scale(k).translate(-W/2,-(y0+y1)/2);
 }
 function sizeMarkers(){
   root.selectAll("g.mk .dot").attr("r",Math.min(6,2.2*Math.sqrt(K))/K);
@@ -305,7 +313,7 @@ function focus(a){
     const [[x0,y0],[x1,y1]]=path.bounds(largestPart(f));
     k=Math.min(8,0.55/Math.max((x1-x0)/W,(y1-y0)/H));x=(x0+x1)/2;y=(y0+y1)/2;
   }else{
-    const p=PTS[a]||d3.geoCentroid(largestPart(f));[x,y]=proj(p);k=10;
+    const p=PTS[a]||geoCen(f);[x,y]=proj(p);k=10;
   }
   k=Math.max(1.5,k);
   // 結果シートに隠れないよう少し上に寄せる
@@ -480,7 +488,7 @@ function renderProf(){
   $("pfIcon").innerHTML=LOOK.ic(store.icon);{const b=LOOK.BN.find(x=>x.id===store.bn),n=$("pfName");n.style.background=b?b.bg:"";n.style.color=b?b.co:"";n.classList.toggle("bn",!!b)}
   const hc=store.home&&WB.get(store.home);$("pfHome").innerHTML=hc?`<img src="${flagURL(hc.a)}" alt="">${escH(hc.ja)}`:"🏳 出身国をえらぶ";
   if(window.GSX&&GSX.renderProf)GSX.renderProf();
-  if(document.activeElement!==$("pfName"))$("pfName").value=store.name||"";
+  if(document.activeElement!==$("pfName"))$("pfName").value=store.name||"";fitName();
   $("pfRate").textContent=PF.n?Math.round(PF.ok/PF.n*100)+"%":"—";
   $("pfPlays").textContent=PF.plays;$("pfCombo").textContent=PF.combo;$("pfWins").textContent=PF.wins;
   const el=Object.entries(PF.c).filter(([a,c])=>c[0]>=3&&byA.get(a)).map(([a,c])=>({a,n:c[0],r:c[1]/c[0]}));
@@ -498,6 +506,11 @@ function renderProf(){
   const H=store.hist||[];
   $("hHist").innerHTML=H.length?H.map(h=>`<div class="hi"><span class="hd">${escH(h.d)}</span><span class="hk">${escH(h.k)}</span><span class="hr${h.ok?" ok":""}">${escH(h.r)}</span></div>`).join(""):'<div class="hnone">まだ記録がありません。遊ぶとここに直近5回が出ます</div>';
 }
+// 名前が全部見えるように、枠に入らないときは字を小さくする
+const fitC=document.createElement("canvas").getContext("2d");
+function fitName(){const n=$("pfName");n.style.fontSize="";const w=n.clientWidth;if(!w)return;const cs=getComputedStyle(n),s=parseFloat(cs.fontSize),in_=w-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-4;
+  fitC.font=`${cs.fontWeight} ${s}px ${cs.fontFamily}`;const tw=fitC.measureText(n.value||"").width;if(tw>in_)n.style.fontSize=Math.max(11,Math.floor(s*in_/tw*2)/2)+"px"}
+$("pfName").addEventListener("input",fitName);addEventListener("resize",fitName);if(document.fonts)document.fonts.ready.then(fitName);
 $("pfName").onchange=$("pfName").onblur=()=>{const v=okName($("pfName").value);if(v){store.name=v;save()}else $("pfName").value=store.name||""};
 // アイコン・バナーをえらぶ窓は set.js
 $("icClose").onclick=()=>{$("iconPick").hidden=true};
@@ -580,17 +593,17 @@ function drawDocMap(a){
   const w=$("ddMapW"),sv=d3.select("#ddMap");sv.selectAll("*").remove();
   if(!feats.length){setTimeout(()=>{if(!$("dDetail").hidden)drawDocMap(a)},400);return}
   const Wd=w.clientWidth||400,Hd=w.clientHeight||230;sv.attr("viewBox",`0 0 ${Wd} ${Hd}`);
-  const f=featByA.get(a),pt=PTS[a]||(f?d3.geoCentroid(largestPart(f)):null);if(!pt)return;
-  const pj=d3.geoNaturalEarth1().rotate([-pt[0],0]);
-  if(f&&!TINY.has(a))pj.fitExtent([[Wd*.28,Hd*.28],[Wd*.72,Hd*.72]],largestPart(f));else pj.scale(Wd*6371/700).translate([Wd/2,Hd/2]);
-  const smax=Wd*6371/900;if(pj.scale()>smax)pj.scale(smax);
+  const f=featByA.get(a),pt=PTS[a]||(f?geoCen(f):null);if(!pt)return;
+  const pj=d3.geoMercator().rotate([-pt[0],0]),cos=Math.cos(pt[1]*Math.PI/180); // メルカトルは北や南ほど大きくなる（1/cos倍）ので、その分をもどして実際の距離で大きさを決める
+  if(f&&!TINY.has(a))pj.fitExtent([[Wd*.28,Hd*.28],[Wd*.72,Hd*.72]],largestPart(f));else pj.scale(Wd*6371/700*cos).translate([Wd/2,Hd/2]);
+  const smax=Wd*6371/900*cos;if(pj.scale()>smax)pj.scale(smax);
   const c0=pj(pt),tr=pj.translate();pj.translate([tr[0]+Wd/2-c0[0],tr[1]+Hd/2-c0[1]]);
-  pj.clipExtent([[-Wd,-Hd],[Wd*2,Hd*2]]);const pp=d3.geoPath(pj);
+  const yT=pj([pt[0],MLAT])[1],yB=pj([pt[0],-MLAT])[1];pj.clipExtent([[-Wd,Math.max(-Hd,yT)],[Wd*2,Math.min(Hd*2,yB)]]);const pp=d3.geoPath(pj);
   const g=sv.append("g").attr("class","z");
   g.append("g").selectAll("path").data(feats).join("path").attr("class",x=>"c"+(byNum.get(x.id)===a?" me":"")).attr("d",pp);
   const lb=[];
   const me0=pj(pt);
-  for(const x of feats){const xa=byNum.get(x.id);if(xa===a||NOLABEL.has(x.properties.name))continue;const part=largestPart(x),cc=pj(d3.geoCentroid(part));
+  for(const x of feats){const xa=byNum.get(x.id);if(xa===a||NOLABEL.has(x.properties.name))continue;const part=largestPart(x),cc=pj(geoCen(x));
     if(!cc||cc[0]<10||cc[0]>Wd-10||cc[1]<10||cc[1]>Hd-10||pp.area(part)<1800)continue;lb.push({t:xa?byA.get(xa).ja:outName(x),xy:cc,s:pp.area(part)})}
   lb.sort((p,q)=>q.s-p.s);const box=[];
   for(const l of lb.slice(0,14)){const ww=l.t.length*12;const b=[l.xy[0]-ww/2,l.xy[1]-10,l.xy[0]+ww/2,l.xy[1]+4];if(Math.abs(l.xy[0]-me0[0])<70&&Math.abs(l.xy[1]-me0[1])<26)continue;if(box.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;box.push(b);g.append("text").attr("x",l.xy[0]).attr("y",l.xy[1]).attr("text-anchor","middle").attr("opacity",.7).text(l.t)}
@@ -660,7 +673,7 @@ $("gNext").onclick=()=>{FX.SFX.tap();if(gI<GUIDE.length-1){gI++;renderGuide()}el
 $("gBack").onclick=()=>{FX.SFX.tap();menu()};
 // ---- 地域編：日本（8地方） ----
 let JT=null;const J={};
-function jLoad(){if(JT)return Promise.resolve(JT);return fetch("japan-pref.json?v=1.5.0").then(r=>r.json()).then(t=>(JT=t))}
+function jLoad(){if(JT)return Promise.resolve(JT);return fetch("japan-pref.json?v=1.5.1").then(r=>r.json()).then(t=>(JT=t))}
 const JADJ={hk:["th"],th:["hk","kt","cb"],kt:["th","cb"],cb:["th","kt","kk"],kk:["cb","cg","sk"],cg:["kk","sk","ks"],sk:["kk","cg","ks"],ks:["cg","sk"]};
 function jStart(){
   FX.SFX.tap();
@@ -709,12 +722,12 @@ $("jBack").onclick=()=>{FX.SFX.tap();FX.bgm(false);home()};
 // ---- 資料：左側通行の国マップ ----
 function drawLeft(){
   const svg=d3.select("#dLeftMap");if(!feats.length){setTimeout(drawLeft,400);return}
-  svg.selectAll("*").remove();const Wd=960,Hd=480;svg.attr("viewBox",`0 0 ${Wd} ${Hd}`);
+  svg.selectAll("*").remove();const Wd=960,Hd=960;svg.attr("viewBox",`0 0 ${Wd} ${Hd}`);
   const ff=feats;
-  const pj=d3.geoNaturalEarth1().fitExtent([[4,4],[Wd-4,Hd-4]],{type:"FeatureCollection",features:ff}),pp=d3.geoPath(pj);
+  const pj=merc(Wd-8,Wd/2,Hd/2),pp=d3.geoPath(pj);
   const L=new Set(C.filter(c=>c.drive==="L").map(c=>c.a));
   svg.append("g").selectAll("path").data(ff).join("path").attr("class",f=>"c"+(L.has(byNum.get(f.id))&&!TINY.has(byNum.get(f.id))?" l":"")).attr("d",pp);
-  const dots=C.filter(c=>c.drive==="L"&&TINY.has(c.a)).map(c=>{const f=featByA.get(c.a);const p=PTS[c.a]||(f?d3.geoCentroid(f):null);return p?pj(p):null}).filter(Boolean);
+  const dots=C.filter(c=>c.drive==="L"&&TINY.has(c.a)).map(c=>{const f=featByA.get(c.a);const p=PTS[c.a]||(f?geoCen(f):null);return p?pj(p):null}).filter(Boolean);
   svg.append("g").selectAll("circle").data(dots).join("circle").attr("class","dot").attr("r",4).attr("cx",d=>d[0]).attr("cy",d=>d[1]);
 }
 $("dLeft").onclick=()=>{FX.SFX.tap();const w=$("dLeftW");w.hidden=!w.hidden;if(!w.hidden)drawLeft()};
@@ -1244,9 +1257,18 @@ $("nmOk").onclick=()=>{$("netMsg").hidden=true};
 function fb(){return fbInit().then(x=>{if(NET.db){NET.db.goOnline();if(!NET.h.size)netIdle()}return netUp().then(()=>gate(x)).then(()=>x)})}
 // つながったら1回だけ：出入り禁止でないか、管理者が直した名前がないかを見る。名簿（管理者だけが読める）に名前を書く
 let gateP=null,gateU="";
-function gate({db,uid}){if(gateP&&gateU===uid)return gateP;gateU=uid;gateP=Promise.all(["bans","names","testers"].map(k=>db.ref(k+"/"+uid).once("value"))).then(([b,n,t])=>{
+// Googleログイン中の人は、Googleのアカウントの番号（メールアドレスではない）でも見る。記録を消して新しいIDになっても、同じGoogleなら止まる
+function googleId(){const u=firebase.auth().currentUser,p=u&&(u.providerData||[]).find(x=>x&&x.providerId==="google.com");return p&&/^[0-9A-Za-z_-]{1,64}$/.test(p.uid||"")?p.uid:""}
+async function gateG(db,uid,banned){const g=googleId();if(!g)return banned;
+  try{
+    if(!(await db.ref("gl/"+uid).once("value")).exists())await db.ref("gl/"+uid).set(g); // 管理者が、Googleのアカウントごと止められるように
+    const gb=(await db.ref("gbans/"+g).once("value")).val()===true;
+    if(gb&&!banned)await db.ref("bans/"+uid).set(true);      // 新しいIDも止める
+    return banned||gb}
+  catch(e){return banned}} // Firebaseのルールが古いときは、今までどおりIDだけで見る
+function gate({db,uid}){const key=uid+"|"+googleId();if(gateP&&gateU===key)return gateP;gateU=key;gateP=Promise.all(["bans","names","testers"].map(k=>db.ref(k+"/"+uid).once("value"))).then(async([b,n,t])=>{
     if(t.val()===true&&!store.tester){store.tester=1;save();setTimeout(()=>{if(window.GSX){GSX.ev("inst",{});renderProf()}},50)}
-    if(b.exists())throw Object.assign(new Error("ban"),{code:"geo/ban"});
+    if(await gateG(db,uid,b.exists()))throw Object.assign(new Error("ban"),{code:"geo/ban"});
     const v=n.val();if(v&&v.n&&v.t!==store.nmT){store.nmT=v.t;store.name=String(v.n).slice(0,10);save();renderProf()}
     const key=today()+store.name+uid;if(store.name&&store.plT!==key)db.ref("pl/"+uid).set({n:store.name.slice(0,10),i:store.icon||"🌏",t:TS()}).then(()=>{store.plT=key;save()},()=>{});
   },e=>{gateP=null}).catch(e=>{if(!(e&&e.code==="geo/ban"))gateP=null;throw e});return gateP}
@@ -1277,22 +1299,32 @@ function fbInit(){
 const rkKey=(s,t)=>(100-s)*1e8+Math.min(t,99999999);
 // ランキングに一緒に送る見た目（出身国・二つ名・バッジ）。2回目の称号で中身が増える
 function rkLook(){const o={c:store.home||""};if(window.GSX&&GSX.look)Object.assign(o,GSX.look());return o}
-function rankSubmit(path,s,t){fb().then(({db,uid})=>db.ref("rank/"+path+"/"+uid).set(Object.assign({n:(store.name||"ななし").slice(0,10),i:store.icon||"🌏",s,t,k:rkKey(s,t),ts:firebase.database.ServerValue.TIMESTAMP},rkLook()))).catch(()=>{})}
+function rankPut(path,v){fb().then(({db,uid})=>db.ref("rank/"+path+"/"+uid).set(Object.assign({n:(store.name||"ななし").slice(0,10),i:store.icon||"🌏",ts:firebase.database.ServerValue.TIMESTAMP},v,rkLook()))).catch(()=>{})}
+const rankSubmit=(path,s,t)=>rankPut(path,{s,t,k:rkKey(s,t)});
 // 月ごとのランキングのキー（例：202612）
 function mon(off){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+(off||0));return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}`}
-const rkTabs=()=>[["d","今日の5問"]].concat(Object.keys(MODES).filter(m=>!isFeat(m)||featReady(m)).map(m=>[m,MODES[m].name.replace("編","")]));
+const rkTabs=()=>[["d","今日の5問"]].concat(Object.keys(MODES).filter(m=>!isFeat(m)||featReady(m)).map(m=>[m,MODES[m].name.replace("編","")]),[["tr:all","世界一周"]]);
+// 世界一周タイムアタック：rank/tr/地域/月/uid = {…,s:国の数,x:まちがいの数,t:時間（ミリ秒）,k:時間}。タブの名前は "tr:all"・"tr:eu" など
+const TRR=[["all","全世界"],["eu","ヨーロッパ"],["as","アジア"],["af","アフリカ"],["na","北・中米"],["sa","南アメリカ"],["oc","オセアニア"]];
+const rkPath=(ed,m)=>ed.startsWith("tr:")?`tr/${ed.slice(3)}/${m}`:`e/${ed}/${m}`;
+const fmtM=ms=>`${ms/60000|0}:${(ms/1000%60).toFixed(1).padStart(4,"0")}`;
+// その月の自分のいちばん速い時間だけを送る。送ったら true
+function rankTour(rg,n,miss,t){const ed="tr:"+rg,m=mon(),R2=(store.rk2=store.rk2||{}),M=(R2[m]=R2[m]||{}),b=M[ed];if(b&&b.t<=t)return false;M[ed]={s:n,t};save();
+  rankPut(rkPath(ed,m),{s:n,x:miss,t,k:t});return true}
 let rkMon=0;
 function fmtT(ms){return (ms/1000).toFixed(1)+"秒"}
 function showRank(tab){
   tab=tab||"d";$("rank").hidden=false;showRank.tab=tab;
   $("rkMon").hidden=tab==="d";document.querySelectorAll("#rkMon button").forEach(b=>b.classList.toggle("on",+b.dataset.m===rkMon));
-  $("rkTabs").innerHTML=rkTabs().map(([k,v])=>`<button data-k="${k}"${k===tab?' class="on"':""}>${v}</button>`).join("");
-  document.querySelectorAll("#rkTabs button").forEach(b=>b.onclick=()=>{FX.SFX.tap();showRank(b.dataset.k)});
+  const tr=tab.startsWith("tr:");
+  $("rkTabs").innerHTML=rkTabs().map(([k,v])=>`<button data-k="${k}"${k===tab||tr&&k==="tr:all"?' class="on"':""}>${v}</button>`).join("");
+  $("rkReg").hidden=!tr;$("rkReg").innerHTML=tr?TRR.map(([k,v])=>`<button data-k="tr:${k}"${"tr:"+k===tab?' class="on"':""}>${v}</button>`).join(""):"";
+  document.querySelectorAll("#rkTabs button,#rkReg button").forEach(b=>b.onclick=()=>{FX.SFX.tap();showRank(b.dataset.k)});
   const mk=mon(rkMon);
-  $("rkNote").textContent=tab==="d"?"今日の5問の最初の1回の記録。毎日0時にリセット":`${mk.slice(0,4)}年${+mk.slice(4)}月のランキング。10問の正解数、同じなら合計時間が短いほうが上。1人1つ（その月の自己ベスト）。毎月1日にリセット、上位3名は二つ名とバッジ`;
+  $("rkNote").textContent=tab==="d"?"今日の5問の最初の1回の記録。毎日0時にリセット":tr?`${mk.slice(0,4)}年${+mk.slice(4)}月の、世界一周タイムアタックのランキング。時間が短いほうが上（まちがい・あとまわしは3秒プラス）。1人1つ（その月の自己ベスト）。毎月1日にリセット、上位3名は二つ名とバッジ`:`${mk.slice(0,4)}年${+mk.slice(4)}月のランキング。10問の正解数、同じなら合計時間が短いほうが上。1人1つ（その月の自己ベスト）。毎月1日にリセット、上位3名は二つ名とバッジ`;
   $("rkList").innerHTML='<div class="hnone">読み込み中…</div>';$("rkNear").hidden=true;
-  const path=tab==="d"?"d/"+today().replace(/-/g,""):"e/"+tab+"/"+mk;
-  const TOP=50,rowH=(r,i,uid)=>`<div class="rk${r.uid===uid?" me":""}${i<3?" top"+(i+1):""}" data-u="${escH(r.uid)}"><b class="rn">${i<3?["🥇","🥈","🥉"][i]:i+1}</b><span class="ri">${LOOK.ic(r.i||"🌏")}</span><span class="rnm"><span class="rnl">${r.c&&WB.has(r.c)?`<img class="rkf" src="${flagURL(r.c)}" alt="">`:""}${LOOK.nm(shN(r.n),r.bn)}${r.ws>=2?`<em class="rws">🔥${+r.ws|0}連勝</em>`:""}</span><span class="rnt">${window.GSX&&GSX.rkTitle?GSX.rkTitle(r):""}</span></span><span class="rs">${r.s}問</span><span class="rt">${fmtT(r.t||0)}</span>${r.uid===uid?"<i></i>":'<button class="rkrp" title="おかしな記録・名前を知らせる" aria-label="通報">🚩</button>'}</div>`;
+  const path=tab==="d"?"d/"+today().replace(/-/g,""):rkPath(tab,mk);
+  const TOP=50,rowH=(r,i,uid)=>`<div class="rk${r.uid===uid?" me":""}${i<3?" top"+(i+1):""}" data-u="${escH(r.uid)}"><b class="rn">${i<3?["🥇","🥈","🥉"][i]:i+1}</b><span class="ri">${LOOK.ic(r.i||"🌏")}</span><span class="rnm"><span class="rnl">${r.c&&WB.has(r.c)?`<img class="rkf" src="${flagURL(r.c)}" alt="">`:""}${LOOK.nm(shN(r.n),r.bn)}${r.ws>=2?`<em class="rws">🔥${+r.ws|0}連勝</em>`:""}</span><span class="rnt">${window.GSX&&GSX.rkTitle?GSX.rkTitle(r):""}</span></span><span class="rs">${tr?fmtM(+r.t||0):r.s+"問"}</span><span class="rt">${tr?"ミス"+(+r.x||0):fmtT(r.t||0)}</span>${r.uid===uid?"<i></i>":'<button class="rkrp" title="おかしな記録・名前を知らせる" aria-label="通報">🚩</button>'}</div>`;
   const q0=db=>db.ref("rank/"+path).orderByChild("k"),toRows=snap=>{const a=[];snap.forEach(c=>{a.push(Object.assign({uid:c.key},c.val()))});return a};
   fb().then(({db,uid})=>q0(db).limitToFirst(TOP).once("value").then(async snap=>{
     let rows=toRows(snap);
@@ -1306,7 +1338,7 @@ function showRank(tab){
     document.querySelectorAll("#rank .rkrp").forEach(b=>b.onclick=()=>report(b.closest(".rk").dataset.u,rows.find(r=>r.uid===b.closest(".rk").dataset.u),path));
     isAdmin().then(ad=>{if(!ad||$("rank").hidden||store.strm)return;document.querySelectorAll("#rank .rk").forEach(el=>{const r=rows.find(x=>x.uid===el.dataset.u),b=document.createElement("button");b.className="rkdel";b.textContent="✕";b.title="この記録を消す（管理者）";
       b.onclick=()=>{if(!confirm(`「${r.n||"ななし"}」の記録を消しますか？（管理者）`))return;db.ref("rank/"+path+"/"+r.uid).remove().then(()=>showRank(tab),e=>alert(fbErr(e)))};el.append(b)})});
-    $("rkMe").textContent=my?`あなたは ${my}位`:joined?"あなたは500位より下":tab==="d"?"今日の5問を遊ぶと参加できます":rkMon?"先月は参加していません":"この編を10問遊ぶと参加できます";
+    $("rkMe").textContent=my?`あなたは ${my}位`:joined?"あなたは500位より下":tab==="d"?"今日の5問を遊ぶと参加できます":rkMon?"先月は参加していません":tr?"世界一周タイムアタックをクリアすると参加できます":"この編を10問遊ぶと参加できます";
   })).catch(e=>{$("rkList").innerHTML=`<div class="hnone">${escH(fbErr(e))}</div>`});
 }
 $("rkClose").onclick=()=>{FX.SFX.tap();$("rank").hidden=true};
@@ -1673,7 +1705,7 @@ function rtCheckRes(){
 // ハンデ：上級者（w）は攻撃が半分、「地方で正解」（答えが2）も半分
 function hcMul(p,a){return (p.hc&&p.hc.includes("w")?.5:1)*(a&&a.ok===2?.5:1)}
 // 答えの国の近く（1500km以内）か
-function cxy(a){if(PTS[a])return PTS[a];const f=featByA.get(a);return f?d3.geoCentroid(largestPart(f)):null}
+function cxy(a){if(PTS[a])return PTS[a];const f=featByA.get(a);return f?geoCen(f):null}
 function nearKm(a,set){const p=a&&cxy(a);if(!p)return Infinity;let m=Infinity;for(const b of set){const q=cxy(b);if(q)m=Math.min(m,d3.geoDistance(p,q)*6371)}return m}
 function rtRecompute(k){
   for(const p of B.players)Object.assign(p,{hp:p.hp0||HP0,raw:null,streak:0,out:false,outAt:undefined});
@@ -1836,14 +1868,14 @@ addEventListener("popstate",()=>{
   else if($("menu").hidden)menu();
   setTimeout(guard,0);
 });
-window.GS={WB,who,shN,okName,codeH,largestPart,isAdmin,trv,seeded,edCards,get feats(){return feats},get rand(){return B},loadScript,inGame:()=>!!(B&&B.on||RC&&RC.on||mgOn()||st.playing),dbURL:FBCFG.databaseURL,WS,store,save,MODES,C,byA,flagURL,escH,today,mon,fb,renderProf,renderTitle,isFeat,featReady,FX,get B(){return B},get mode(){return mode},get st(){return st},get RC(){return RC},menu,hidePanels,toHome,srvNow,fbErr,netHold,netFree,TS,newCode,newSeed,takeNick,nickHTML,addHist,confetti};
+window.GS={WB,who,shN,okName,codeH,largestPart,geoCen,merc,MLAT,isAdmin,showRank,rankTour,rkPath,trv,seeded,edCards,get feats(){return feats},get rand(){return B},loadScript,inGame:()=>!!(B&&B.on||RC&&RC.on||mgOn()||st.playing),dbURL:FBCFG.databaseURL,WS,store,save,MODES,C,byA,flagURL,escH,today,mon,fb,renderProf,renderTitle,isFeat,featReady,FX,get B(){return B},get mode(){return mode},get st(){return st},get RC(){return RC},menu,hidePanels,toHome,srvNow,fbErr,netHold,netFree,TS,newCode,newSeed,takeNick,nickHTML,addHist,confetti};
 // ---- 息抜きモード：開いたときだけ読みこむ ----
 let mgP=null;
-function loadMini(){if(!mgP){const l=document.createElement("link");l.rel="stylesheet";l.href="mini.css?v=1.5.0";document.head.append(l);
-  mgP=["mini-data.js","mini.js","mini-koma.js","mini-tower.js","mapv.js","mini-solo.js","mini-mj.js"].reduce((p,f)=>p.then(()=>loadScript(f+"?v=1.5.0")),Promise.resolve());mgP.catch(()=>{mgP=null})}return mgP}
+function loadMini(){if(!mgP){const l=document.createElement("link");l.rel="stylesheet";l.href="mini.css?v=1.5.1";document.head.append(l);
+  mgP=["mini-data.js","mini.js","mini-koma.js","mini-tower.js","mapv.js","mini-solo.js","mini-mj.js","mini-geo.js"].reduce((p,f)=>p.then(()=>loadScript(f+"?v=1.5.1")),Promise.resolve());mgP.catch(()=>{mgP=null})}return mgP}
 const netErr=()=>netMsg("読み込めませんでした。通信を確かめて、もう一度押してください。");
 $("goTour").onclick=()=>{FX.SFX.tap();loadMini().then(()=>MINI.open("","tour"),netErr)};
-let cmP=null;const loadCmap=()=>cmP||(cmP=loadScript("cmap.js?v=1.5.0"),cmP.catch(()=>{cmP=null}),cmP);
+let cmP=null;const loadCmap=()=>cmP||(cmP=loadScript("cmap.js?v=1.5.1"),cmP.catch(()=>{cmP=null}),cmP);
 $("goCmap").onclick=()=>{FX.SFX.tap();loadCmap().then(()=>CMAP.open(),netErr)};
 $("goLinks").onclick=()=>{FX.SFX.tap();toHome("links")};
 {const m=/^#m-([a-z0-9]{10})$/.exec(location.hash);if(m)loadCmap().then(()=>CMAP.view(m[1]),netErr)}
@@ -1854,7 +1886,8 @@ let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(f
 renderTitle();
 fetch("countries-50m.json").then(r=>r.json()).then(topo=>{
   // 海岸線の光は重いので使わない
-  feats=topojson.feature(topo,topo.objects.countries).features.filter(f=>f.properties.name!=="Antarctica");
+  const geos=topo.objects.countries.geometries;feats=topojson.feature(topo,topo.objects.countries).features;
+  const nbs=topojson.neighbors(geos);feats.forEach((f,i)=>{f.nb=nbs[i].map(j=>feats[j])}); // 陸でとなりの国（地図パズルの色分けに使う）
   feats.forEach(f=>{if(f.properties.name==="Kosovo")f.id="XK"});
   for(const f of feats){const a=byNum.get(f.id);if(a)featByA.set(a,f)}
   $("load").remove();draw();

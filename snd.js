@@ -17,6 +17,9 @@ FX.addBgm("koma",{bpm:152,play(i,at,st){const s=i%16,b=Math.floor(i/16)%4,r=bass
 // 国ぶっ飛ばし：明るく軽い、空を飛ぶ感じ（126BPM、C）
 {const ch=[[60,64,67],[65,69,72],[62,65,69],[67,71,74]],m=seq(`76 . 79 . 84 . 83 79 . . 76 . 79 . . .  77 . 81 . 84 . 86 84 . . 81 . 77 . . .  74 . 77 . 81 . 79 77 . . 74 . 77 . . .  79 . 83 . 86 . 88 86 . 83 . 79 . . . .`);
 FX.addBgm("toss",{bpm:126,play(i,at,st){const s=i%16,c=ch[Math.floor(i/16)%4];if(s===0||s===8)kick(at,.25);if(s===4||s===12)noise(.05,{vol:.05,at,from:3500,to:2500,q:1.5});if(s%4===2)shk(at,.02);if(s%8===0)soft(c[0]-24,st*5,at,.14,"sine");if(s%4===2)c.forEach(n=>soft(n,st*1.3,at,.022,"square",1800));const n=m[i%64];if(n)soft(n,st*2,at,.06)}})}
+// ジオ・コンボ：考えごとのじゃまをしない、明るいパズル風（100BPM、F）
+{const ch=[[53,57,60,64],[50,53,57,60],[55,58,62,65],[48,52,55,58]],m=seq(`72 . . 76 . . 77 . . . 76 . 72 . . .  74 . . 77 . . 76 . . . 74 . 69 . . .  70 . . 74 . . 77 . . . 74 . 70 . . .  72 . . 76 . . 79 . . . 76 . 72 . . .`);
+FX.addBgm("geo",{bpm:100,play(i,at,st){const s=i%16,c=ch[Math.floor(i/16)%4];if(s===0||s===8)soft(c[0]-12,st*4,at,.14,"sine");if(s===4||s===12)tick(at,.025);if(s%4===2)c.slice(1).forEach(n=>soft(n,st*1.2,at,.02,"triangle",1500));const n=m[i%64];if(n)pluck(n,at,.04)}})}
 // 国カード：落ち着いた作戦タイム（88BPM、Am）
 {const ch=[[57,60,64,67],[53,57,60,64],[50,53,57,60],[52,56,59,62]],m=seq(`. . 76 . . 74 72 . . . 71 . 72 . . .  . . 72 . . 71 69 . . . 67 . 69 . . .  . . 74 . . 72 69 . . . 65 . 69 . . .  . . 71 . . 68 71 . . . 74 . 71 . . .`);
 FX.addBgm("card",{bpm:88,play(i,at,st){const s=i%16,c=ch[Math.floor(i/16)%4];if(s===0||s===7||s===10)soft(c[0]-12,st*3,at,.15,"sine");if(s===4||s===12)tick(at,.03);if(s%4===2)shk(at,.014);if(s===0)c.forEach((n,k)=>soft(n,st*12,at+k*.03,.026,"triangle",1300));const n=m[i%64];if(n)pluck(n,at,.045)}})}

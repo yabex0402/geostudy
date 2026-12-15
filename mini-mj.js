@@ -14,7 +14,7 @@ const EQ=new Set("ec co br id ke ug st".split(" ")),SOUTH=new Set("bw sz ls mg r
 const BIG=new Set("ru ca us cn br au in ar kz mx id dz".split(" ")),MINIS=new Set("ad li mc sm mt lu sg mu st to".split(" "));
 // 収録していない国の、陸でとなりの国（収録国は mini-data.js の n を使う）
 const NX={ma:"dz es",dz:"ma tn ml",et:"ke",cm:"ng",ci:"gh ml",zm:"tz mz zw bw na",zw:"za bw mz zm",mz:"tz zm zw za sz",hn:"gt ni sv",ni:"hn cr",sv:"gt hn",bz:"mx gt",ht:"do",ve:"co br gy",gy:"ve br sr",sr:"gy br"};
-// 3枚組に使う属性。2つ以上同じなら1組。数が少ない RARE は、1つ同じだけで1組。
+// 3枚組に使う属性。大属性（RARE。数が少ない、めずらしい属性）は1つ同じなら1組、小属性（よくある属性）は2つ以上同じなら1組。
 // 北半球・右側通行・ラテン文字・海沿い・ふつうの大きさ・国旗の色は、多すぎてすぐそろうので、組には使わない（役には使う）
 const AT=[["eu","ヨーロッパ"],["as","アジア"],["af","アフリカ"],["na","北アメリカ・中米"],["sa","南アメリカ"],["oc","オセアニア"],["s","星の旗"],["c","十字の旗"],["t","三色旗"],["m","月の旗"],["i","島国"],["l","内陸国"],["L","左側通行"],["C","キリル文字"],["A","アラビア文字"],["S","南半球"],["E","赤道の国"],["B","巨大国"],["M","ミニ国家"]],BIT={};AT.forEach(([k],i)=>BIT[k]=1<<i);const RARE=BIT.m|BIT.E|BIT.B|BIT.M,same=m=>!!(m&(m-1)||m&RARE);
 const T={};for(const x of RAW.split(/[|\n]/)){const [a,co,mk,te,sc]=x.split(" "),c=WC.by.get(a);const t=T[a]={a,ja:c.ja,reg:c.reg,co,mk:mk==="-"?"":mk,te,sc,left:LEFT.has(a),hemi:EQ.has(a)?"E":SOUTH.has(a)?"S":"N",size:BIG.has(a)?"B":MINIS.has(a)?"M":""};
@@ -26,11 +26,12 @@ const post=(x,w)=>`<svg viewBox="0 0 48 40" aria-hidden="true"><path d="M8 37h32
 const Z={Z1:["赤帯",PB("M18 36V8q6-7 12 0v28z","#fff",'<path d="M18 13h12v7H18z" fill="#e8453c"/>')],Z2:["黒ななめ",PB("M17 36V4h14v32z","#fff",'<path d="M17 18l14-8v9l-14 8z" fill="#16202f"/>')],Z3:["黄ポール",PB("M20 36V4h8v32z","#ffcc33",'<path d="M20 10h8v4h-8zM20 19h8v4h-8z" fill="#16202f"/>')],Z4:["青あたま",PB("M18 36V13q6-5 12 0v23z","#fff",'<circle cx="24" cy="9" r="7" fill="#2f6fc4" stroke="#0f1a2c" stroke-width="2.600"/>')],Z5:["しま石",PB("M13 36V14q11-10 22 0v22z","#fff",'<path d="M14 18h20v5H14zM14 28h20v5H14z" fill="#16202f"/>')],Z6:["矢羽",PB("M12 6h24v22H12zM22 28h4v8h-4z","#e8453c",'<path d="M16 10l8 7-8 7h5l8-7-8-7z" fill="#fff"/>')],Z7:["緑の丸",PB("M22 36V20h4v16z","#8a96a6",'<circle cx="24" cy="13" r="9" fill="#3aa56b" stroke="#0f1a2c" stroke-width="2.600"/><circle cx="24" cy="13" r="4" fill="#fff"/>')]};
 const ZK=Object.keys(Z),isZ=t=>t[0]==="Z",name=t=>isZ(t)?Z[t][0]:T[t].ja;
 const ALL=CT.concat(ZK);
+const big=m=>AT.filter(([k])=>m&BIT[k]&&RARE&BIT[k]),small=m=>AT.filter(([k])=>m&BIT[k]&&!(RARE&BIT[k])); // 大属性・小属性に分ける
 const ORD=Object.fromEntries(["eu","as","af","na","sa","oc"].map((r,i)=>[r,i])),sortT=h=>h.slice().sort((a,b)=>(isZ(a)?9:ORD[T[a].reg])-(isZ(b)?9:ORD[T[b].reg])||(a<b?-1:a>b?1:0));
 
 // ================= 役の判定 =================
 // 3枚組か：{k:"n" 隣国,"z" ボラード,"a" 属性, t:名前}
-function tri(a,b,c){const z=isZ(a)+isZ(b)+isZ(c);if(z)return z===3&&a===b&&b===c?{k:"z",t:"同じボラード"}:null;if(nb(a,b)+nb(b,c)+nb(a,c)>=2)return {k:"n",t:"隣国つながり"};const m=T[a].bit&T[b].bit&T[c].bit;if(!same(m))return null;return {k:"a",t:AT.filter((_,i)=>m&(1<<i)).map(x=>x[1]).slice(-2).join("＋")}}
+function tri(a,b,c){const z=isZ(a)+isZ(b)+isZ(c);if(z)return z===3&&a===b&&b===c?{k:"z",t:"同じボラード"}:null;if(nb(a,b)+nb(b,c)+nb(a,c)>=2)return {k:"n",t:"隣国つながり"};const m=T[a].bit&T[b].bit&T[c].bit;if(!same(m))return null;const B=big(m);return {k:"a",b:B.length>0,t:(B.length?B:small(m).slice(-2)).map(x=>x[1]).join("＋")}}
 const okT=(a,b,c)=>{if(isZ(a)||isZ(b)||isZ(c))return a===b&&b===c;return same(T[a].bit&T[b].bit&T[c].bit)||nb(a,b)+nb(b,c)+nb(a,c)>=2};
 const okP=(a,b)=>isZ(a)||isZ(b)?a===b:nb(a,b);
 // 上がりの形をすべて調べる。cb(組の配列, 2枚組) が true を返したら、そこでやめる
@@ -64,6 +65,25 @@ function group(h,nm){const n=h.length,used=new Array(n).fill(false);let B=null,S
     if(S.length<3-nm)for(let j=i+1;j<n;j++)if(!used[j])for(let k=j+1;k<n;k++)if(!used[k]&&okT(h[i],h[j],h[k])){used[i]=used[j]=used[k]=true;S.push([i,j,k]);go(i+1);S.pop();used[i]=used[j]=used[k]=false}
     if(!P)for(let j=i+1;j<n;j++)if(!used[j]&&okP(h[i],h[j])){used[i]=used[j]=true;P=[i,j];go(i+1);P=null;used[i]=used[j]=false}
     go(i+1)};go(0);return B||{v:0,s:[],p:null}}
+// ---- そろいそうな役 ----
+// h の中で、条件に合う組（3枚組 f3・2枚組 f2）をできるだけ多く作ったとき、あと何組たりないか。want＝必要な3枚組の数
+function lack(h,want,f3,f2){const n=h.length,T3=[],T2=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){if(f2&&f2(h[i],h[j]))T2.push(1<<i|1<<j);for(let k=j+1;k<n;k++)if(f3(h[i],h[j],h[k]))T3.push(1<<i|1<<j|1<<k)}
+  const goal=want+(f2?1:0);let B=0,left=6000;const pr=m=>f2&&T2.some(q=>!(q&m))?1:0;
+  const go=(from,m,c)=>{const v=c+(c<=want?pr(m):0);if(v>B)B=v;if(c===want||B===goal||left--<0)return;for(let i=from;i<T3.length;i++)if(!(T3[i]&m)){go(i+1,m|T3[i],c+1);if(B===goal)return}};go(0,0,0);return goal-B}
+// 返すもの：[{n:役の名前, l:あと何組, u:数え方, p:点}]。近い順、同じなら点の高い順
+function hints(h,melds){const nm=melds.length,out=[],C=h.filter(t=>!isZ(t)),add=(n,l,p,u)=>{if(l<=1||l===2&&p>=4000)out.push({n,l,p,u:u||"組"})};
+  if(!nm){const ev=(n,p,f)=>{const q=C.filter(t=>f(T[t]));if(q.length>=5)add(n,lack(q,3,okT,okP),p)};
+    for(const [k,n] of [["r","赤い旗"],["b","青い旗"],["g","緑の旗"],["y","黄色い旗"]])ev(n,1500,t=>t.co.includes(k));
+    ev("北半球づくし",1500,t=>t.hemi==="N");ev("南半球づくし",2000,t=>t.hemi==="S");
+    for(const [k,n] of [["s","★ 星の旗"],["c","✚ 十字の旗"],["t","三色旗"],["m","☾ 月の旗"]])ev(n,4000,t=>t.mk.includes(k));
+    for(const r of new Set(C.map(t=>T[t].reg)))ev(`大陸ひと色（${WC.RG[r]}）`,4000,t=>t.reg===r);
+    ev("島国づくし",4000,t=>t.te==="i");ev("左側通行づくし",4000,t=>t.left);
+    add("隣国づくし",lack(h,3,(a,b,c)=>!isZ(a)&&!isZ(b)&&!isZ(c)&&nb(a,b)+nb(b,c)+nb(a,c)>=2,okP),4000);
+    const hm=k=>lack(C.filter(t=>T[t].hemi===k),1,okT);if(C.filter(t=>T[t].hemi==="E").length>=2)add("赤道ライン",hm("E")+hm("N")+hm("S"),8000);
+    const rg=new Set(C.map(t=>T[t].reg)).size,zs=h.filter(isZ),zk=new Set(zs).size,d=6-rg+Math.max(0,4-zk)+(C.length>rg||zs.length>zk?0:1);if(d<=3)out.push({n:"世界一周",l:d,p:24000,u:"枚"})}
+  const of=k=>C.filter(t=>T[t].size===k);if(of("B").length>=3)add("巨大国家",lack(of("B"),2,okT),8000);if(of("M").length>=2)add("ミニ国家入り",lack(of("M"),1,okT),1500);
+  const zs=h.filter(isZ);if(zs.length+nm*3>=5)add("ボラードづくし",lack(zs,3-nm,okT,okP),24000);
+  return out.sort((a,b)=>a.l-b.l||b.p-a.p)}
 // CPU：捨てる牌をえらぶ
 function think(h,nm,seen,lvl){let B=null;const ws={};for(const t of [...new Set(h)]){const i=h.indexOf(t),r=h.filter((_,k)=>k!==i),g=group(r,nm);let v=g.v+Math.random()*6;if(g.s.length+nm>=2){const w=waits(r,nm,seen);if(w.length){v+=80+w.length*3;ws[t]=w.length}}if(!B||v>B.v)B={v,t}}return {x:B.t,r:ws[B.t]||0}}
 
@@ -72,24 +92,36 @@ const svgT=t=>isZ(t)?Z[t][1]:`<img src="${flagURL(t)}" alt="" draggable="false">
 const tile=(t,x,tag)=>`<${tag||"div"} class="mjt${isZ(t)?" z":""}${x||""}" data-t="${t}">${svgT(t)}<b>${name(t)}</b></${tag||"div"}>`;
 function info(t){if(isZ(t))return `<div class="mjin"><div class="mjih">${svgT(t)}<b>${name(t)}</b></div><p>ボラード牌（同じものが4枚ある）。同じ3枚で1組、同じ2枚で2枚組。ポンができる。</p></div>`;
   const c=T[t],CO={r:"赤",b:"青",g:"緑",y:"黄",w:"白",k:"黒",o:"オレンジ"},ns=CT.filter(b=>nb(t,b)).map(b=>T[b].ja);
-  const l=[["大陸",WC.RG[c.reg]],["旗の色",[...c.co].map(k=>CO[k]).join("・")],["旗のもよう",[...c.mk].map(k=>({s:"★星",c:"✚十字",t:"三色旗",m:"☾月"})[k]).join("・")||"なし"],["地形",{i:"島国",l:"内陸国",c:"海沿い"}[c.te]],["通行",c.left?"左側":"右側"],["文字",{l:"ラテン文字",c:"キリル文字",a:"アラビア文字",x:"その国の文字"}[c.sc]],["場所",{N:"北半球",S:"南半球",E:"赤道の国"}[c.hemi]],["大きさ",{B:"巨大国",M:"ミニ国家","":"ふつう"}[c.size]],["陸でとなり",ns.join("・")||"なし"]];
-  return `<div class="mjin"><div class="mjih">${svgT(t)}<b>${c.ja}</b></div><dl>${l.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>`}
+  const B=big(c.bit),S=small(c.bit),l=[["旗の色",[...c.co].map(k=>CO[k]).join("・")],["そのほか",[c.hemi==="N"?"北半球":"",c.left?"":"右側通行",{l:"ラテン文字",x:"その国の文字"}[c.sc],c.te==="c"?"海沿い":"",c.size?"":"ふつうの大きさ"].filter(Boolean).join("・")],["陸でとなり",ns.join("・")||"なし"]];
+  return `<div class="mjin"><div class="mjih">${svgT(t)}<b>${c.ja}</b></div><div class="mjat big"><h5>大属性<small>1つ同じなら3枚組</small></h5><p>${B.map(x=>`<i>${x[1]}</i>`).join("")||"<u>なし</u>"}</p></div><div class="mjat"><h5>小属性<small>2つ以上同じなら3枚組</small></h5><p>${S.map(x=>`<i>${x[1]}</i>`).join("")}</p></div><dl>${l.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>`}
 const GC=["#e8453c","#2f6fc4","#3aa56b","#c98a1b"];
 const YK=[["易",[["基本上がり","形がそろえばOK",1000],["赤い旗・青い旗・緑の旗・黄色い旗","全部の国旗にその色が入っている",1500],["北半球づくし","全部が北半球の国",1500],["南半球づくし","全部が南半球の国",2000],["ミニ国家入り","ミニ国家だけの3枚組がある",1500],["隣国・ボラードの組","1組につき",500],["リーチ","あと1枚で宣言",1000]]],["中",[["★星の旗・✚十字の旗・三色旗・☾月の旗","全部の国旗にそのもよう",4000],["大陸ひと色","全部が同じ大陸",4000],["島国づくし・左側通行づくし","全部が同じ",4000],["隣国づくし","3枚組が全部、隣国つながり",4000]]],["難",[["巨大国家","巨大国だけの3枚組が2つ以上",8000],["赤道ライン","赤道の国の3枚組＋北だけの組＋南だけの組",8000]]],["役満",[["世界一周","6大陸の国＋ちがうボラード4種類＋どれか1枚が重なる",24000],["ボラードづくし","全部ボラード",24000]]]];
+// 大属性・小属性の一覧（遊び方の説明に出す）
+const cntA=k=>CT.filter(t=>T[t].bit&BIT[k]).length,chipA=ks=>ks.map(k=>`<i>${AT.find(x=>x[0]===k)[1]}<small>${cntA(k)}</small></i>`).join("");
+const attrHTML=`<div class="mjar"><h4>3枚組になる属性</h4>
+  <div class="mjat big"><h5>大属性<small>めずらしい属性。<b>1つ</b>同じなら3枚組</small></h5><p>${chipA(AT.map(x=>x[0]).filter(k=>RARE&BIT[k]))}</p><span>例：トルコ・チュニジア・パキスタン →「月の旗」が同じ → ○</span></div>
+  <div class="mjat"><h5>小属性<small>よくある属性。<b>2つ以上</b>同じなら3枚組</small></h5><dl><dt>大陸</dt><dd>${chipA(["eu","as","af","na","sa","oc"])}</dd><dt>旗のもよう</dt><dd>${chipA(["s","c","t"])}</dd><dt>地形・場所</dt><dd>${chipA(["i","l","S"])}</dd><dt>通行・文字</dt><dd>${chipA(["L","C","A"])}</dd></dl><span>例：デンマーク・スイス・アイスランド →「ヨーロッパ」と「十字の旗」が同じ → ○<br>「ヨーロッパ」だけ同じ → ×</span></div>
+  <div class="mjat non"><h5>組には使わない<small>役にだけ使う</small></h5><p><i>旗の色</i><i>北半球</i><i>右側通行</i><i>ラテン文字</i><i>海沿い</i><i>ふつうの大きさ</i></p></div>
+  <p class="mjnt">小さい数字は、その属性をもつ国の数。牌を長く押すと、その国の大属性と小属性が見られます。</p></div>`;
 const yakuHTML=`<details class="mjyk"><summary>役と点数の一覧</summary>${YK.map(([l,r])=>`<h4 class="l${l}">${l}</h4>${r.map(([n,d,p])=>`<div><b>${n}</b><span>${d}</span><em>${p.toLocaleString()}</em></div>`).join("")}`).join("")}</details>`;
 
 window.MINI.add("mj",{nm:"国の麻雀",ds:"国旗の牌をそろえる、4人の麻雀",dom:true,four:true,art:'<svg viewBox="0 0 48 48"><rect x="5" y="9" width="17" height="30" rx="4" fill="#fff" stroke="#0f1a2c" stroke-width="3"/><rect x="26" y="9" width="17" height="30" rx="4" fill="#fff" stroke="#0f1a2c" stroke-width="3"/><circle cx="13.500" cy="24" r="5" fill="#e8453c"/><path d="M30 17h9v4h-9z" fill="#2f6fc4"/><path d="M30 27h9v4h-9z" fill="#e8453c"/></svg>',
-  rule:["1枚引いて1枚すてる。3枚組を3つと、2枚組を1つ（合わせて11枚）そろえたら上がり","3枚組①：陸でつながる3か国（フランス→ドイツ→ポーランドなど）","3枚組②：同じ属性が2つある3か国（ヨーロッパ＋十字の旗、島国＋左側通行など）。月の旗・赤道の国・巨大国・ミニ国家は、1つ同じだけでOK","3枚組③：同じボラード3枚","2枚組：陸でとなりの2か国か、同じボラード2枚","ほかの人がすてた牌でも上がれる（ロン）。ボラードは、2枚持っていればポンできる","あと1枚になったらリーチできる。点が増えるが、手は変えられなくなる","4局で25000点から始めて、点がいちばん多い人の勝ち。牌を長く押すと、属性が見られる"],
-  more:yakuHTML,
+  rule:["1枚引いて1枚すてる。3枚組を3つと、2枚組を1つ（合わせて11枚）そろえたら上がり","3枚組①：陸でつながる3か国（フランス→ドイツ→ポーランドなど）","3枚組②：同じ属性をもつ3か国。大属性（めずらしい属性）なら1つ、小属性（よくある属性）なら2つ以上同じでそろう。くわしくは下の表","3枚組③：同じボラード3枚","2枚組：陸でとなりの2か国か、同じボラード2枚","ほかの人がすてた牌でも上がれる（ロン）。ボラードは、2枚持っていればポンできる","あと1枚になったらリーチできる。点が増えるが、手は変えられなくなる","4局で25000点から始めて、点がいちばん多い人の勝ち。牌を長く押すと、属性が見られる","そろった組は、手牌の左に自動でならぶ。そろいそうな役も教えてくれる（設定でOFFにできる）"],
+  more:attrHTML+yakuHTML,
   async play(m){
     const me=m.me,N=4,R0=rng(m.seed),first=R0()*4|0,pts=[25000,25000,25000,25000],lines=[],dom=$("mgDom"),od=[1,2,3].map(k=>(me+k)%4),nmOf=i=>i===me?"あなた":m.ps[i].name;
-    score(m,pts.map(x=>x.toLocaleString()));let G=null,sel=null,ready=null,hint="";
+    score(m,pts.map(x=>x.toLocaleString()));let G=null,sel=null,ready=null,hint="",hintC={k:"",v:[]};
     // ---- かく ----
     const seenOf=()=>{const s={},a=t=>s[t]=(s[t]||0)+1;G.river.forEach(r=>r.forEach(x=>!x.c&&a(x.t)));G.meld.forEach(l=>l.forEach(x=>x.forEach(a)));return s};
     const seat=i=>{const r=G.river[i];return `<div class="mjs${i===me?" me":""}${G.turn===i?" turn":""}" data-i="${i}"><div class="mjn"><i class="lic">${window.LOOK.ic(m.ps[i].ic||"🌏")}</i><b>${escH(nmOf(i))}</b><em>${pts[i].toLocaleString()}</em>${G.ri[i]?'<u>リーチ</u>':""}${i!==me?`<s>${G.hand[i].length}枚</s>`:""}</div>${G.meld[i].length?`<div class="mjm">${G.meld[i].map(x=>x.map(t=>tile(t," s")).join("")).join('<span></span>')}</div>`:""}<div class="mjr">${r.map(x=>tile(x.t," s"+(x.r?" ri":"")+(x.c?" called":"")+(G.last===x?" last":""))).join("")}</div></div>`};
     const table=()=>{dom.innerHTML=`<div class="mjb"><div class="mjc"><span>第${G.r+1}局</span><b>のこり ${G.wall.length-G.pos}枚</b></div><div class="mjo">${od.map(seat).join("")}</div>${seat(me)}</div>`};
-    const hand=(drawn,on)=>{const H=drawn!=null?(()=>{const h=G.hand[me].slice();h.splice(h.lastIndexOf(drawn),1);return sortT(h)})():sortT(G.hand[me]),g=group(H,G.meld[me].length),col={},lab=[];g.s.forEach((x,i)=>{x.forEach(k=>col[k]=GC[i]);lab.push([GC[i],tri(...x.map(k=>H[k])).t])});if(g.p){g.p.forEach(k=>col[k]=GC[3]);lab.push([GC[3],"2枚組"])}
-      const w=ready&&ready.w;return `<div class="mjg">${lab.map(([c,t])=>`<i style="--c:${c}">${t}</i>`).join("")||"<span>まだ組がありません</span>"}</div><div class="mjh${on?" on":""}">${H.map((t,i)=>tile(t,"",'button').replace('class="',`style="--g:${col[i]||"transparent"}" class="`)).join("")}${drawn!=null?tile(drawn," dr","button"):""}</div>${w&&w.length?`<p class="mjw">あと1枚！ 待ち：${w.slice(0,8).map(name).join("・")}${w.length>8?` など${w.length}種類`:""}</p>`:""}${hint?`<p class="mjw sub">${hint}</p>`:""}`};
+    const hand=(drawn,on)=>{const H0=drawn!=null?(()=>{const h=G.hand[me].slice();h.splice(h.lastIndexOf(drawn),1);return sortT(h)})():sortT(G.hand[me]),g=group(H0,G.meld[me].length),col={},end={},lab=[],H=[];
+      // そろった組を左から順にならべて、のこりの牌はその右へ
+      const put1=(x,c,t,b)=>{x.forEach(k=>{col[H.length]=c;H.push(H0[k])});end[H.length-1]=1;lab.push([c,t,b])};
+      g.s.forEach((x,i)=>{const r=tri(...x.map(k=>H0[k]));put1(x,GC[i],r.t,r.b)});if(g.p)put1(g.p,GC[3],"2枚組");{const u=new Set(g.s.flat().concat(g.p||[]));H0.forEach((t,i)=>u.has(i)||H.push(t))}
+      const w=ready&&ready.w,hk=G.hand[me].join()+G.meld[me].length;if(GS.store.mjH!==0&&!G.ri[me]&&hintC.k!==hk)hintC={k:hk,v:hints(G.hand[me],G.meld[me]).slice(0,innerWidth<900?2:3)};
+      const yk=GS.store.mjH!==0&&!G.ri[me]&&hintC.v.length?`<div class="mjhn"><em>💡 ねらえる役</em>${hintC.v.map(y=>`<span>${y.l?`あと${y.l}${y.u}で `:"そろっています："}<b>${y.n}</b> ${y.p.toLocaleString()}点</span>`).join("")}</div>`:"";
+      return `${yk}<div class="mjg">${lab.map(([c,t,b])=>`<i style="--c:${c}">${b?"<u>大</u>":""}${t}</i>`).join("")||"<span>まだ組がありません</span>"}</div><div class="mjh${on?" on":""}">${H.map((t,i)=>tile(t,"",'button').replace('class="',`style="--g:${col[i]||"transparent"}" class="${end[i]?"ge ":""}`)).join("")}${drawn!=null?tile(drawn," dr","button"):""}</div>${w&&w.length?`<p class="mjw">あと1枚！ 待ち：${w.slice(0,8).map(name).join("・")}${w.length>8?` など${w.length}種類`:""}</p>`:""}${hint?`<p class="mjw sub">${hint}</p>`:""}`};
     // 長押しで属性を出す
     const pop=t=>{let e=$("mjPop");if(!e){e=document.createElement("div");e.id="mjPop";$("mgp").append(e);e.onclick=()=>{e.hidden=true}}e.innerHTML=info(t);e.hidden=false};
     const press=el=>{let tm=0,long=false;el.addEventListener("pointerdown",e=>{const b=e.target.closest(".mjt");if(!b)return;long=false;clearTimeout(tm);tm=setTimeout(()=>{long=true;pop(b.dataset.t)},420)});for(const k of ["pointerup","pointerleave","pointercancel","pointermove"])el.addEventListener(k,e=>{if(k!=="pointermove"||e.movementX*e.movementX+e.movementY*e.movementY>30)clearTimeout(tm)});el.addEventListener("click",e=>{if(long){long=false;e.stopPropagation();e.preventDefault()}},true);el.addEventListener("contextmenu",e=>{const b=e.target.closest(".mjt");if(b){e.preventDefault();pop(b.dataset.t)}})};
@@ -102,7 +134,7 @@ window.MINI.add("mj",{nm:"国の麻雀",ds:"国旗の牌をそろえる、4人�
       const tp={};if(!G.ri[me])for(const t of new Set(H)){const r=H.slice();r.splice(r.indexOf(t),1);const w=waits(r,nm,seenOf());if(w.length)tp[t]=w}
       const canR=!G.ri[me]&&!nm&&left>=4&&Object.keys(tp).length>0;let rm=false;
       return ask(m,G.ri[me]&&!win?1.2:15,done=>{const draw=()=>{const el=setCtl(hand(drawn,!G.ri[me])+`<div class="mjbt">${win?'<button class="start" data-k="w">ツモ！ 上がる</button>':""}${canR?`<button class="start alt${rm?" on":""}" data-k="r">リーチ${rm?"：すてる牌をえらぶ":""}</button>`:""}<button class="start" data-k="d"${sel?"":" disabled"}>${sel?name(sel)+"をすてる":"すてる牌をえらぶ"}</button></div>`);
-          el.querySelectorAll(".mjh .mjt").forEach(b=>{const t=b.dataset.t;if(t===sel&&!el.querySelector(".mjt.on"))b.classList.add("on");if(rm&&!tp[t])b.classList.add("dim");if(tp[t]&&canR)b.classList.add("tp");b.onclick=()=>{if(G.ri[me])return;if(rm&&!tp[t]){SND.ng();return}if(sel===t)return done({t:"d",x:t,r:rm&&tp[t]?1:0});sel=t;SND.pick();ready=tp[t]?{w:tp[t]}:null;hint=isZ(t)?"":`${T[t].ja}：${[WC.RG[T[t].reg],...[...T[t].mk].map(k=>({s:"★",c:"✚",t:"三色旗",m:"☾"})[k]),{i:"島国",l:"内陸国",c:""}[T[t].te],T[t].left?"左側通行":"",{E:"赤道",S:"南半球",N:""}[T[t].hemi],{B:"巨大国",M:"ミニ国家","":""}[T[t].size]].filter(Boolean).join("・")}`;draw()}});
+          el.querySelectorAll(".mjh .mjt").forEach(b=>{const t=b.dataset.t;if(t===sel&&!el.querySelector(".mjt.on"))b.classList.add("on");if(rm&&!tp[t])b.classList.add("dim");if(tp[t]&&canR)b.classList.add("tp");b.onclick=()=>{if(G.ri[me])return;if(rm&&!tp[t]){SND.ng();return}if(sel===t)return done({t:"d",x:t,r:rm&&tp[t]?1:0});sel=t;SND.pick();ready=tp[t]?{w:tp[t]}:null;hint=isZ(t)?"":`${T[t].ja}：${big(T[t].bit).map(x=>`<u class="mjb1">大 ${x[1]}</u>`).join("")}${small(T[t].bit).map(x=>x[1]).join("・")}`;draw()}});
           el.querySelectorAll(".mjbt button").forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==="w")done({t:"w"});if(k==="r"){rm=!rm;sel=null;SND.pick();draw()}if(k==="d"&&sel)done({t:"d",x:sel,r:rm&&tp[sel]?1:0})})};draw()},()=>win?{t:"w"}:{t:"d",x:drawn!=null?drawn:H[H.length-1],r:0})};
     const myCall=(t,ron,pon)=>ask(m,10,done=>{SND.pick();const el=setCtl(hand(null,false)+`<div class="mjbt"><span class="mjct">${tile(t," s")}</span>${ron?'<button class="start" data-k="r">ロン！ 上がる</button>':""}${pon?'<button class="start alt" data-k="p">ポン</button>':""}<button class="sub2" data-k="-">見送る</button></div>`);el.querySelectorAll(".mjbt button").forEach(b=>b.onclick=()=>done(b.dataset.k))},()=>ron?"r":"-");
     // ---- 1局 ----
@@ -138,5 +170,5 @@ window.MINI.add("mj",{nm:"国の麻雀",ds:"国旗の牌をそろえる、4人�
     try{for(let r=0;r<4;r++){await round(r);if(m.test)m.test.r=r}}finally{document.querySelectorAll("#mgp .mjwin,#mgp .mjcall,#mjPop").forEach(e=>e.remove())}
     const rk=places(pts);return {win:rk[me]>1?-1:rk.filter(x=>x===1).length>1?0:1,rank:rk[me],lines:[...lines,`最後の点：${pts[me].toLocaleString()}点`],card:{sub:`${pts[me].toLocaleString()}点`,rows:[0,1,2,3].sort((a,b)=>pts[b]-pts[a]).map(i=>[nmOf(i),pts[i].toLocaleString()])}};
   }});
-Object.assign(window.MINI.test,{mj:{T,CT,ZK,nb,tri,canWin,waits,best,yaku,group,think,worldTour}});
+Object.assign(window.MINI.test,{mj:{hints,lack,big,small,T,CT,ZK,nb,tri,canWin,waits,best,yaku,group,think,worldTour}});
 })();

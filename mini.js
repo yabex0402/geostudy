@@ -4,7 +4,7 @@
 (function(){
 const GS=window.GS,D=window.MINI_D,$=id=>document.getElementById(id),{store,byA,escH,flagURL,FX}=GS;
 const GAMES={};                      // 各ゲームが MINI.add で登録する
-const ORDER=["mj","koma","toss","card","tower","puzzle","merge"]; // 世界一周（tour）はメニューの別のボタンから開く
+const ORDER=["mj","geo","koma","toss","card","tower","puzzle","merge"]; // 世界一周（tour）はメニューの別のボタンから開く
 store.mg=store.mg||{};
 
 // ---------- 端末がちがっても同じ結果になる計算 ----------
@@ -108,6 +108,7 @@ function finish(m,r){
   setTimeout(()=>{if(M===m)$("mgEnd").hidden=false},r.cut?200:900);
   $("mgAgain").onclick=()=>{FX.SFX.tap();if(G.solo)return begin({g:m.g,seed:Math.random()*1e9|0,ps:m.ps,me:0,opt:m.opt});if(m.rt&&ROOM)return lobby(ROOM.code,true);if(m.rt)return open("部屋がなくなりました");cpu(m.g)};
   $("mgBack").onclick=()=>{FX.SFX.tap();open("",m.g)};
+  $("mgRk").hidden=!r.rk;$("mgRk").onclick=()=>{FX.SFX.tap();GS.showRank(r.rk)};
   $("mgCard").onclick=()=>{FX.SFX.tap();const t=document.createElement("div"),l=r.lines||[];t.innerHTML=l[l.length-1]||"";CARD.open(Object.assign({title:G.nm,big:title,sub:t.textContent.slice(0,40),rows:[]},r.card||{}))};
   if(m.rt&&ROOM)ROOM.played=m.seed;
 }
@@ -116,7 +117,9 @@ function quit(){stop();leave()}
 const CPUP=[{name:"CPU・ハル",ic:"@0423220",bn:"b02",tt:"地図好きコンピューター",cpu:true},{name:"CPU・ソラ",ic:"@1210101",bn:"b12",tt:"見習いコンピューター",cpu:true},{name:"CPU・ゲン",ic:"@245b627",bn:"b03",tt:"本気のコンピューター",cpu:true}];
 const meP=()=>{const l=window.GSX?GSX.look():{};return {name:store.name||"あなた",ic:store.icon||"🌏",bn:store.bn||"",tt:l.tt||"",lv:l.lv||0}};
 const seats=k=>GAMES[k].four?3:Math.max(1,Math.min(3,store.mgN||1)); // CPUの人数
-const cpu=g=>begin({g,seed:Math.random()*1e9|0,ps:[meP(),...CPUP.slice(0,seats(g))],me:0});
+const mdOf=g=>GAMES[g].md&&store.mgMd===1?1:0; // 遊び方の切りかえ（ジオ・コンボの「国旗だけ」など）
+const mdH=(G,v,ok)=>G&&G.md?`<div class="mnn mnmd"><span>${G.md.t}</span><div class="seg">${G.md.o.map((t,i)=>`<button data-d="${i}" class="${i===v?"on":""}"${ok||i===v?"":" disabled"}>${t}</button>`).join("")}</div></div><p class="setn mnmt">${G.md.d[v]}</p>`:"";
+const cpu=g=>begin({g,seed:Math.random()*1e9|0,ps:[meP(),...CPUP.slice(0,seats(g))],me:0,opt:{md:mdOf(g)}});
 const solo=(g,opt)=>begin({g,seed:Math.random()*1e9|0,ps:[meP()],me:0,opt});
 
 // ---------- メニュー ----------
@@ -126,13 +129,14 @@ function open(note,g){
   const draw=()=>{const k=tour?"tour":cur,G=GAMES[k];
     $("mnBody").innerHTML=`${tour?"":`<div class="mgg">${ORDER.map(k=>`<button class="mgc${k===cur?" on":""}" data-g="${k}"><i>${GAMES[k].art}</i><b>${GAMES[k].nm}</b><span>${GAMES[k].ds}</span></button>`).join("")}</div>`}
     <div class="ocols"><div><h3 class="oh">${tour?"ルール":G.nm+"のルール"}</h3><ul class="mgr">${G.rule.map(x=>`<li>${x}</li>`).join("")}</ul>${G.more||""}</div>
-    <div id="mnR">${G.solo?"":`<button class="start" id="mnCpu">CPUと遊ぶ</button>${G.four?"":`<div class="mnn"><span>CPUの人数</span><div class="seg">${[1,2,3].map(n=>`<button data-n="${n}" class="${n===seats(k)?"on":""}">${n}人</button>`).join("")}</div></div>`}
+    <div id="mnR">${G.solo?"":`${mdH(G,mdOf(k),true)}<button class="start" id="mnCpu">CPUと遊ぶ</button>${G.four?"":`<div class="mnn"><span>CPUの人数</span><div class="seg">${[1,2,3].map(n=>`<button data-n="${n}" class="${n===seats(k)?"on":""}">${n}人</button>`).join("")}</div></div>`}
     <h3 class="oh">フレンドと遊ぶ（最大4人）</h3>${GS.nickHTML()}<button class="start alt" id="mnMake">部屋を作る</button>
     <div class="mgj"><input id="mnCode" maxlength="5" placeholder="合言葉" autocapitalize="characters" aria-label="合言葉"><button class="sub2" id="mnJoin">入る</button></div><p class="note" id="mnMsg">${escH(note||"")}</p>`}</div></div>
-    ${tour||["puzzle","merge"].includes(k)?"":`<p class="mgsrc">面積と人口：世界銀行（World Development Indicators、2026年11月版。人口は2025年、面積は2024年の陸の面積）。台湾は台湾の内政部（2023年）、グリーンランドは氷の部分もふくむ。地図の形：Natural Earth</p>`}`;
+    ${tour||["puzzle","merge","geo"].includes(k)?"":`<p class="mgsrc">面積と人口：世界銀行（World Development Indicators、2026年11月版。人口は2025年、面積は2024年の陸の面積）。台湾は台湾の内政部（2023年）、グリーンランドは氷の部分もふくむ。地図の形：Natural Earth</p>`}`;
     document.querySelectorAll("#mnBody .mgc").forEach(b=>b.onclick=()=>{FX.SFX.tap();cur=store.mgLast=b.dataset.g;GS.save();draw()});
     if(G.solo)return G.menu($("mnR"),o=>{FX.SFX.tap();solo(k,o)});
-    document.querySelectorAll("#mnBody .mnn button").forEach(b=>b.onclick=()=>{FX.SFX.tap();store.mgN=+b.dataset.n;GS.save();document.querySelectorAll("#mnBody .mnn button").forEach(x=>x.classList.toggle("on",x===b))});
+    document.querySelectorAll("#mnBody .mnmd button").forEach(b=>b.onclick=()=>{FX.SFX.tap();store.mgMd=+b.dataset.d;GS.save();if($("nick"))GS.takeNick();draw()});
+    document.querySelectorAll("#mnBody .mnn:not(.mnmd) button").forEach(b=>b.onclick=()=>{FX.SFX.tap();store.mgN=+b.dataset.n;GS.save();document.querySelectorAll("#mnBody .mnn:not(.mnmd) button").forEach(x=>x.classList.toggle("on",x===b))});
     $("mnCpu").onclick=()=>{GS.takeNick();cpu(cur)};
     $("mnMake").onclick=make;$("mnJoin").onclick=()=>{const c=$("mnCode").value.trim().toUpperCase();if(c.length!==5){$("mnMsg").textContent="合言葉は5文字です";return}join(c)}};
   draw();note="";
@@ -142,7 +146,7 @@ function open(note,g){
 const pD=()=>{const l=window.GSX?GSX.look():{};return {name:(store.name||"ななし").slice(0,10),ic:store.icon||"🌏",bn:store.bn||"",tt:String(l.tt||"").slice(0,14),lv:l.lv||0,j:GS.TS()}};
 async function make(){GS.takeNick();$("mnMsg").textContent="部屋を作っています…";
   try{const {db,uid}=await GS.fb();let code;for(let i=0;i<5;i++){code=GS.newCode();if(!(await db.ref("mg/"+code).once("value")).exists())break}
-    await db.ref("mg/"+code).set({host:uid,g:GAMES[cur].solo?"koma":cur,seed:GS.newSeed(),state:"lobby",created:GS.TS(),players:{[uid]:pD()}});lobby(code)}catch(e){open(GS.fbErr(e))}}
+    await db.ref("mg/"+code).set({host:uid,g:GAMES[cur].solo?"koma":cur,md:mdOf(cur),seed:GS.newSeed(),state:"lobby",created:GS.TS(),players:{[uid]:pD()}});lobby(code)}catch(e){open(GS.fbErr(e))}}
 async function join(code){if(!store.name)GS.takeNick();else if($("nick"))GS.takeNick();GS.toHome("mini");document.querySelector("#mini h1").textContent="息抜き";$("mnBody").innerHTML='<p class="hnone">部屋に入っています…</p>';
   try{const {db,uid}=await GS.fb();const s=await db.ref("mg/"+code).once("value");if(!s.exists())return open("その合言葉の部屋は見つかりませんでした");
     const r=s.val(),ps=r.players||{};if(r.state!=="lobby"&&!ps[uid])return open("その部屋の対戦は、もう始まっています");if(!ps[uid]&&Object.keys(ps).length>=4)return open("その部屋は満員です（4人まで）");
@@ -166,7 +170,7 @@ async function lobby(code,back){
         else if(row[i]!==v&&(row[i]!=null||m.wasOff)&&m.on){m.dead=true;finish(m,{win:0,lines:["通信が切れているあいだに、CPUが代わりました"],cut:true})}})}wake(m)}
     if(!L.view)return;
     if(r.state==="play"&&r.order&&r.seed!==L.played){const od=Object.values(r.order),i=od.indexOf(uid);if(i<0)return;L.view=false;L.miss={};
-      return begin({g:r.g,seed:r.seed,me:i,ps:od.map((u,j)=>{const c=/^cpu([1-3])$/.exec(u);if(c)return Object.assign({id:u},CPUP[c[1]-1]);const p=Object.assign({id:u},ps[u]||{name:"？"});if(u!==uid)p.name=GS.who(p.name,j);return p}),rt:{ref,uid,host:r.host===uid}})}
+      return begin({g:r.g,seed:r.seed,me:i,opt:{md:r.md===1?1:0},ps:od.map((u,j)=>{const c=/^cpu([1-3])$/.exec(u);if(c)return Object.assign({id:u},CPUP[c[1]-1]);const p=Object.assign({id:u},ps[u]||{name:"？"});if(u!==uid)p.name=GS.who(p.name,j);return p}),rt:{ref,uid,host:r.host===uid}})}
     if(r.state==="lobby"&&ps[uid]&&ps[uid].rdy!==r.seed)me.child("rdy").set(r.seed).catch(()=>{});
     paint(L)});
   L.t=setInterval(()=>{if(ROOM!==L)return;if(M&&M.on&&M.rt){const m=M,ps=L.room&&L.room.players||{};if(!L.ok){L.offT++;if(L.offT>=9){m.wasOff=true;if(m.ps.length>2)finish(m,{win:0,lines:["通信が切れたので、ここで終わりました"],cut:true})}return}
@@ -180,12 +184,13 @@ function paint(L){if(ROOM!==L||!L.room)return;const r=L.room,host=r.host===L.uid
   $("mnBody").innerHTML=`<div class="ocols"><div><div class="mgcl">合言葉</div>${GS.codeH(L.code)}<div class="share"><button id="mnLink">招待リンクをコピー</button></div>
     <div class="blist">${ids.map((u,j)=>row(Object.assign({},r.players[u],{name:u===L.uid?GS.shN(r.players[u].name):GS.who(r.players[u].name,j),r:u===r.host?"ホスト":""}),u===L.uid?"（あなた）":"")).join("")}${CPUP.slice(0,nc).map(p=>row(p)).join("")}</div>
     ${G&&G.four?'<p class="setn">4人で遊ぶゲームです。足りない分はCPUが入ります。</p>':host?`<div class="mnn"><span>CPUを入れる</span><div class="seg">${[0,1,2,3].slice(0,max+1).map(n=>`<button data-n="${n}" class="${n===nc?"on":""}">${n?n+"人":"なし"}</button>`).join("")}</div></div>`:""}</div>
-    <div><h3 class="oh">ゲーム</h3><div class="seg mgseg">${ORDER.filter(k=>!GAMES[k].solo).map(k=>`<button data-g="${k}" class="${k===r.g?"on":""}"${host||k===r.g?"":" disabled"}>${GAMES[k].nm}</button>`).join("")}</div><ul class="mgr">${G?G.rule.map(x=>`<li>${x}</li>`).join(""):""}</ul>
+    <div><h3 class="oh">ゲーム</h3><div class="seg mgseg">${ORDER.filter(k=>!GAMES[k].solo).map(k=>`<button data-g="${k}" class="${k===r.g?"on":""}"${host||k===r.g?"":" disabled"}>${GAMES[k].nm}</button>`).join("")}</div><ul class="mgr">${G?G.rule.map(x=>`<li>${x}</li>`).join(""):""}</ul>${mdH(G,r.md===1?1:0,host)}
     ${host?`<button class="start" id="mnGo"${rd?"":" disabled"}>スタート（${tot}人）</button>`:""}<p class="note" style="text-align:center">${wt}</p><button class="sub2" id="mnLeave">部屋を出る</button></div></div>`;
   $("mnLeave").onclick=()=>{FX.SFX.tap();open()};
   const link=location.origin+location.pathname+"#g-"+L.code;$("mnLink").onclick=()=>{L.last=Date.now();Promise.resolve().then(()=>navigator.clipboard.writeText(`GEO STUDYの「${G.nm}」で勝負！ 合言葉：${L.code}\n${link}`)).then(()=>{$("mnLink").textContent="コピーしました"},()=>{$("mnLink").textContent=store.strm?"コピーできませんでした":link})};
   if(host){document.querySelectorAll("#mnBody .mgseg button").forEach(b=>b.onclick=()=>{L.last=Date.now();FX.SFX.tap();L.ref.child("g").set(b.dataset.g).catch(()=>{})});
-    document.querySelectorAll("#mnBody .mnn button").forEach(b=>b.onclick=()=>{L.last=Date.now();FX.SFX.tap();L.ref.child("cpu").set(+b.dataset.n).catch(()=>{})});
+    document.querySelectorAll("#mnBody .mnmd button").forEach(b=>b.onclick=()=>{L.last=Date.now();FX.SFX.tap();L.ref.child("md").set(+b.dataset.d).catch(()=>{})});
+    document.querySelectorAll("#mnBody .mnn:not(.mnmd) button").forEach(b=>b.onclick=()=>{L.last=Date.now();FX.SFX.tap();L.ref.child("cpu").set(+b.dataset.n).catch(()=>{})});
     $("mnGo").onclick=()=>{L.last=Date.now();$("mnGo").disabled=true;L.ref.update({state:"play",order:ids.slice().sort().concat(CPUP.slice(0,nc).map((_,i)=>"cpu"+(i+1)))}).catch(()=>{})}}
 }
 addEventListener("pagehide",()=>{if(ROOM&&ROOM.room&&ROOM.room.host===ROOM.uid&&!(M&&M.on))ROOM.ref.remove().catch(()=>{})});

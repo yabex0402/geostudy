@@ -8,7 +8,7 @@ function open(){GS.toHome("setp");render()}
 function render(){
   for(const [k,r,n] of VR){$(r).value=Math.round(FX.vol(k)*100);$(n).textContent=FX.isMuted()?"音 OFF":$(r).value}
   $("bgG").innerHTML=L.BGS.map(t=>{const o=L.ok(t.c);return `<button class="thc bgc${(store.bg||"")===t.id?" on":""}${o?"":" lock"}" data-b="${t.id}"><span class="bgsw" data-bgs="${t.id}"></span><b>${t.nm}</b><small>${o?"使えます":"🔒 "+L.how(t.c)}</small></button>`}).join("");
-  $("strmB").textContent=store.strm?"ON":"OFF";$("strmB").classList.toggle("on",!!store.strm);$("stUidW").hidden=!!store.strm;$("admRow").hidden=!store.adm||!!store.strm;
+  $("strmB").textContent=store.strm?"ON":"OFF";$("strmB").classList.toggle("on",!!store.strm);$("mjhB").textContent=store.mjH===0?"OFF":"ON";$("mjhB").classList.toggle("on",store.mjH!==0);$("stUidW").hidden=!!store.strm;$("admRow").hidden=!store.adm||!!store.strm;
   $("thG").innerHTML=L.THEMES.map(t=>{const o=L.ok(t.c);return `<button class="thc${(store.theme||"")===t.id?" on":""}${o?"":" lock"}" data-t="${t.id}"><span class="thsw">${t.sw.map(c=>`<i style="background:${c}"></i>`).join("")}</span><b>${t.nm}</b><small>${o?t.note:"🔒 "+L.how(t.c)}</small></button>`}).join("");
   const hc=GS.WB.get(store.home);$("stHome").textContent=hc?hc.ja:"えらんでいません";
   let id="";try{id=localStorage.getItem("geo-uid")||""}catch(e){}$("stUid").textContent=id||"まだありません（オンラインで1回遊ぶと決まります）";
@@ -20,6 +20,7 @@ let pv=0;for(const [k,r,n] of VR){$(r).oninput=()=>{FX.setVol($(r).value/100,k);
 $("bgG").onclick=e=>{const b=e.target.closest(".bgc");if(!b)return;const t=L.BGS.find(x=>x.id===b.dataset.b);FX.SFX.tap();if(!L.ok(t.c)){GSX.toast(`${L.how(t.c)}と使えます`,"🔒");return}store.bg=t.id;save();L.bg(t.id);render()};
 $("strmB").onclick=()=>{store.strm=store.strm?0:1;save();FX.SFX.tap();document.body.classList.toggle("strm",!!store.strm);render();GS.renderProf()};document.body.classList.toggle("strm",!!store.strm);
 $("thG").onclick=e=>{const b=e.target.closest(".thc");if(!b)return;const t=L.THEMES.find(x=>x.id===b.dataset.t);FX.SFX.tap();if(!L.ok(t.c)){GSX.toast(`${L.how(t.c)}と使えます`,"🔒");return}store.theme=t.id;save();L.theme(t.id);render()};
+$("mjhB").onclick=()=>{store.mjH=store.mjH===0?1:0;save();FX.SFX.tap();render()};
 $("stHomeB").onclick=()=>$("pfHome").onclick();
 $("stChk").onclick=async()=>{$("stTest").textContent="確認しています…";const r=await window.GSX.tester();render();if(r!==true)$("stTest").textContent=r===false?"まだ登録されていません。下のIDを製作者に伝えてください。":r};
 $("stCopy").onclick=()=>{Promise.resolve().then(()=>navigator.clipboard.writeText($("stUid").textContent)).then(()=>GSX.toast("IDをコピーしました","📋"),()=>{})};

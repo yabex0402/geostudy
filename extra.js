@@ -1,6 +1,6 @@
 // リンク集・意見と不具合の受付・管理者の画面
 (function(){
-const GS=window.GS,$=id=>document.getElementById(id),{store,FX,escH}=GS,VER="1.5.0";
+const GS=window.GS,$=id=>document.getElementById(id),{store,FX,escH}=GS,VER="1.5.1";
 // ================= リンク集 =================
 const LK=[
 ["GeoGuessr","本家","https://www.geoguessr.com/","#1f8a4c","ストリートビューの景色だけで、世界のどこかを当てる本家のゲーム。1日に無料で遊べる回数があります。",'<path d="M0 78q40-26 84-12t116-18v62H0z" fill="#3f9d5c"/><path d="M88 110L96 60h10l12 50z" fill="#5d6b7c"/><path d="M101 64v8M102 80v10M103 98v12" stroke="#ffcc33" stroke-width="3"/><path d="M150 18a17 17 0 0 0-17 17c0 13 17 33 17 33s17-20 17-33a17 17 0 0 0-17-17z" fill="#e8453c" stroke="#0f1a2c" stroke-width="3.500"/><circle cx="150" cy="35" r="6" fill="#fff"/>'],
@@ -40,7 +40,8 @@ async function openA(){GS.toHome("adm");$("admBody").innerHTML='<p class="hnone"
   const paint=async()=>{const [T,B,F,R]=await Promise.all([val("testers"),val("bans"),db.ref("fbk/m").limitToLast(50).once("value").then(s=>s.val()||{}),val("reports")]);
     const names=async o=>Promise.all(Object.keys(o).map(async u=>[u,((await val("pl/"+u)).n)||"（名前なし）"]));
     $("aT").innerHTML=(await names(T)).map(([u,n])=>`<div class="adr" data-u="${escH(u)}"><b>${escH(n)}</b><small>${escH(u.slice(0,8))}…</small><div class="adb"><button data-k="t0">はずす</button></div></div>`).join("")||'<p class="hnone">まだいません</p>';
-    $("aB").innerHTML=(await names(B)).map(([u,n])=>`<div class="adr" data-u="${escH(u)}"><b>${escH(n)}</b><small>${escH(u.slice(0,8))}…</small><div class="adb"><button data-k="b0">解除する</button></div></div>`).join("")||'<p class="hnone">いません</p>';
+    const gl=Object.fromEntries(await Promise.all(Object.keys(B).map(async u=>[u,(await db.ref("gl/"+u).once("value")).val()])));
+    $("aB").innerHTML=(await names(B)).map(([u,n])=>`<div class="adr" data-u="${escH(u)}"><b>${escH(n)}</b><small>${escH(u.slice(0,8))}…</small><div class="adb"><button data-k="b0">解除する</button></div>${gl[u]?"<small>Googleのアカウントごと停止中</small>":""}</div>`).join("")||'<p class="hnone">いません</p>';
     $("aF").innerHTML=Object.entries(F).sort((a,b)=>b[1].ts-a[1].ts).map(([id,m])=>`<div class="adr fb" data-id="${escH(id)}" data-u="${escH(m.u)}" data-n="${escH(m.n)}"><em class="k-${escH(m.k)}">${KN[m.k]||"その他"}</em><b>${escH(m.n)}</b><small>${fmt(m.ts)}・v${escH(m.v||"")}</small><p>${escH(m.t)}</p><div class="adb"><button data-k="fx">読んだので消す</button></div></div>`).join("")||'<p class="hnone">まだありません</p>';
     $("aR").innerHTML=Object.entries(R).map(([u,o])=>{const l=Object.values(o),r=l[l.length-1]||{};return row(u,r.n||"？",`<small>通報 ${l.length}件・${escH(r.p||"")}・${r.s||0}問 ${((r.t||0)/1000).toFixed(1)}秒</small>`).replace('<div class="adb">',`<div class="adb"><button data-k="rk" data-p="${escH(r.p||"")}">この記録を消す</button><button data-k="r0">通報を消す</button>`)}).join("")||'<p class="hnone">ありません</p>'};
   const find=async()=>{const q=$("aq").value.trim();if(!q)return;const s=await db.ref("pl").orderByChild("n").startAt(q).endAt(q+"").limitToFirst(20).once("value");let h="";s.forEach(c=>{h+=row(c.key,c.val().n,`<small>最後に来た日 ${fmt(c.val().t)}</small>`)});$("aqR").innerHTML=h||'<p class="hnone">見つかりませんでした</p>'};
@@ -49,8 +50,10 @@ async function openA(){GS.toHome("adm");$("admBody").innerHTML='<p class="hnone"
     try{
       if(k==="t"){await db.ref("testers/"+u).set(true);GSX.toast(`「${n}」をテスターにしました`,"🧪")}
       if(k==="t0")await db.ref("testers/"+u).remove();
-      if(k==="b"){if(!confirm(`「${n}」を出入り禁止にしますか？ オンラインの機能が全部使えなくなります。`))return;await db.ref("bans/"+u).set(true)}
-      if(k==="b0")await db.ref("bans/"+u).remove();
+      // Googleログインしたことがある人は、Googleのアカウント（番号）ごと止める
+      const gid=async()=>(await db.ref("gl/"+u).once("value")).val();
+      if(k==="b"){const g=await gid();if(!confirm(`「${n}」を出入り禁止にしますか？ オンラインの機能が全部使えなくなります。\n${g?"Googleのアカウントごと止めます（記録を消しても、同じGoogleでは入れません）。":"Googleログインをしていない人なので、IDだけを止めます。"}`))return;const up={["bans/"+u]:true};if(g)up["gbans/"+g]=true;await db.ref().update(up)}
+      if(k==="b0"){const g=await gid(),up={["bans/"+u]:null};if(g){up["gbans/"+g]=null;(await db.ref("gl").orderByValue().equalTo(g).once("value")).forEach(c=>{up["bans/"+c.key]=null})}await db.ref().update(up)}
       if(k==="n"){const v=prompt(`「${n}」の新しい名前（10文字まで）`,"ゲスト");if(!v)return;await db.ref("names/"+u).set({n:v.slice(0,10),t:GS.TS()});await db.ref(`pl/${u}/n`).set(v.slice(0,10));GSX.toast("次にオンラインにつながったとき、名前が変わります","✏️")}
       if(k==="fx")await db.ref("fbk/m/"+el.dataset.id).remove();
       if(k==="r0")await db.ref("reports/"+u).remove();
