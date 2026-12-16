@@ -15,6 +15,9 @@ F("sign","nz",{svg:signSVG({kind:"chevronNZ"}),ok:1,expl:"黄色地に黒の矢�
 F("sign","nz",{svg:signSVG({kind:"streetNZ"}),ok:1,expl:"白い柱に付いた、青地に白い文字の通りの名前の板。いなかに多い。ニュージーランドの特徴（オーストラリアはほぼない）。"});
 F("sign","nz",{svg:signSVG({kind:"dirNZ"}),ok:1,expl:"緑の案内標識で、国道の番号は赤い盾の中。ニュージーランドの特徴（オーストラリアは黄色の英字と数字）。"});
 
+// 北マリアナ諸島（追加）
+F("sign","mp",{svg:signSVG({kind:"none"}).replace("</svg>",'<rect x="94" y="66" width="12" height="146" fill="#7a5a3a" /><rect x="44" y="70" width="112" height="32" fill="#1f5fbf" stroke="#fff" stroke-width="3"/><text x="100" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="sans-serif">Beach Rd</text></svg>'),ok:1,expl:"青い通りの板と木の電柱。北マリアナ諸島（グアムは緑の板）。"});
+
 // 詳細編用に保存だけしておく情報
 const N=window.REGION_NOTES;
 N.au=["市外局番：02＝ニューサウスウェールズ・首都、03＝ビクトリア・タスマニア、07＝クイーンズランド、08＝西・南・北部準州","州ごとにナンバーとバス停のデザインがちがう","南オーストラリアから西オーストラリアの南：乾いた低木と横に広がるユーカリ、オレンジがかった砂の土（アデレードの東は白っぽい土）","ヨーク半島の南〜エチューカ：緑や金色の畑／クイーンズランド北部の海ぞい：ヤシと濃い緑の熱帯","ニューサウスウェールズの内陸：平らで、内陸ほど赤い土、うす緑の低木"];

@@ -23,7 +23,7 @@ function mapBox(el,data,only,tap){const cv=document.createElement("canvas");el.i
   const fit=()=>{const r=el.getBoundingClientRect();if(r.width<20||!GS.feats.length){if(!GS.feats.length)setTimeout(fit,300);return}const q=Math.min(2,devicePixelRatio||1);cv.width=r.width*q;cv.height=r.height*q;cv.style.width=r.width+"px";cv.style.height=r.height+"px";const o=V;V=window.MAPV.make({W:r.width,H:r.height,codes:WC.L.map(x=>x.a),pad:6,dotK:2.5});if(o&&o.W===r.width&&o.H===r.height){V.k=o.k;V.x=o.x;V.y=o.y}paint()};
   if(ro)ro.disconnect();ro=new ResizeObserver(fit);ro.observe(el);V=null;window.MAPV.control(cv,()=>V,(x,y)=>{const a=V.hit(x,y);sel=a;paint();if(a&&tap)tap(a)},paint);return {paint,show:a=>{sel=a;if(a&&V)V.focus(a,6);paint()}}}
 let box=null;
-const ensure=()=>window.MAPV?Promise.resolve():GS.loadScript("mapv.js?v=1.5.1");
+const ensure=()=>window.MAPV?Promise.resolve():GS.loadScript("mapv.js?v=1.6.0");
 const changed=()=>{GS.save();if(window.GSX)GSX.mini("cm",union(CM),"set");if(store.pubc){clearTimeout(pubT);pubT=setTimeout(()=>publish().catch(()=>{}),1500)}};
 const head=d=>`<div class="cms"><div><b>${union(d)}</b><span>集めた国・地域</span></div><div style="--c:${COL.b}"><b>${cnt(d.b)}</b><span>バーコード</span></div><div style="--c:${COL.t}"><b>${cnt(d.t)}</b><span>行った国</span></div></div>`;
 const chips=(o,del)=>Object.keys(o).filter(a=>o[a]&&WC.by.has(a)).sort((x,y)=>o[y]-o[x]).map(a=>`<span class="cmc" data-a="${a}"><img src="${flagURL(a)}" alt="">${escH(WC.by.get(a).ja)}${del?'<button aria-label="消す">×</button>':""}</span>`).join("")||'<p class="hnone">まだありません</p>';

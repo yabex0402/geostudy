@@ -165,7 +165,7 @@ function ev(k,o){
       const st=Math.min(50,(S.dCur-1)*5),big={7:200,30:800,100:3000}[S.dCur]||0,got=60+(perf?60:0)+st+big;addXP(got);if(perf)S.dPerf++;
       setTimeout(()=>toast(`今日の報酬：経験値+${got}${perf?"（全問正解ボーナスつき）":""}`,"🎁"),300);if(big)setTimeout(()=>toast(`${S.dCur}日れんぞく！ 限定のごほうびが使えるようになりました`,"🎉"),2200)}}
     const h=new Date().getHours();if(h>=2&&h<4&&o.n>=10)S.night++;
-    if(o.total&&o.col>=o.total&&o.kind!=="jreg"){const key=o.mode+":"+((store.resets||{})[o.mode]||0);if(!S.comp[key]){S.comp[key]=1;setTimeout(()=>toast(`${ED(o.mode)}編 コンプリート！`,"🎉"),200)}}
+    if(o.total&&o.col>=o.total&&o.kind!=="jreg"&&o.kind!=="detail"){const key=o.mode+":"+((store.resets||{})[o.mode]||0);if(!S.comp[key]){S.comp[key]=1;setTimeout(()=>toast(`${ED(o.mode)}編 コンプリート！`,"🎉"),200)}}
   }
   if(k==="bans"&&o.ok)S.fast=Math.min(S.fast,o.t);
   if(k==="bend"){S.bplay++;addXP(30);if(o.rank===1){S.wins++;addXP(50);S.bwStreak++;S.bwMax=Math.max(S.bwMax,S.bwStreak);if(o.n>=4)S.win4++;if(o.hp>=o.hp0-1e-6)S.winFull++}else S.bwStreak=0}
@@ -253,6 +253,9 @@ function merge(a,b){
     if(x&&y&&typeof x==="object"&&typeof y==="object"){const o=Object.assign({},y,x);for(const k of Object.keys(o))if(k in x&&k in y)o[k]=mx(x[k],y[k]);return o}return x!==undefined&&x!==""&&x!==null?x:y};
   const keep={name:a.name||b.name,icon:a.icon||b.icon,home:a.home||b.home,eq:a.eq&&(a.eq.tt||a.eq.bd.length)?a.eq:b.eq||a.eq,hist:a.hist||b.hist,miss:a.miss||b.miss,autoSkip:a.autoSkip,theme:a.theme!==undefined?a.theme:b.theme,bn:a.bn!==undefined?a.bn:b.bn,bg:a.bg!==undefined?a.bg:b.bg,av:a.av||b.av,strm:a.strm,mjH:a.mjH,pubc:a.pubc||b.pubc};
   const m=mx(a,b);Object.assign(m,keep);
+  // 詳細編：間違えた問題は国ごとにこの端末を優先（復習で消した分が戻らないように）。最高点は良いほう
+  if(a.jmiss||b.jmiss)m.jmiss=Object.assign({},b.jmiss,a.jmiss);
+  if(a.jrec||b.jrec){m.jrec=Object.assign({},b.jrec);for(const [k,r] of Object.entries(a.jrec||{})){const o=m.jrec[k];if(!o||r.b/r.m>=o.b/o.m)m.jrec[k]=r}}
   // 国別の成績 [出た数,正解数] は、出た数が多いほうを使う
   if(m.prof&&m.prof.c){const ca=a.prof&&a.prof.c||{},cb=b.prof&&b.prof.c||{};for(const k of Object.keys(m.prof.c)){const x=fixC(ca[k]),y=fixC(cb[k]);const z=!y||x&&x[0]>=y[0]?x:y;if(z)m.prof.c[k]=z;else delete m.prof.c[k]}}
   // 最高順位は小さいほう、月間ベストは正解数→タイムの順で良いほう

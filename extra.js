@@ -1,6 +1,6 @@
 // リンク集・意見と不具合の受付・管理者の画面
 (function(){
-const GS=window.GS,$=id=>document.getElementById(id),{store,FX,escH}=GS,VER="1.5.1";
+const GS=window.GS,$=id=>document.getElementById(id),{store,FX,escH}=GS,VER="1.6.0";
 // ================= リンク集 =================
 const LK=[
 ["GeoGuessr","本家","https://www.geoguessr.com/","#1f8a4c","ストリートビューの景色だけで、世界のどこかを当てる本家のゲーム。1日に無料で遊べる回数があります。",'<path d="M0 78q40-26 84-12t116-18v62H0z" fill="#3f9d5c"/><path d="M88 110L96 60h10l12 50z" fill="#5d6b7c"/><path d="M101 64v8M102 80v10M103 98v12" stroke="#ffcc33" stroke-width="3"/><path d="M150 18a17 17 0 0 0-17 17c0 13 17 33 17 33s17-20 17-33a17 17 0 0 0-17-17z" fill="#e8453c" stroke="#0f1a2c" stroke-width="3.500"/><circle cx="150" cy="35" r="6" fill="#fff"/>'],

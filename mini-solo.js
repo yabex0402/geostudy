@@ -48,7 +48,7 @@ window.MINI.add("merge",{nm:"国の合体",ds:"同じ国をくっつけて大き
   rule:["国を旅行トランクの中へ落とす。同じ国どうしがくっつくと、ひとつ大きい国に変わる",`順番：${LV.map(a=>nm(a)).join(" → ")}`,"いちばん大きいロシアを作れたら大成功。ロシアどうしがくっつくと、消えて大きな点が入る","国がトランクのふち（赤い線）をこえたままになると終わり"],
   menu(el,go){const b=store.mg.merge&&store.mg.merge.hi;el.innerHTML=`<button class="start">はじめる</button><p class="note" style="text-align:center">${b?`最高 ${b.toLocaleString()}点`:"まだ記録がありません"}</p><div class="mglv">${LV.map(a=>`<span data-a="${a}"><b>${nm(a)}</b></span>`).join("")}</div>`;el.querySelectorAll("[data-a]").forEach((s,i)=>s.prepend(thumb(s.dataset.a,26+i*3)));el.querySelector(".start").onclick=()=>go({})},
   async play(m){
-    if(!window.Matter)await GS.loadScript("lib/physics.min.js?v=1.5.1");L.chk(m);
+    if(!window.Matter)await GS.loadScript("lib/physics.min.js?v=1.6.0");L.chk(m);
     const {Engine,Bodies,Body,Composite,Events,Vertices}=Matter,e=Engine.create({positionIterations:10,velocityIterations:8}),W2=BW/2;e.gravity.y=1.05;const wl=(x,y,w,h)=>Bodies.rectangle(x,y,w,h,{isStatic:true,friction:.4});
     Composite.add(e.world,[wl(W2,BH+200,BW+900,400),wl(-200,BH/2-300,400,BH+900),wl(BW+200,BH/2-300,400,BH+900)]);
     const hull=LV.map((a,i)=>{const k=SZ[i]/100,v=[];for(let j=0;j<D[a].s.length;j+=2)v.push({x:D[a].s[j]*k,y:D[a].s[j+1]*k});return Vertices.hull(Vertices.clockwiseSort?v:v)});

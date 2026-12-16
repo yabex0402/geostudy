@@ -40,9 +40,9 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 button:disabled{opacity:.45;cursor:default}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="preload" as="style" href="v13.css?v=1.5.1">
-<script src="avatar.js?v=1.5.1"></script>
-<script src="look.js?v=1.5.1"></script>
+<link rel="preload" as="style" href="v13.css?v=1.6.0">
+<script src="avatar.js?v=1.6.0"></script>
+<script src="look.js?v=1.6.0"></script>
 </head>
 <body class="home noad">
 
@@ -160,6 +160,7 @@ button:disabled{opacity:.45;cursor:default}
     <div class="load" id="load">地図を読み込み中…</div>
     <div class="zbtn"><button id="zin" aria-label="拡大">＋</button><button id="zout" aria-label="縮小">－</button><button id="zreset" aria-label="全体表示" style="font-size:16px">全体</button></div>
     <div class="guess" id="guessBar" hidden><span id="guessLbl">国をえらんでください</span><button class="idk" id="idkBtn" hidden>わからない</button><button id="guessBtn" disabled>GUESS</button></div>
+    <div class="rgbtns rgbar" id="rgBar"></div>
   </div>
 </div>
 
@@ -350,7 +351,7 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
     </div>
     <div class="adslot"></div>
     <div class="hfoot"><button class="pfbtn" id="instBtn" hidden>📲 ホーム画面に追加（アプリにする）</button><button class="pfbtn" id="usBtn">📊 利用状況</button><button class="pfbtn" id="fbkBtn">✉️ 意見・不具合を送る</button><span class="liven" id="liveN" hidden></span></div>
-    <div class="credit">収録：<span id="sTotal"></span>か国・地域（ストリートビュー公式撮影あり）<br>国旗：flag-icons（MIT）／地図：Natural Earth・地球地図日本（国土地理院）／ナンバーの図：自作／解説の参考：Plonk It・GeoHints・GeoPinning（GeoGuessrの攻略めも https://geopinning.space/）</div>
+    <div class="credit">収録：<span id="sTotal"></span>か国・地域（ストリートビュー公式撮影あり）<br>国旗：flag-icons（MIT）／地図：Natural Earth・地球地図日本（国土地理院）／ナンバーの図：自作／解説の参考：Plonk It・GeoHints・GeoPinning（GeoGuessrの攻略めも https://geopinning.space/）</div><br><a href="privacy.html" style="color:inherit">プライバシーポリシー</a>
   </div>
 </div>
 <div class="modal" id="review" hidden>
@@ -449,13 +450,28 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
 </div>
 <div class="panel" id="jreg" hidden>
   <div class="pcard jreg-card">
-    <div class="jtop"><b>日本（8地方）</b><span id="jNo"></span><span id="jScore"></span></div>
+    <div class="jtop"><b id="jName">日本（8地方）</b><span id="jNo"></span><span id="jScore"></span></div>
     <div class="jpicw" id="jPic"></div>
     <div class="jq" id="jQ"></div>
     <div class="jmap"><svg id="jMap"></svg></div>
+    <div class="rgbtns" id="jBtns"></div>
     <div class="jres" id="jRes" hidden></div>
     <div class="jbtn"><button class="start" id="jGuess" disabled>GUESS</button><button class="start" id="jNext" hidden>次へ</button></div>
     <button class="sub2" id="jBack">やめる</button>
+  </div>
+</div>
+<div class="panel" id="dsel" hidden>
+  <div class="pcard">
+    <h1>詳細編</h1>
+    <p class="lead">国をえらんでください。</p>
+    <style>.rgbtns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.rgbtns button{min-height:40px;padding:4px 10px;border-radius:10px;border:2px solid var(--deep);background:#fff;color:var(--deep);font:700 14px "M PLUS Rounded 1c",sans-serif}.rgbtns button.sel{background:var(--yel)}.rgbtns button.right{background:var(--teal);color:#fff}.rgbtns button.wrong{background:var(--red);color:#fff}
+.rgbar{position:absolute;left:8px;right:60px;bottom:92px;margin:0;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;z-index:2;padding-bottom:4px}.rgbar button{flex:none}.rgbar:empty,#guessBar[hidden]~.rgbar{display:none}</style>
+    <style>#dselQ{background:#fff;color:var(--deep);margin-bottom:8px}#dselTabs{grid-template-columns:repeat(4,minmax(0,1fr))}#dselTabs button{font-size:13px;white-space:nowrap;padding-left:2px;padding-right:2px}</style>
+    <input id="dselQ" class="ctyq" placeholder="国名でさがす">
+    <div class="seg lbed" id="dselTabs"></div>
+    <div id="dselList"></div>
+    <button class="sub2" id="dselBack">もどる</button>
+    <div class="adslot"></div>
   </div>
 </div>
 <div class="panel" id="docs" hidden>
@@ -496,9 +512,9 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
       <div class="edw"><button class="ed" data-mode="cap"><span class="en">地域・首都編<i>10問</i></span><span class="es" id="s-cap"></span><span class="es">首都や有名な地域・都市の名前から国を当てる（はじめての人にも）</span><span class="bar"><i id="b-cap" style="width:0"></i></span></button><button class="rv" id="r-cap" data-mode="cap" hidden></button></div>
       <div class="edw"><button class="ed" data-mode="plate"><span class="en">ナンバー編<i>10問</i></span><span class="es" id="s-plate"></span><span class="bar"><i id="b-plate" style="width:0"></i></span></button><button class="rv" id="r-plate" data-mode="plate" hidden></button></div>
     </div>
-    <h3 class="oh rgh">詳細編</h3>
+    <h3 class="oh rgh">国の中の地方を当てる</h3>
     <div class="eds">
-      <button class="ed" id="goJreg"><span class="en">日本（8地方）<i>10問</i></span><span class="es" id="s-jreg">手がかりから、日本のどの地方かを当てる</span></button>
+      <button class="ed" id="goJreg"><span class="en">詳細編<i>地方当て</i></span><span class="es" id="s-jreg">大陸と国をえらんで、手がかりから地方を当てる</span></button>
     </div>
     <div class="adslot"></div>
   </div>
@@ -529,6 +545,7 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
     <div class="crsec"><h4>ゲームの原案</h4><p>ジオ・コンボ：kogayoshihiro『GeoCombo』<br><small>本人の許可をもらって、GEO STUDYのゲームとして作り直しています。</small></p></div>
     <div class="crsec"><h4>参考にした資料</h4><p>Plonk It（plonkit.net）／GeoHints（geohints.com）／GeoGuessrの攻略めも（geopinning.space）<br><small>解説の文章と図は、これらを参考に自分の言葉と自作の絵で作り直しています。</small></p></div>
     <div class="crsec"><h4>使わせてもらった素材</h4><p>国旗：flag-icons（MIT License）<br>世界地図：Natural Earth（パブリックドメイン）／world-atlas（ISC License）<br>日本地図：地球地図日本（国土地理院）<br>地図の表示：D3.js・TopoJSON（ISC License）<br>息抜きの物理計算：matter-js・poly-decomp（MIT License）<br>息抜きの面積・人口：世界銀行 World Development Indicators（CC BY 4.0、2026年11月版）、台湾は台湾の内政部（2023年）<br>収集地図のバーコードの国番号：GS1の公開情報<br>文字：Google Fonts（M PLUS Rounded 1c・Rubik・Noto Sans ほか、SIL Open Font License）<br>オンライン機能：Firebase（Google）<br>BGM：Sunoで作成<br>効果音・息抜きの音楽：GEO STUDY オリジナル</p></div>
+    <p><a href="privacy.html">プライバシーポリシー</a></p>
     <button class="sub2" id="crClose">とじる</button>
   </div>
 </div>
@@ -981,6 +998,7 @@ body:not(.home) .ver{display:none}
 .mark.near{background:#ffb03a}
 /* 日本編の絵 */
 .jwrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.lbdet{width:100%;margin-top:6px;padding:8px;border:3px solid var(--deep);border-radius:10px;font:inherit;font-weight:800;background:#fff;color:var(--deep);margin-bottom:8px}
 .ftile.jpic{width:min(40vw,170px)}
 .jpicw{display:flex;justify-content:center;margin-top:8px}
 .jpicw:empty{display:none}
@@ -1125,39 +1143,47 @@ body.noad .sad,body.noad .mad,body.noad .adslot{display:none!important}
 }
 .rkdel{margin-left:6px;font:900 14px Rubik,sans-serif;border:1.5px solid #a52a22;color:#a52a22;background:var(--card,#fff);border-radius:6px;padding:1px 6px;cursor:pointer}
 </style>
-<link rel="stylesheet" href="v13.css?v=1.5.1">
-<link rel="stylesheet" href="v15.css?v=1.5.1">
-<link rel="stylesheet" href="v15b.css?v=1.5.1">
-<link rel="stylesheet" href="v15c.css?v=1.5.1">
+<link rel="stylesheet" href="v13.css?v=1.6.0">
+<link rel="stylesheet" href="v15.css?v=1.6.0">
+<link rel="stylesheet" href="v15b.css?v=1.6.0">
+<link rel="stylesheet" href="v15c.css?v=1.6.0">
 <div class="sad" id="adL"></div><div class="sad" id="adR"></div><div class="mad" id="adM"></div>
-<div class="ver">v1.5.1</div>
+<div class="ver">v1.6.0</div>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-<script src="data.js?v=1.5.1"></script>
-<script src="world.js?v=1.5.1"></script>
-<script src="plates.js?v=1.5.1"></script>
-<script src="plate-draw.js?v=1.5.1"></script>
-<script src="names-out.js?v=1.5.1"></script>
-<script src="flags.js?v=1.5.1"></script>
-<script src="feat.js?v=1.5.1"></script>
-<script src="feat-as.js?v=1.5.1"></script>
-<script src="feat-eu.js?v=1.5.1"></script>
-<script src="feat-am.js?v=1.5.1"></script>
-<script src="feat-oc.js?v=1.5.1"></script>
-<script src="codes.js?v=1.5.1"></script>
-<script src="jpreg.js?v=1.5.1"></script>
-<script src="jreg-art.js?v=1.5.1"></script>
-<script src="fx.js?v=1.5.1"></script>
-<script src="snd.js?v=1.5.1"></script>
-<script src="vs.js?v=1.5.1"></script>
-<script src="capitals.js?v=1.5.1"></script>
-<script src="trivia.js?v=1.5.1"></script>
-<script src="app.js?v=1.5.1"></script>
-<script src="gsx.js?v=1.5.1"></script>
-<script src="stats.js?v=1.5.1"></script>
-<script src="set.js?v=1.5.1"></script>
-<script src="card.js?v=1.5.1"></script>
-<script src="extra.js?v=1.5.1"></script>
+<script src="data.js?v=1.6.0"></script>
+<script src="world.js?v=1.6.0"></script>
+<script src="plates.js?v=1.6.0"></script>
+<script src="plate-draw.js?v=1.6.0"></script>
+<script src="names-out.js?v=1.6.0"></script>
+<script src="flags.js?v=1.6.0"></script>
+<script src="feat.js?v=1.6.0"></script>
+<script src="feat-as.js?v=1.6.0"></script>
+<script src="feat-eu.js?v=1.6.0"></script>
+<script src="feat-am.js?v=1.6.0"></script>
+<script src="feat-oc.js?v=1.6.0"></script>
+<script src="feat-af.js?v=1.6.0"></script>
+<script src="codes.js?v=1.6.0"></script>
+<script src="jpreg.js?v=1.6.0"></script>
+<script src="jreg-art.js?v=1.6.0"></script>
+<script src="detail/detail.js?v=1.6.0"></script>
+<script src="detail/data-eu.js?v=1.6.0"></script>
+<script src="detail/data-as.js?v=1.6.0"></script>
+<script src="detail/data-na.js?v=1.6.0"></script>
+<script src="detail/data-sa.js?v=1.6.0"></script>
+<script src="detail/data-af.js?v=1.6.0"></script>
+<script src="detail/data-oc.js?v=1.6.0"></script>
+<script src="fx.js?v=1.6.0"></script>
+<script src="snd.js?v=1.6.0"></script>
+<script src="vs.js?v=1.6.0"></script>
+<script src="capitals.js?v=1.6.0"></script>
+<script src="trivia.js?v=1.6.0"></script>
+<script src="app.js?v=1.6.0"></script>
+<script src="gsx.js?v=1.6.0"></script>
+<script src="stats.js?v=1.6.0"></script>
+<script src="set.js?v=1.6.0"></script>
+<script src="card.js?v=1.6.0"></script>
+<script src="extra.js?v=1.6.0"></script>
 </body>
 </html>

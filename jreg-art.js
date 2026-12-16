@@ -73,6 +73,34 @@ const A=[
 ()=>signPole(`<rect x="95" y="138" width="10" height="7" fill="#f2c200"/><rect x="95" y="176" width="10" height="7" fill="#f2c200"/><g transform="translate(100 160)">${[0,72,144,216,288].map(a=>`<circle cx="${Math.cos(a*Math.PI/180)*4}" cy="${Math.sin(a*Math.PI/180)*4}" r="3.2" fill="#e85d9a"/>`).join("")}<circle r="2.2" fill="#f5c518"/></g>`),
 // 26 沖縄：白い建物の町並み
 ()=>svg('<rect width="200" height="240" fill="#8ec9f0"/>'+G("#c9c2b0",196)+`<rect x="8" y="110" width="80" height="86" fill="#f4f4f0" stroke="#aaa"/><rect x="96" y="126" width="96" height="70" fill="#eceae4" stroke="#aaa"/><rect x="8" y="104" width="80" height="6" fill="#ddd"/><rect x="96" y="120" width="96" height="6" fill="#ddd"/>`+[[18,124],[52,124],[18,156],[52,156],[108,140],[146,140]].map(([x,y])=>`<rect x="${x}" y="${y}" width="22" height="16" fill="#5a7f99"/>`).join("")+`<path d="M170 196 L172 120" stroke="#7a5a3a" stroke-width="4"/>${[-60,-20,20,60,100].map(a=>`<path d="M172 120 Q${172+Math.cos(a*Math.PI/180)*20} ${110+Math.sin(a*Math.PI/180)*10} ${172+Math.cos(a*Math.PI/180)*30} ${124+Math.sin(a*Math.PI/180)*14}" stroke="#3f8a3a" stroke-width="5" fill="none" stroke-linecap="round"/>`).join("")}<rect x="0" y="190" width="200" height="6" fill="#9a8f7a"/>`),
+// 27 路肩を知らせる下向きの矢印
+()=>svg('<rect width="200" height="240" fill="#dfe7ee"/>'+G("#f4f6f8",196)+`<path d="M164 206 L164 40 Q164 30 154 30 L104 30" stroke="#8d9196" stroke-width="6" fill="none"/><path d="M92 30 H116 V74 H128 L104 108 L80 74 H92Z" fill="#d7262e" stroke="#7d1418" stroke-width="2"/><path d="M92 40 L116 52 M92 58 L116 70" stroke="#fff" stroke-width="8"/>`),
+// 28 平たい白いボラード：片側オレンジ
+()=>svg(SKY+G()+[[50,"#f08a1c"],[126,"#f4f4f2"]].map(([x,c])=>`<rect x="${x}" y="90" width="24" height="120" rx="3" fill="#fbfbf8" stroke="#888" stroke-width="2"/>${[0,1,2].map(i=>`<circle cx="${x+12}" cy="${108+i*16}" r="6" fill="${c}" stroke="#777"/>`).join("")}`).join("")),
+// 29 太い白いボラード：八角形の反射板と黄色い帯
+()=>svg(SKY+G()+`<rect x="78" y="70" width="44" height="140" rx="6" fill="#fbfbf8" stroke="#888" stroke-width="2"/><path d="M92 86 H108 L116 94 V110 L108 118 H92 L84 110 V94Z" fill="#e8e9ec" stroke="#666" stroke-width="3"/><rect x="78" y="128" width="44" height="14" fill="#f2c200"/>`),
+// 30 緑の帯のガードレール
+()=>svg(SKY+G()+[30,100,170].map(x=>`<rect x="${x-4}" y="128" width="8" height="82" fill="#d9dbde" stroke="#888"/>`).join("")+`<rect y="122" width="200" height="38" fill="#fbfbf8" stroke="#888"/><rect y="135" width="200" height="12" fill="#2f8a4c"/>`),
+// 31 黄色いガードレール
+()=>svg(SKY+G()+[30,100,170].map(x=>`<rect x="${x-4}" y="128" width="8" height="82" fill="#d9a800" stroke="#8a6d00"/>`).join("")+`<rect y="122" width="200" height="38" fill="#f5c518" stroke="#8a6d00" stroke-width="2"/><path d="M0 141 H200" stroke="#c99a12" stroke-width="3"/>`),
+// 32 たて向きの信号機
+()=>svg(SKY+G()+`<rect x="146" y="40" width="9" height="170" fill="#9ea3a8"/><path d="M150 52 H96" stroke="#9ea3a8" stroke-width="6"/><rect x="72" y="42" width="36" height="102" rx="12" fill="#c9ccd1" stroke="#555" stroke-width="2"/>${["#d7262e","#f5c518","#1fa88a"].map((c,i)=>`<circle cx="90" cy="${62+i*31}" r="12" fill="${c}" stroke="#333" stroke-width="2"/>`).join("")}`),
+// 33 黄色い丸が2つの黒い板
+()=>svg(SKY+G()+`<rect x="95" y="100" width="10" height="110" fill="#9ea3a8"/><rect x="50" y="58" width="100" height="54" rx="6" fill="#161616"/><circle cx="76" cy="85" r="17" fill="#f5c518"/><circle cx="124" cy="85" r="17" fill="#f5c518"/>`),
+// 34 家の横の灯油タンク
+()=>svg(SKY+G("#e9eef2",196)+`<rect x="6" y="80" width="84" height="116" fill="#b9a68a" stroke="#6b5a3a"/><path d="M0 82 L48 56 L96 82Z" fill="#5a6b7c"/><rect x="24" y="100" width="26" height="24" fill="#cfe4ee"/><rect x="108" y="120" width="76" height="46" rx="14" fill="#eceff2" stroke="#666" stroke-width="2"/><path d="M118 166 L112 196 M174 166 L180 196 M108 184 H90" stroke="#666" stroke-width="4" fill="none"/><circle cx="146" cy="126" r="4" fill="#999"/>`),
+// 35 消雪パイプ
+()=>svg(SKY+`<rect y="100" width="200" height="140" fill="#f4f6f8"/><path d="M82 100 H118 L188 240 H12Z" fill="#6d6f73"/>`+[0,1,2,3].map(i=>{const y=126+i*32,s=.5+i*.22;return `<path d="M${100} ${y} q${-28*s} ${-22*s} ${-44*s} 0 M${100} ${y} q${28*s} ${-22*s} ${44*s} 0" stroke="#7cc4f0" stroke-width="${3*s}" fill="none"/><ellipse cx="100" cy="${y}" rx="${5*s}" ry="${2.5*s}" fill="#2b2b2b"/>`}).join("")),
+// 36 青い線の自転車コース
+()=>svg(SKY+`<rect y="110" width="200" height="130" fill="#4f8fbf"/><path d="M0 130 L92 110 H130 L200 240 H0Z" fill="#6d6f73"/><path d="M118 110 L176 240" stroke="#f4f4f2" stroke-width="6"/><path d="M111 110 L150 240" stroke="#2f7fe0" stroke-width="7"/><path d="M0 130 L92 110" stroke="#9db37a" stroke-width="8"/>`),
+// 37 赤と黄色のしまのシール
+()=>svg(SKY+G()+`<rect x="120" y="132" width="9" height="78" fill="#d9dbde" stroke="#888"/><path d="M200 120 H84 Q56 120 56 141 Q56 162 84 162 H200Z" fill="#fbfbf8" stroke="#888" stroke-width="2"/><defs><pattern id="jry" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="16" fill="#d7262e"/><rect x="8" width="8" height="16" fill="#f5c518"/></pattern></defs><path d="M96 124 H82 Q62 124 62 141 Q62 158 82 158 H96Z" fill="url(#jry)"/>`),
+// 38 シーサー
+()=>svg(SKY+G("#c9c2b0",196)+`<rect x="56" y="140" width="88" height="70" fill="#eceae4" stroke="#aaa" stroke-width="2"/><g fill="#c8642c" stroke="#7a3514" stroke-width="2"><path d="M72 140 Q70 108 100 108 Q130 108 128 140Z"/><circle cx="100" cy="88" r="32"/></g>${[0,45,90,135,180,225,270,315].map(a=>`<circle cx="${100+Math.cos(a*Math.PI/180)*30}" cy="${88+Math.sin(a*Math.PI/180)*30}" r="9" fill="#a84f1f"/>`).join("")}<circle cx="100" cy="90" r="24" fill="#d97a3c"/><circle cx="90" cy="83" r="5" fill="#fff"/><circle cx="110" cy="83" r="5" fill="#fff"/><circle cx="90" cy="83" r="2.4" fill="#222"/><circle cx="110" cy="83" r="2.4" fill="#222"/><path d="M86 100 Q100 116 114 100 Z" fill="#5a1a10"/><path d="M92 101 l3 6 l3 -6 M102 101 l3 6 l3 -6" fill="#fff"/>`),
+// 39 表示板の上のオレンジの矢印
+()=>svg(SKY+G()+WIRE+POLE()+`<rect x="62" y="40" width="76" height="6" fill="${ARM}"/><path d="M100 76 L118 98 H108 V118 H92 V98 H82Z" fill="#f08a1c" stroke="#8a4a08" stroke-width="2"/><rect x="86" y="124" width="28" height="40" rx="2" fill="#f4f4f2" stroke="#555"/><path d="M92 134 H108 M92 144 H108 M92 154 H104" stroke="#777" stroke-width="2"/>`),
+// 40 オレンジと黒の帯の電柱
+()=>svg(SKY+G()+WIRE+POLE()+[0,1,2,3,4].map(i=>`<rect x="90" y="${96+i*14}" width="20" height="14" fill="${i%2?"#1b1b1b":"#f08a1c"}"/>`).join("")),
 ];
 window.JREG_ART=A;
 // 問題の番号から、写真（あれば）か絵のHTMLを返す
