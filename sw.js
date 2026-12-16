@@ -1,5 +1,5 @@
 // アプリ化（ホーム画面に追加）用。ページは毎回ネットから取り、つながらないときだけ保存したものを使う
-const CACHE="geo-study-v1.6.0";
+const CACHE="geo-study-v1.7.1";
 self.addEventListener("install",e=>{self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{

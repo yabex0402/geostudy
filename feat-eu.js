@@ -164,7 +164,7 @@ F("sign","hr",{svg:signSVG({kind:"none"}).replace("</svg>",'<path d="M30 56 H152
 F("sign","rs",{svg:signSVG({kind:"none"}).replace("</svg>",'<rect x="56" y="46" width="88" height="100" fill="#fff" stroke="#777"/><path d="M82 56 L126 96 L82 136 V114 L102 96 L82 78Z" fill="#1b1b1b" /></svg>'),set:["rs","me","mk","si"],ok:1,expl:"白地に黒い矢印のシェブロン。セルビア・モンテネグロ・北マケドニア・スロベニア。"});
 F("bollard","hr",{svg:bollardSVG({}).split("<defs><clipPath")[0]+'<path d="M89 68 L111 60 L109 212 H91Z" fill="#f4f4f2" stroke="#7a7a76"/><path d="M90 78 L110 72 V106 L90 112Z" fill="#1b1b1b" /><rect x="96" y="81" width="8" height="22" fill="#d7262e" /></svg>',ok:1,expl:"上が三角にとがった白い柱で、高い位置に黒い四角と反射板。クロアチア。"});
 // クロアチア
-F("road","hr",{svg:railSVG({color:"#c9ccce",post:"#8a8f94"}).replace("</svg>",'<path d="M0 166 L200 112" stroke="#8a8f94" stroke-width="4"/></svg>'),set:["hr","rs"],ok:1,expl:"角ばった形（B型）のガードレール。クロアチアやセルビアの目印（スロベニアは丸いA型）。"});
+F("road","hr",{svg:railSVG({color:"#c9ccce",post:"#8a8f94"}).replace("</svg>",'<path d="M0 176 L200 106" stroke="#8a8f94" stroke-width="4"/></svg>'),set:["hr","rs"],ok:1,expl:"角ばった形（B型）のガードレール。クロアチアやセルビアの目印（スロベニアは丸いA型）。"});
 // セルビア
 F("bollard","rs",{svg:bollardSVG({}).split("<defs><clipPath")[0]+'<rect x="92" y="66" width="16" height="146" fill="#f4f4f2" stroke="#7a7a76"/><path d="M92 78 H104 V108 H92Z" fill="#1b1b1b" /><rect x="94" y="82" width="7" height="22" fill="#d7262e" /></svg>',ok:1,expl:"うすい板のようなボラードで、反射板がまん中からずれている。セルビア。"});
 

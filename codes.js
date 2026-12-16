@@ -30,3 +30,33 @@ P("22 12 34 56",["no","dk"],"8桁を2桁ずつ4つに区切る。ノルウェー
 P("0412 345 678",["au","cx","cc"],"04で始まる10桁の携帯番号を4桁・3桁・3桁。オーストラリアの書き方。");
 P("020 7946 0123",["gb","im","je"],"0から始まる市外局番のあとに4桁・4桁。イギリス（ロンドン）の書き方。");
 })();
+
+// 見た目が同じ図は、ほかの国で答えても正解にする（[編, 解説の目印, 足す国, 足す一言]）
+(function(){
+const known=new Set(window.COUNTRIES.map(c=>c[0]));
+const YC="kh th jp kr tw vn ph id us ca mx br co pe ec bo gt cr pa do pr no cl ar";
+const WR="ph lk jo tr ar pl be nl cz sk lv lt bg";
+const BY="kh br pt ie no fi om is";
+[["road","黄色のセンターライン（点線か実線）",YC,"アジアやアメリカ大陸の多くの国にある形。"],
+ ["road","黄色の1本の実線のセンターライン",YC,"アジアやアメリカ大陸のほかの国にもある。"],
+ ["road","黄色の2本線のセンターラインに","kr co pe gt cr pa do pr","韓国や中南米にもある。"],
+ ["road","まん中が2本線のことが多い","pl gr",""],
+ ["road","大きな四角に区切られたコンクリート","id",""],
+ ["pole","インドで一番よく見る電柱","it","イタリアにも似た形。"],
+ ["sign","黄色地に黒の矢印のシェブロン。まわりの国","us ca mx au nz","アメリカやオーストラリアなどにもある色。"],
+ ["sign","黒地に黄色（オレンジ）の矢印のシェブロン",BY,""],
+ ["sign","黒地に黄色の矢印がとても多く並ぶ",BY,""],
+ ["sign","黒地に黄色の矢印がいくつも並ぶ",BY,""],
+ ["sign","白地に赤い矢印（シェブロン）",WR,"白地に赤の矢印は、ヨーロッパなどにもある。"],
+ ["sign","白地に赤い矢印のシェブロン。ヨルダン",WR,""],
+ ["sign","白地に赤い矢印のシェブロン。ポーランド",WR,""],
+ ["sign","白地に赤い矢印のシェブロン（先が",WR,""],
+ ["sign","白地に赤い矢印のシェブロン。アメリカ大陸",WR,""],
+ ["sign","白地に黒い矢印のシェブロン。モンテネグロ","rs mk si",""],
+ ["sign","逆三角に「YIELD」。アイルランド","us",""]
+].forEach(([m,key,add,note])=>{
+  const L=window.FEAT.filter(f=>f.m===m&&f.expl.includes(key));
+  if(!L.length)console.warn("見つからない図：",key);
+  L.forEach(f=>{const add2=add.split(" ").filter(c=>c&&known.has(c)&&!f.set.includes(c));if(add2.length){f.set=f.set.concat(add2);if(note)f.expl+=note}});
+});
+})();

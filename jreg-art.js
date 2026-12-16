@@ -31,14 +31,14 @@ const A=[
 ()=>svg(SKY+G()+WIRE+POLE()+`<rect x="58" y="38" width="84" height="6" fill="${ARM}"/><path d="M66 44 L94 76 M80 44 L96 66 M134 44 L106 76 M120 44 L104 66" stroke="${ARM}" stroke-width="2"/>${[62,88,112,138].map(x=>`<rect x="${x-2}" y="30" width="4" height="8" rx="1.5" fill="#e9e9e2" stroke="#777"/>`).join("")}`),
 // 5 四国電力：90度の腕金と、下の番号
 ()=>svg(SKY+G()+WIRE+POLE()+`<path d="M64 34 L100 62 L136 34" stroke="${ARM}" stroke-width="6" fill="none"/><rect x="88" y="66" width="24" height="12" fill="#fff" stroke="#555"/><text x="100" y="76" text-anchor="middle" font-size="9" font-weight="800" fill="#1b1b1b" font-family="sans-serif">57</text>`),
-// 6 細い黄色と黒のらせん
-()=>svg(SKY+G()+POLE()+GUY(GUARD(`<rect x="-9" y="-40" width="18" height="80" rx="6" fill="#f2c200" stroke="#555"/>${[0,1,2,3,4,5,6,7,8,9].map(i=>`<path d="M-9 ${-40+i*8} L9 ${-34+i*8}" stroke="#1b1b1b" stroke-width="2"/>`).join("")}`))),
-// 7 黒と黄色のブロック模様
-()=>svg(SKY+G()+POLE()+GUY(GUARD(`<g transform="translate(-9 -40)">${stripes("#1b1b1b","#f2c200",5,16)}</g><rect x="-9" y="-40" width="18" height="80" fill="none" stroke="#555"/>`))),
-// 8 上が細く下が太い
-()=>svg(SKY+G()+POLE()+GUY(GUARD(`<path d="M-4 -42 L4 -42 L12 40 L-12 40Z" fill="#f2c200" stroke="#555"/><path d="M-6 -10 L6 -10 M-9 16 L9 16" stroke="#1b1b1b" stroke-width="3"/>`))),
-// 9 中国地方の変わった形
-()=>svg(SKY+G()+POLE()+GUY(GUARD(`<rect x="-6" y="-42" width="12" height="84" fill="#f2c200" stroke="#555"/><path d="M-6 -42 L-22 -26 L-22 26 L-6 42Z" fill="#1b1b1b"/><path d="M-6 -20 L6 -20 M-6 0 L6 0 M-6 20 L6 20" stroke="#1b1b1b" stroke-width="3"/>`))),
+// 6 細い黄色と黒のしま（下がびん形）
+()=>svg(SKY+G()+POLE()+GUY(GUARD(`<rect x="-5" y="-62" width="10" height="92" rx="3" fill="#f2c200" stroke="#555"/>${[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<path d="M-5 ${-58+i*8} L5 ${-52+i*8}" stroke="#1b1b1b" stroke-width="3"/>`).join("")}<path d="M-5 30 L-10 40 L-10 56 Q0 62 10 56 L10 40 L5 30Z" fill="#1b1b1b" stroke="#444"/><path d="M-10 44 H10 M-10 52 H10" stroke="#f2c200" stroke-width="3"/>`))),
+// 7 幅の広い黒と黄色の帯
+()=>svg(SKY+G()+POLE()+GUY(GUARD(`<g transform="translate(-6 -54)">${[0,1,2,3,4].map(i=>`<rect y="${i*22}" width="12" height="22" fill="${i%2?"#f2c200":"#1b1b1b"}"/>`).join("")}</g><rect x="-6" y="-54" width="12" height="110" fill="none" stroke="#555"/>`))),
+// 8 九州・沖縄：太い黄色い筒に、平らな黒いふた
+()=>svg(SKY+G()+POLE()+GUY(GUARD(`<rect x="-11" y="-14" width="22" height="72" fill="#e8c23a" stroke="#6b5a10" stroke-width="1.5"/><rect x="-13" y="-21" width="26" height="9" rx="1.5" fill="#1b1b1b"/><path d="M-5 -10 V54" stroke="#fff" stroke-width="3" opacity=".35"/>`))),
+// 9 中国地方：下のほうがふくらんだオレンジ色
+()=>svg(SKY+G()+POLE()+GUY(GUARD(`<rect x="-4" y="-66" width="8" height="124" rx="3" fill="#f2a017" stroke="#8a5a08"/><path d="M-4 -2 C-6 10 -15 18 -14 30 C-13 44 -6 50 -4 56 L4 56 C6 50 13 44 14 30 C15 18 6 10 4 -2Z" fill="#f2a017" stroke="#8a5a08" stroke-width="1.5"/>`))),
 // 10 りんご畑と白い反射シート
 ()=>svg(SKY+`<path d="M0 120 L200 110 L200 240 L0 240Z" fill="#7c9b5e"/>`+[0,1,2,3].map(r=>{const y=130+r*28,s=.6+r*.18;return `<rect x="0" y="${y+16*s}" width="200" height="${8*s}" fill="#f4f6f8"/>`+[0,1,2,3,4,5].map(i=>{const x=16+i*34+(r%2)*10;return `<rect x="${x-1.5}" y="${y+4}" width="3" height="${12*s}" fill="#6b4a2c"/>`+tree(x,y,12*s,"#3f7a35")+[0,1,2].map(k=>`<circle cx="${x-6*s+k*6*s}" cy="${y-2+(k%2)*5}" r="${2.4*s}" fill="#d7262e"/>`).join("")}).join("")}).join("")),
 // 11 等高線にそった茶畑
@@ -107,6 +107,6 @@ window.JREG_ART=A;
 window.jregPic=function(i){
   const ph=window.JREG_PHOTO[i];
   if(ph)return `<div class="ftile jpic"><img src="${ph}" alt=""></div>`;
-  const f=A[i];return f?`<div class="ftile jpic">${f()}</div>`:"";
+  const f=A[i];return f?`<div class="ftile jpic">${window.withBG(f(),"jp","jreg",i)}</div>`:"";
 };
 })();

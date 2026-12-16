@@ -122,9 +122,10 @@ window.MINI.add("mj",{nm:"国の麻雀",ds:"国旗の牌をそろえる、4人�
       const w=ready&&ready.w,hk=G.hand[me].join()+G.meld[me].length;if(GS.store.mjH!==0&&!G.ri[me]&&hintC.k!==hk)hintC={k:hk,v:hints(G.hand[me],G.meld[me]).slice(0,innerWidth<900?2:3)};
       const yk=GS.store.mjH!==0&&!G.ri[me]&&hintC.v.length?`<div class="mjhn"><em>💡 ねらえる役</em>${hintC.v.map(y=>`<span>${y.l?`あと${y.l}${y.u}で `:"そろっています："}<b>${y.n}</b> ${y.p.toLocaleString()}点</span>`).join("")}</div>`:"";
       return `${yk}<div class="mjg">${lab.map(([c,t,b])=>`<i style="--c:${c}">${b?"<u>大</u>":""}${t}</i>`).join("")||"<span>まだ組がありません</span>"}</div><div class="mjh${on?" on":""}">${H.map((t,i)=>tile(t,"",'button').replace('class="',`style="--g:${col[i]||"transparent"}" class="${end[i]?"ge ":""}`)).join("")}${drawn!=null?tile(drawn," dr","button"):""}</div>${w&&w.length?`<p class="mjw">あと1枚！ 待ち：${w.slice(0,8).map(name).join("・")}${w.length>8?` など${w.length}種類`:""}</p>`:""}${hint?`<p class="mjw sub">${hint}</p>`:""}`};
-    // 長押しで属性を出す
-    const pop=t=>{let e=$("mjPop");if(!e){e=document.createElement("div");e.id="mjPop";$("mgp").append(e);e.onclick=()=>{e.hidden=true}}e.innerHTML=info(t);e.hidden=false};
-    const press=el=>{let tm=0,long=false;el.addEventListener("pointerdown",e=>{const b=e.target.closest(".mjt");if(!b)return;long=false;clearTimeout(tm);tm=setTimeout(()=>{long=true;pop(b.dataset.t)},420)});for(const k of ["pointerup","pointerleave","pointercancel","pointermove"])el.addEventListener(k,e=>{if(k!=="pointermove"||e.movementX*e.movementX+e.movementY*e.movementY>30)clearTimeout(tm)});el.addEventListener("click",e=>{if(long){long=false;e.stopPropagation();e.preventDefault()}},true);el.addEventListener("contextmenu",e=>{const b=e.target.closest(".mjt");if(b){e.preventDefault();pop(b.dataset.t)}})};
+    // クリックで右側に属性を出す
+    const pop=t=>{let e=$("mjInfo");if(!e){e=document.createElement("div");e.id="mjInfo";$("mgp").append(e);e.onclick=ev=>{if(ev.target.closest(".mjx")){e.hidden=true;$("mgp").classList.remove("mjpo")}}}e.innerHTML=`<button class="mjx" aria-label="閉じる">×</button>`+info(t);const bot=$("mgCtl").closest(".mgbot")||$("mgCtl");e.style.bottom=(bot.offsetHeight+6)+"px";e.hidden=false;$("mgp").classList.add("mjpo")};
+    const press=el=>{el.addEventListener("click",e=>{const b=e.target.closest(".mjt");if(b&&b.dataset.t)pop(b.dataset.t)});el.addEventListener("contextmenu",e=>{if(e.target.closest(".mjt"))e.preventDefault()})};
+    {const o=$("mjInfo");if(o)o.remove();$("mgp").classList.remove("mjpo")}
     if(!dom.dataset.p){dom.dataset.p=1;press(dom);press($("mgCtl"))}
     const call=async(tx,i,k)=>{SND[k]();const e=document.createElement("div");e.className="mjcall "+k;e.innerHTML=`<b>${tx}</b><span>${escH(nmOf(i))}</span>`;$("mgp").append(e);setTimeout(()=>e.remove(),1100);await wait(m,900)};
     const setCtl=h=>{const el=ctl(h);return el};
@@ -167,7 +168,7 @@ window.MINI.add("mj",{nm:"国の麻雀",ds:"国旗の牌をそろえる、4人�
           const pi=q.findIndex((o,k)=>o.pon&&an[k]==="p");if(pi>=0){const w=q[pi].i;for(let k=0;k<2;k++)G.hand[w].splice(G.hand[w].indexOf(x),1);G.meld[w].push([x,x,x]);G.last.c=1;if(w===me)ready=null;G.turn=w;table();await call("ポン！",w,"pon");draw=false;s++;continue}}
         else await wait(m,p===me?260:120);
         G.turn=(p+1)%4;draw=true;s++}};
-    try{for(let r=0;r<4;r++){await round(r);if(m.test)m.test.r=r}}finally{document.querySelectorAll("#mgp .mjwin,#mgp .mjcall,#mjPop").forEach(e=>e.remove())}
+    try{for(let r=0;r<4;r++){await round(r);if(m.test)m.test.r=r}}finally{document.querySelectorAll("#mgp .mjwin,#mgp .mjcall,#mjInfo").forEach(e=>e.remove())}
     const rk=places(pts);return {win:rk[me]>1?-1:rk.filter(x=>x===1).length>1?0:1,rank:rk[me],lines:[...lines,`最後の点：${pts[me].toLocaleString()}点`],card:{sub:`${pts[me].toLocaleString()}点`,rows:[0,1,2,3].sort((a,b)=>pts[b]-pts[a]).map(i=>[nmOf(i),pts[i].toLocaleString()])}};
   }});
 Object.assign(window.MINI.test,{mj:{hints,lack,big,small,T,CT,ZK,nb,tri,canWin,waits,best,yaku,group,think,worldTour}});

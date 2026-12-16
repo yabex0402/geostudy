@@ -21,7 +21,7 @@ F("bollard","ca",{svg:bollardSVG({shape:"thin",refl:"#d7262e"}).replace(/<circle
 // ---- メキシコ ----
 F("pole","mx",{svg:pole2SVG({kind:"octagon"}),set:["mx","co"],ok:1,expl:"八角形のコンクリートの電柱で、横に文字が刻まれていることが多い。メキシコで一番よく見る（コロンビアにも）。"});
 F("bollard","mx",{svg:bollardSVG({shape:"round",bottom:"#1b1b1b",bands:[[96,8,"#f2c200"]],refl:null}),ok:1,expl:"小さな白い円柱で、下が黒い。黄色い反射の帯が付くことも。メキシコだけのボラード。"});
-F("road","mx",{svg:lineSVG({center:"#f2c200",dash:false}),ok:1,expl:"黄色の1本の実線のセンターラインに、白い路肩の線。メキシコで一番よく見る道路。"});
+F("road","mx",{svg:lineSVG({center:"#f2c200",dash:false}),set:["mx","jp"],ok:1,expl:"黄色の1本の実線のセンターラインに、白い路肩の線。メキシコで一番よく見る道路（日本にもある）。"});
 F("sign","mx",{svg:signSVG({kind:"stopText",text:"ALTO"}),set:["mx","pa","cr","gt"],ok:1,expl:"止まれの標識に「ALTO」。メキシコ・パナマ・コスタリカ・グアテマラ（南米やプエルトリコは「PARE」）。"});
 F("sign","mx",{svg:signSVG({kind:"kmMX"}),ok:1,expl:"縦長の白い板に、黒い文字と黒いふちのキロポスト。メキシコの特徴。"});
 F("sign","mx",{svg:signSVG({kind:"dirMX"}),ok:1,expl:"緑の案内標識に、大きな大文字の白い文字と、「MEXICO」と書かれた国道の盾。メキシコの特徴。"});

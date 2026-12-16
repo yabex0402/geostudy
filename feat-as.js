@@ -8,7 +8,7 @@ F("bollard","kh",{svg:bollardSVG({shape:"square",bands:[[78,22,"#d7262e"],[122,2
 F("bollard","kh",{svg:bollardSVG({shape:"square",top:"#d7262e",refl:null,vrefl:["#f4f4f2",70]}),ok:1,expl:"上が赤く下が白い石のボラード。赤い部分に反射板が付くことが多い。カンボジアの特徴。"});
 F("bollard","kh",{svg:bollardSVG({shape:"round",top:"#d7262e",refl:null,text:"3"}),ok:1,expl:"白い石の道路標石で、上が丸くて赤い。細い面に道路番号、広い面に町の名前と距離。カンボジアの特徴。"});
 F("sign","kh",{svg:signSVG({kind:"chevronBY"}),set:["kh","br","pt","ie","no","fi"],ok:1,expl:"黒地に黄色（オレンジ）の矢印のシェブロン。ブラジル・ポルトガル・アイルランド・カンボジア・ノルウェー・フィンランドで見られる（まわりの国と逆の色。カンボジアは数が少なめ）。"});
-F("road","kh",{svg:lineSVG({center:"#f2c200"}),set:["kh","th"],ok:1,expl:"黄色のセンターライン（点線か実線）。路肩の線はあれば白。カンボジアとタイで見られる。"});
+F("road","kh",{svg:lineSVG({center:"#f2c200"}),set:["kh","th","jp"],ok:1,expl:"黄色のセンターライン（点線か実線）。路肩の線はあれば白。カンボジアとタイで見られる（日本にもある）。"});
 F("pole","kh",{svg:pole2SVG({kind:"ladder"}),set:["kh","fr","es"],ok:1,expl:"はしごのように、くぼみが縦に並ぶコンクリートの電柱。カンボジア・フランス・スペインでよく見る（フランスとスペインは、てっぺんがひし形の腕金のことが多い）。"});
 F("bollard","kg",{svg:bollardSVG({shape:"square",diag:"#1b1b1b",refl:null}),expl:"白い四角い柱に黒い模様のボラード。キルギスで見られる。"});
 F("bollard","th",{svg:bollardSVG({shape:"angular",bands:[[120,26,"#1b1b1b"]],refl:null}),set:["th","la","id"],ok:1,expl:"四角くて上がとがった白いボラードに、黒い帯。タイの特徴（ラオス・インドネシアにもある。カンボジアは1本の道だけ）。"});
@@ -77,7 +77,7 @@ F("bollard","hk",{svg:bollardSVG({}).split("<defs><clipPath")[0]+'<rect x="78" y
 
 // 南アジア（追加）
 F("sign","bt",{svg:signSVG({kind:"none"}).replace("</svg>",'<rect x="54" y="72" width="92" height="52" fill="#d7262e" stroke="#fff" stroke-width="3"/><text x="100" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="sans-serif">འབྲུག</text><text x="100" y="116" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="sans-serif">THIMPHU</text></svg>'),ok:1,expl:"町の名前が入った赤や青の板と、独特の文字（ゾンカ語）。ブータン。"});
-F("bollard","bt",{svg:bollardSVG({}).split("<defs><clipPath")[0]+'<path d="M62 138 L130 130 L140 196 L70 204Z" fill="#f4f4f2" stroke="#8a857a" stroke-width="3"/></svg>',ok:1,expl:"曲がる山道に白い石のかたまりが並ぶ（ガードレールはまれ）。ブータン。"});
+F("bollard","bt",{svg:bollardSVG({}).split("<defs><clipPath")[0]+[[4,206,30],[44,190,27],[82,177,23],[116,166,19],[145,157,16],[170,150,13],[191,144,10]].map(([x,y,w])=>`<path d="M${x} ${y-w*.9} L${x+w} ${y-w*1.05} L${x+w*1.05} ${y-w*.2} L${x+w*.08} ${y}Z" fill="#f4f4f2" stroke="#8a857a" stroke-width="2"/>`).join("")+'</svg>',ok:1,expl:"曲がる山道に白い石のかたまりが並ぶ（ガードレールはまれ）。ブータン。"});
 F("bollard","np",{svg:bollardSVG({}).split("<defs><clipPath")[0]+'<rect x="86" y="92" width="28" height="120" fill="#f4f4f2" stroke="#555"/><rect x="86" y="92" width="28" height="18" fill="#d7262e" /><rect x="86" y="128" width="28" height="14" fill="#1b1b1b" /><rect x="86" y="160" width="28" height="14" fill="#1b1b1b" /><rect x="86" y="192" width="28" height="14" fill="#1b1b1b" /></svg>',ok:1,expl:"白黒のしまで、上が赤いコンクリートのボラード。ネパール。"});
 F("sign","in",{svg:signSVG({kind:"none"}).replace("</svg>",'<rect x="36" y="66" width="128" height="64" fill="#fff" stroke="#1b1b1b" stroke-width="3"/><text x="100" y="92" text-anchor="middle" font-size="20" font-weight="800" fill="#1b1b1b" font-family="sans-serif">दिल्ली</text><text x="100" y="118" text-anchor="middle" font-size="17" font-weight="800" fill="#1b1b1b" font-family="sans-serif">DELHI</text></svg>'),ok:1,expl:"文字の上に横線がつながるデーヴァナーガリー文字と英語。インド（ヒンディー語）。"});
 

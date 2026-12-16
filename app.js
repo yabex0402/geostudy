@@ -32,7 +32,7 @@ const flagSet=a=>sameFlag.get(a)||new Set([a]);
 // ボラード・道路・標識・電柱編（feat.js）。10か国そろうまでは準備中
 const FEATM=Object.keys(window.FEAT_ED||{}),FEAT_MIN=10,FT={};
 for(const m of FEATM)FT[m]=[];
-(window.FEAT||[]).forEach((f,i)=>{if(FT[f.m]&&(f.ok||window.FEAT_ED[f.m].text))FT[f.m].push( /* 写真で確認済みの図だけ出題する */{m:f.m,a:f.a,set:new Set(f.set),id:f.m+"|"+f.a+"|"+i,svg:f.svg,img:f.img,text:f.text,expl:f.expl})});
+(window.FEAT||[]).forEach((f,i)=>{if(FT[f.m]&&(f.ok||window.FEAT_ED[f.m].text))FT[f.m].push( /* 写真で確認済みの図だけ出題する */{m:f.m,a:f.a,set:new Set(f.set),id:f.m+"|"+f.a+"|"+i,svg:f.svg,img:f.img,text:f.text,expl:f.expl,memo:f.memo})});
 const isFeat=m=>FEATM.includes(m);
 // 地域・首都編（capitals.js）
 const CQ=[];for(const c of C)(window.CAPS&&window.CAPS[c.a]||[]).forEach(([nm,kind,ex],i)=>CQ.push({m:"cap",a:c.a,set:new Set([c.a]),text:nm,expl:`${nm}（${kind}）：${ex}`,id:"cap|"+c.a+"|"+i}));
@@ -44,7 +44,7 @@ for(const m of FEATM)MODES[m]={name:window.FEAT_ED[m].name,q:window.FEAT_ED[m].q
 
 // 文字・言語編：選んだときだけデータを読み込む
 let LQ=null;
-const LANG_FILES=["chars.js?v=1.6.0"];
+const LANG_FILES=["chars.js?v=1.7.1"];
 function loadLang(){
   if(LQ)return Promise.resolve();
   if(loadLang.p)return loadLang.p;
@@ -88,6 +88,9 @@ if(!store.icon)store.icon="🌏";
 function addHist(k,r,ok){store.hist=(store.hist||[]);const d=new Date();store.hist.unshift({k,r,ok:!!ok,d:`${d.getMonth()+1}/${d.getDate()}`});store.hist.length=Math.min(store.hist.length,5);save()}
 function recAns(a,ok){if(!a||!byA.has(a)||isReg(mode))return;PF.n++;if(ok)PF.ok++;const c=PF.c[a]||(PF.c[a]=[0,0]);c[0]++;if(ok)c[1]++}
 // 豆知識：1か国に3つあるうちの1つ
+// 覚え方：国旗は国ごと、日本編は問題ごと、ほかの図は図ごと
+const memoOf=(q,a)=>q.m==="flag"?window.MEMO.flag[a||q.a]||"":q.m==="jreg"?window.MEMO.jreg[+String(q.id).split("|")[1]]||"":q.m==="cap"?window.MEMO.cap[q.a]||"":q.m==="lang"?window.MEMO.lang[q.lang]||"":q.memo||"";
+function setMemo(t){const m=$("rmemo");m.hidden=!t;m.querySelector("span").textContent=t}
 const trv=a=>{const t=window.TRIVIA&&window.TRIVIA[a];return t?"💡 豆知識："+t[Math.random()*t.length|0]:""};
 const save=()=>{try{localStorage.setItem("kuniate-v2",JSON.stringify(store))}catch(e){}if(window.GSX&&GSX.saved)GSX.saved()};
 const gev=(k,o)=>{try{if(window.GSX&&GSX.ev)GSX.ev(k,o)}catch(e){console.error(e)}};
@@ -196,7 +199,7 @@ function draw(){
 }
 // 詳細編：地図の読みこみと、地方の地図を描く部品
 const MAPS={},JADJ={hk:["th"],th:["hk","kt","cb"],kt:["th","cb"],cb:["th","kt","kk"],kk:["cb","cg","sk"],cg:["kk","sk","ks"],sk:["kk","cg","ks"],ks:["cg","sk"]};
-function jLoad(id="jreg"){if(MAPS[id])return Promise.resolve(MAPS[id]);return fetch(DETAIL[id].file+"?v=1.6.0").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(t=>(MAPS[id]=t))}
+function jLoad(id="jreg"){if(MAPS[id])return Promise.resolve(MAPS[id]);return fetch(DETAIL[id].file+"?v=1.7.1").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(t=>(MAPS[id]=t))}
 function regGeo(id,Wd,Hd){const t=MAPS[id],R=DETAIL[id],features=topojson.feature(t,t.objects.pref).features;
   const fit={type:"FeatureCollection",features:R.flat?features.filter(f=>f.id!=="13"):features}; // 東京の遠い島々（小笠原など）は枠の外
   const pj=R.flat?d3.geoIdentity():d3.geoMercator().rotate([-d3.geoCentroid(fit)[0],0]);
@@ -360,7 +363,8 @@ function start(kind,m){
   $("qbar").hidden=false;$("qno").hidden=false;$("combo").hidden=false;$("idkBtn").hidden=false;$("autoTg").hidden=true;
   showQ();
 }
-function featHTML(q){if(q.text)return `<div class="chartile ftext">${escH(q.text)}</div>`;return `<div class="ftile">${q.img?`<img src="${escH(q.img)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fmiss',textContent:'写真がまだありません'}))">`:q.svg}</div>`}
+const featSVG=q=>window.withBG(q.svg,q.a,q.m,q.id||"");
+function featHTML(q){if(q.m==="domain"||q.m==="phone"||q.m==="cap")return `<div class="ftile">${window.textPic(q.m,q.text)}</div>`;if(q.text)return `<div class="chartile ftext">${escH(q.text)}</div>`;return `<div class="ftile">${q.img?`<img src="${escH(q.img)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fmiss',textContent:'写真がまだありません'}))">`:featSVG(q)}</div>`}
 function plateBox(label,p){
   return `<div class="pl">${p?PD.drawPlate(p):`<div class="noplate">ナンバーなし</div>`}<span>${label}</span></div>`;
 }
@@ -373,7 +377,7 @@ function renderQ(q){
   if(mode==="flag"){box.className="qimg";box.innerHTML=`<img class="flag" src="${flagURL(q.a)}" alt="この国旗はどこの国？">`}
   else if(mode==="lang"){box.className="qimg";box.innerHTML=signHTML(q)}
   else if(isFeat(mode)){box.className=q.text?"qimg":"qimg one";box.innerHTML=featHTML(q)}
-  else if(isReg(mode)){box.className="qimg";box.innerHTML=`<div class="jwrap">${mode==="jreg"&&window.jregPic?window.jregPic(+String(q.id).split("|")[1]):""}<div class="jtile">${escH(q.text)}</div></div>`}
+  else if(isReg(mode)){box.className="qimg";box.innerHTML=`<div class="jwrap">${mode==="jreg"?window.jregPic(+String(q.id).split("|")[1]):window.detPic(mode,+String(q.id).split("|")[1])}<div class="jtile">${escH(q.text)}</div></div>`}
   else if(q.text){box.className="qimg";box.innerHTML=featHTML(q)}
   else if(q.v.f==="same"){box.className="qimg one";box.innerHTML=plateBox("前・後ろ 同じ",q.v.r)}
   else{box.className="qimg";box.innerHTML=plateBox("前",q.front)+plateBox("後ろ",q.v.r)}
@@ -429,9 +433,9 @@ function answer(a,engName,fid){
   $("rdrive").textContent=c.drive==="L"?"左側通行":"右側通行";
   const memo=$("rmemo");
   if(mode==="flag"){
-    $("rtip").textContent=c.tip.replace(/^(左|右)側通行。/,"");memo.hidden=true;$("rsame").textContent=sameFlagMsg(shown);
+    $("rtip").textContent=c.tip.replace(/^(左|右)側通行。/,"");setMemo(memoOf(q,shown));$("rsame").textContent=sameFlagMsg(shown);
   }else if(mode==="lang"||mode==="cap"||isFeat(mode)){
-    $("rtip").textContent=q.expl;memo.hidden=true;
+    $("rtip").textContent=q.expl;setMemo(memoOf(q,shown));
     const others=[...set].filter(x=>x!==shown).map(x=>byA.get(x).ja);
     $("rsame").textContent=others.length?`ほかに正解の国：${others.join("、")}`:"";
   }else{
@@ -594,7 +598,7 @@ function openDoc(a){
   const P=window.PLATES[a]||[];$("ddPlateW").hidden=!P.length;
   $("ddPlate").innerHTML=P.map(v=>`<div class="dpl">${v.f==="same"?plateBox("前・後ろ 同じ",v.r):plateBox("前",v.f)+plateBox("後ろ",v.r)}</div><p class="dpm">${escH(v.m||"")}</p>`).join("");
   const FE=(window.FEAT||[]).filter(f=>f.a===a||(f.set||[]).includes(a));$("ddFeatW").hidden=!FE.length;
-  $("ddFeat").innerHTML=FE.map(f=>`<div class="dft">${f.text?`<b class="ftx">${escH(f.text)}</b>`:`<div class="ftile sm">${f.img?`<img src="${escH(f.img)}" alt="">`:f.svg}</div>`}<span><b>${escH(window.FEAT_ED[f.m].name.replace("編",""))}${!f.ok&&!window.FEAT_ED[f.m].text?' <i class="unv">確認中</i>':""}</b>${escH(f.expl)}</span></div>`).join("");
+  $("ddFeat").innerHTML=FE.map(f=>`<div class="dft">${f.text?`<b class="ftx">${escH(f.text)}</b>`:`<div class="ftile sm">${f.img?`<img src="${escH(f.img)}" alt="">`:featSVG({svg:f.svg,a:f.a,m:f.m})}</div>`}<span><b>${escH(window.FEAT_ED[f.m].name.replace("編",""))}${!f.ok&&!window.FEAT_ED[f.m].text?' <i class="unv">確認中</i>':""}</b>${escH(f.expl)}</span></div>`).join("");
   $("ddCharW").hidden=true;
   loadLang().then(()=>{if($("dDetail").hidden)return;const L=LQ.filter(q=>q.set.has(a));$("ddCharW").hidden=!L.length;
     $("ddChar").innerHTML=L.map(q=>`<div class="dch"><b>${escH(q.text)}</b><span>${escH(q.expl)}</span></div>`).join("")}).catch(()=>{});
@@ -742,7 +746,7 @@ function jShow(){
   const q=J.qs[J.i];J.sel=null;J.done=false;
   d3.selectAll("#jMap .rg").classed("sel",false).classed("right",false).classed("wrong",false);
   $("jNo").textContent=`${J.i+1} / ${J.qs.length}`+(J.beg?" 🔰":"");$("jScore").textContent=`${J.score}点`;
-  $("jPic").innerHTML=J.id==="jreg"&&window.jregPic?window.jregPic(window.JREG.q.indexOf(q)):"";$("jQ").textContent=q[0];$("jRes").hidden=true;$("jGuess").hidden=false;$("jGuess").disabled=true;$("jGuess").textContent="地方をえらんで GUESS";$("jNext").hidden=true;
+  $("jPic").innerHTML=J.id==="jreg"?window.jregPic(window.JREG.q.indexOf(q)):window.detPic(J.id,DETAIL[J.id].q.indexOf(q));$("jQ").textContent=q[0];$("jRes").hidden=true;$("jGuess").hidden=false;$("jGuess").disabled=true;$("jGuess").textContent="地方をえらんで GUESS";$("jNext").hidden=true;
 }
 function jGuess(){
   if(!J.sel||J.done)return;J.done=true;const q=J.qs[J.i],ok=q[1].includes(J.sel),names=DETAIL[J.id].names,kind=J.id==="jreg"?"jreg":"detail";
@@ -754,7 +758,7 @@ function jGuess(){
   {const all=store.jmiss=store.jmiss||{},set=new Set(all[J.id]||[]);ok?set.delete(q[0]):set.add(q[0]);all[J.id]=[...set];save()}
   d3.selectAll("#jMap .rg").classed("sel",false).classed("right",d=>q[1].includes(d.r)).classed("wrong",d=>!ok&&d.r===J.sel);
   for(const b of $("jBtns").children)b.className=q[1].includes(b.dataset.r)?"right":!ok&&b.dataset.r===J.sel?"wrong":"";
-  $("jRes").hidden=false;$("jRes").innerHTML=`<b class="${ok?"o":"x"}">${ok?"○ 正解！":near?"△ おしい！隣の地方 +0.5点":"× ざんねん"}</b>　正解：${q[1].map(r=>names[r]).join("・")}<br>${escH(q[2])}`;
+  $("jRes").hidden=false;$("jRes").innerHTML=`<b class="${ok?"o":"x"}">${ok?"○ 正解！":near?"△ おしい！隣の地方 +0.5点":"× ざんねん"}</b>　正解：${q[1].map(r=>names[r]).join("・")}<br>${escH(q[2])}${J.id==="jreg"?`<br>🧠 覚え方：${escH(window.MEMO.jreg[window.JREG.q.indexOf(q)]||"")}`:""}`;
   $("jScore").textContent=`${J.score}点`;$("jGuess").hidden=true;$("jNext").hidden=false;$("jNext").textContent=J.i+1>=J.qs.length?"結果を見る":"次へ";
 }
 function jNext(){FX.SFX.tap();if(J.end){jStart(J.id,true);return}if(J.i+1<J.qs.length){J.i++;jShow();return}
@@ -792,7 +796,7 @@ $("ddClose").onclick=()=>{FX.SFX.tap();$("dDetail").hidden=true};
 // 文字・言語編の出題：文字はカード、文や単語は看板（国が分からない共通デザイン）
 const escH=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function signHTML(q){
-  if(q.kind==="c"||q.kind==="s"||q.kind==="a")return `<div class="chartile${q.kind==="s"?" wide":""}">${escH(q.text)}</div>`;
+  if(q.kind==="c"||q.kind==="s"||q.kind==="a")return `<div class="ftile">${window.textPic("lang",q.text)}</div>`;
   let h=0;for(const ch of q.text)h=(h*31+ch.charCodeAt(0))>>>0;
   const type=["shop","street","notice","guide"][h%4];
   return `<div class="sign sg-${type}"><span>${escH(q.text)}</span></div>`;
@@ -1066,7 +1070,7 @@ function bShow({win,t,dmg,mult,targets,penal,outs,allMiss,roy,ans}){
   if(q.m==="flag")tip=`${c.ja}：${c.tip.replace(/^(左|右)側通行。/,"")}`;
   else if(q.m==="plate")tip=`${[...set].map(nameOf).join("・")}：${q.v.m||""}`;
   else tip=`${q.expl}　正解：${[...set].map(nameOf).join("・")}`;
-  $("rtip").textContent=tip;$("rtrv").textContent=!isReg(mode)?trv(q.a):"";$("rmemo").hidden=true;$("rsame").textContent=q.m==="flag"?sameFlagMsg(q.a):"";$("ryours").textContent="";
+  $("rtip").textContent=tip;$("rtrv").textContent=!isReg(mode)?trv(q.a):"";setMemo(q.m==="plate"?q.v.m||"":memoOf(q));$("rsame").textContent=q.m==="flag"?sameFlagMsg(q.a):"";$("ryours").textContent="";
   $("sheet").classList.add("on");
   $("next").hidden=false;$("next").disabled=false;$("next").textContent=B.rt?"次へ（全員が押すとスキップ）":"次へ";
   focus(q.a);setTimeout(paint,50);
@@ -1240,7 +1244,7 @@ function raceExp(ok,near){
   $("rflag").src=has?flagURL(q.a):"";$("rflag").style.visibility=has?"":"hidden";
   $("rname").textContent=ok?(near?"おしい！ 同じ地方なので正解":`${t.toFixed(2)}秒で正解！`):"正解できませんでした";$("rdrive").textContent=`正解：${[...set].map(nameOf).join("・")}`;
   $("rtip").textContent=q.m==="flag"?c.tip.replace(/^(左|右)側通行。/,""):q.m==="plate"?(q.v.m||""):q.expl;
-  $("rtrv").textContent="";$("rmemo").hidden=true;$("rsame").textContent=q.m==="flag"?sameFlagMsg(q.a):"";$("ryours").textContent="";$("next").hidden=true;$("autoTg").hidden=true;
+  $("rtrv").textContent="";setMemo(q.m==="plate"?"":memoOf(q));$("rsame").textContent=q.m==="flag"?sameFlagMsg(q.a):"";$("ryours").textContent="";$("next").hidden=true;$("autoTg").hidden=true;
   $("sheet").classList.add("on");focus(q.a);
   // 解説5秒 → 3・2・1 → 次の問題
   [3,2,1].forEach((n,i)=>RC.timers.push(setTimeout(()=>{if(!RC||!RC.on)return;if(!i){$("sheet").classList.remove("on","good");$("qimg").style.visibility="hidden"}countFx(n)},REXP+i*1000)));
@@ -1928,11 +1932,11 @@ addEventListener("popstate",()=>{
 window.GS={WB,who,shN,okName,codeH,largestPart,geoCen,merc,MLAT,isAdmin,showRank,rankTour,rkPath,trv,seeded,edCards,get feats(){return feats},get rand(){return B},loadScript,inGame:()=>!!(B&&B.on||RC&&RC.on||mgOn()||st.playing),dbURL:FBCFG.databaseURL,WS,store,save,MODES,C,byA,flagURL,escH,today,mon,fb,renderProf,renderTitle,isFeat,featReady,FX,get B(){return B},get mode(){return mode},get st(){return st},get RC(){return RC},menu,hidePanels,toHome,srvNow,fbErr,netHold,netFree,TS,newCode,newSeed,takeNick,nickHTML,addHist,confetti};
 // ---- 息抜きモード：開いたときだけ読みこむ ----
 let mgP=null;
-function loadMini(){if(!mgP){const l=document.createElement("link");l.rel="stylesheet";l.href="mini.css?v=1.6.0";document.head.append(l);
-  mgP=["mini-data.js","mini.js","mini-koma.js","mini-tower.js","mapv.js","mini-solo.js","mini-mj.js","mini-geo.js"].reduce((p,f)=>p.then(()=>loadScript(f+"?v=1.6.0")),Promise.resolve());mgP.catch(()=>{mgP=null})}return mgP}
+function loadMini(){if(!mgP){const l=document.createElement("link");l.rel="stylesheet";l.href="mini.css?v=1.7.1";document.head.append(l);
+  mgP=["mini-data.js","mini.js","mini-koma.js","mini-tower.js","mapv.js","mini-solo.js","mini-mj.js","mini-geo.js"].reduce((p,f)=>p.then(()=>loadScript(f+"?v=1.7.1")),Promise.resolve());mgP.catch(()=>{mgP=null})}return mgP}
 const netErr=()=>netMsg("読み込めませんでした。通信を確かめて、もう一度押してください。");
 $("goTour").onclick=()=>{FX.SFX.tap();loadMini().then(()=>MINI.open("","tour"),netErr)};
-let cmP=null;const loadCmap=()=>cmP||(cmP=loadScript("cmap.js?v=1.6.0"),cmP.catch(()=>{cmP=null}),cmP);
+let cmP=null;const loadCmap=()=>cmP||(cmP=loadScript("cmap.js?v=1.7.1"),cmP.catch(()=>{cmP=null}),cmP);
 $("goCmap").onclick=()=>{FX.SFX.tap();loadCmap().then(()=>CMAP.open(),netErr)};
 $("goLinks").onclick=()=>{FX.SFX.tap();toHome("links")};
 {const m=/^#m-([a-z0-9]{10})$/.exec(location.hash);if(m)loadCmap().then(()=>CMAP.view(m[1]),netErr)}
