@@ -1,0 +1,300 @@
+2805	Road number starts with 1 or 2
+2806	The first digit is by region; 1 and 2 are the southeast.
+2807	Road number starts with 5 or 6
+2808	5 is the west, 6 the northwest (both "west" on this map).
+2809	Road number starts with 7
+2810	7 is around Trondheim.
+2811	Road number starts with 8
+2812	8 is the north.
+2813	Signs bilingual with Sámi (Á, Đ, words with runs of vowels)
+2814	Sámi on signs is a clue for the north.
+2815	Very small birches, sparse grass, gently rolling land
+2816	The far northeast.
+2817	Sharp rocky peaks with almost no trees, and the sea
+2818	The Lofoten Islands.
+2819	Direction signs in Norwegian alongside Russian
+2820	Around Kirkenes near the Russian border (E6, E105).
+2821	Wide areas of bright-colored moss
+2822	Between Lillehammer and Oppdal.
+2823	Flat, wide fields with rounded forested hills in the distance
+2824	Farmland around Oslo; the far southeast is especially flat.
+2825	Farmland with steep rolling hills
+2826	Farmland around Trondheim.
+2827	Wide pastures divided by walls of big round stones
+2828	South of Stavanger.
+2829	Barren plateau with no trees or shrubs, and rocky outcrops by the road
+2830	The southwestern plateau.
+2831	Bare rock along the coast with small pines and shrubs
+2832	The southern coast.
+2833	Harbor towns of nothing but white wooden houses
+2834	Common on the southern coast.
+2835	Black snow poles
+2836	Common from Bergen to Trondheim.
+2837	Small, wide black tags on poles (one line of letters and numbers)
+2838	Pole tags of the southeast.
+2839	Larger black or red tags on poles
+2840	A clue for Oslo.
+2841	Two red bands on streetlight poles
+2842	Common in Stavanger.
+2843	Green fire hydrants with carved patterns
+2844	A clue for Bergen.
+2845	An old mining town packed with wooden buildings
+2846	Røros.
+2847	Gotland
+2848	East-central
+2849	Beech woods (ground covered in brown leaves)
+2850	Common in the far south.
+2851	Wide farmland with scattered trees and almost no forest on the horizon
+2852	Skåne.
+2853	Half-timbered houses
+2854	Common in southern Skåne.
+2855	Gray diamond-shaped roof tiles
+2856	Skåne, Blekinge, Öland (sometimes Gotland).
+2857	White sand visible beside the road
+2858	Gotland, especially the northern half.
+2859	Fences of thick logs split into wedges
+2860	Gotland's traditional fence; other regions use thin logs and branches.
+2861	Dull white limestone houses and gray churches
+2862	Gotland buildings.
+2863	Rounded bare rocks with low grass and trees
+2864	The west coast.
+2865	Seaside towns packed with tiny red huts
+2866	The northern west coast.
+2867	Blue two-line street-name plates
+2868	Used throughout Gothenburg.
+2869	Small "islands" of bushes and trees in flat farmland
+2870	Around Lake Mälaren.
+2871	Flat, open farmland with many wind turbines
+2872	The plains of Götaland (west and east of the lakes).
+2873	Two-line street plates with a black line in the middle and no outer frame
+2874	Stockholm.
+2875	Old stone buildings and narrow cobbled alleys
+2876	Stockholm's old town.
+2877	Reddish roads
+2878	Western Dalarna and around.
+2879	Red-brick chimneys with crown-shaped tops
+2880	Around Lake Siljan in Dalarna.
+2881	Big red farmhouses, 2–3 stories, with many windows
+2882	Hälsingland.
+2883	Forested rocky hills surrounding fields in winding valleys
+2884	Höga Kusten (the High Coast).
+2885	Three yellow bands on poles and streetlights
+2886	Karlstad (on traffic lights in Stockholm).
+2887	Thin, weak-looking conifers and sandy soil
+2888	Vegetation of the far north.
+2889	Bilingual signs with Sámi
+2890	The northern interior.
+2891	Signs with river names ending in "väylä"
+2892	The Meänkieli-speaking area near the Finnish border.
+2893	Treeless mountains
+2894	Only in the northwestern mountains.
+2895	3–4 digit road number starting with 9
+2896	The first digit goes 1→9 from south to north; 9 is the northernmost.
+2897	3–4 digit road number starting with 1
+2898	1 is the far south.
+2899	Snow poles with two long reflectors
+2900	Major roads in Lapland.
+2901	Thin, twisted, short trees stand out
+2902	Northern Finland.
+2903	Bilingual signs with Sámi (with the letter Č)
+2904	The northernmost region.
+2905	A river-valley road with hills on both sides, lined with small birches
+2906	Road 970 on the Norwegian border.
+2907	Highlands of hills with low vegetation
+2908	Around Kilpisjärvi.
+2909	Many wind turbines along the coast
+2910	Common on the west coast.
+2911	Buses blue on the lower half, white on top, reading "NYSSE"
+2912	Tampere.
+2913	Red metal tags on houses and posts (hexagonal with 7 bumps)
+2914	Yellow buses with a white rear
+2915	Turku.
+2916	Green-and-yellow trams
+2917	Helsinki.
+2918	All-caps street plates with a black border
+2919	Lahti.
+2920	Almost all buses are green
+2921	Jyväskylä.
+2922	Buses with a pink front
+2923	Oulu.
+2924	Reddish pavement with white dashed edge lines
+2925	Åland roads; the mainland uses solid lines.
+2926	Signs only in Swedish (no Finnish)
+2927	Åland uses only Swedish.
+2928	Small white plates with blue letters, no blue band on the left
+2929	Åland plates.
+2930	Bus stops with a white tag showing a 4-digit number
+2931	Åland bus stops.
+2932	Lots of Finnish–Swedish bilingual signs
+2933	The southern and western coasts.
+2934	Zealand etc.
+2935	Southern Denmark
+2936	Central Jutland
+2937	North Jutland
+2938	Bornholm
+2939	Road number in the 200s
+2940	2 is the Zealand side in the east; numbers increase from east to west.
+2941	Road number in the 300s
+2942	3 is Funen (part of Southern Denmark).
+2943	Road number in the 400s
+2944	4 is southern to central Jutland.
+2945	Road number in the 500s
+2946	5 is northern Jutland.
+2947	Bus stops in green, red and white
+2948	Bornholm only.
+2949	Green bike-route signs (CYKELVEJ)
+2950	A clue for Bornholm.
+2951	Only road numbers starting with 1
+2952	Bornholm has only numbers starting with 1.
+2953	Houses with thick seaweed roofs
+2954	Læsø's "seaweed roofs".
+2955	Sandy shoulders and old, overcast coverage
+2956	Anholt.
+2957	Many ring-road signs (O2, O3, etc.) and dense buildings
+2958	Around Copenhagen (ring roads are in big towns).
+2959	West & Westfjords
+2960	Road number starts with 2
+2961	2 is the south; numbers increase clockwise up to 9.
+2962	Road number starts with 6
+2963	6 is the Westfjords.
+2964	8 is the northeast.
+2965	Road number starts with 9
+2966	9 is the east.
+2967	Several narrow fjords surrounded by flat-topped mountains
+2968	The Westfjords.
+2969	Big jagged mountains and fjords
+2970	Fjords of the far east.
+2971	A north-facing valley between high snowy peaks
+2972	Mountains west of Akureyri.
+2973	Flat grassland dotted with farms, mountains far away
+2974	The southwestern farming area.
+2975	Flat land with one prominent flat-topped mountain
+2976	Around Selfoss.
+2977	A big glacier visible from the road
+2978	The Ring Road along the southern coast (Vatnajökull).
+2979	An island with rugged cliffs overlooking the town
+2980	Heimaey.
+2981	A seaside settlement in very thick fog
+2982	Around Bakkagerði.
+2983	The biggest, most built-up city in Iceland
+2984	The capital Reykjavík.
+2985	A valley with more trees than the surroundings and a wide river
+2986	Around Hallormsstaður.
+2987	The camera car is a red pickup truck
+2988	Red in the southwest, white in the northeast.
+2989	The camera car is a white pickup truck
+2990	White in the northeast, red in the southwest.
+2991	3-digit road number starting with "1"
+2992	The first digit of regional road numbers shows the region; 1 is the northwest.
+2993	3-digit road number starting with "3"
+2994	3 is the southwest (Lower Silesia).
+2995	3-digit road number starting with "4"
+2996	4 is the center-west (Greater Poland and Opole).
+2997	3-digit road number starting with "6"
+2998	6 is the northeast.
+2999	3-digit road number starting with "7"
+3000	7 is around Łódź, southwest of Warsaw, and the center.
+3001	3-digit road number starting with "8"
+3002	8 is the far east.
+3003	3-digit road number starting with "9"
+3004	9 is the far south.
+3005	High mountains visible
+3006	Big relief like the Tatras is almost only along the southern border.
+3007	Many traditional wooden houses
+3008	Common in Podlaskie.
+3009	Endless orchards (around Grójec)
+3010	The apple-growing area south of Warsaw.
+3011	Yellow number tags on poles
+3012	Yellow tags are common in the west and south.
+3013	White number tags on poles
+3014	Common in Podlaskie, also Łódź Province.
+3015	Streetlights mounted on top of poles
+3016	More common further northeast (a few in the far south).
+3017	Signs with German alongside
+3018	Opole Province.
+3019	Signs with Lithuanian alongside
+3020	Around Puńsk.
+3021	Belarusian (Cyrillic) alongside
+3022	Near the Belarusian border.
+3023	Signs with Kashubian alongside
+3024	Kashubia in the north.
+3025	Teal street plates (Białystok)
+3026	Białystok uses teal plates.
+3027	Black street plates with the district name in a blue strip below (Poznań)
+3028	The Poznań style.
+3029	A coastal forest road running straight alongside a railway
+3030	The Hel Peninsula.
+3031	Flevoland
+3032	Zeeland
+3033	North Brabant
+3034	Limburg
+3035	Town signs in both Dutch and Frisian
+3036	Friesland.
+3037	Street names ending in "-wei" or "-strjitte"
+3038	Frisian. Friesland.
+3039	Blue-and-white diagonal flag with red hearts
+3040	The flag of Friesland.
+3041	Red-and-white checkered flag
+3042	The flag of North Brabant.
+3043	Green flag with a white X
+3044	The flag of the Achterhoek in eastern Gelderland.
+3045	Tall white stickers on streetlights (3–4 digits)
+3046	Limburg streetlights.
+3047	Wide white stickers on streetlights (1–2 digits)
+3048	North Brabant streetlights.
+3049	Rolling low hills
+3050	South Limburg has hills, rare in the Netherlands.
+3051	Large forests with heath and sand
+3052	The Veluwe in Gelderland.
+3053	Endless straight roads, wind turbines, big fields, no old buildings
+3054	A province reclaimed from the sea in the 20th century.
+3055	Street names as "district name + number" (e.g. Botter 12)
+3056	A feature of Lelystad.
+3057	Farmhouses with very large roofs
+3058	Northern farmhouses.
+3059	Many roll-up shutters outside windows
+3060	Common in the southern half.
+3061	Area code 050
+3062	050 is Groningen; 05x codes are common in the north and east.
+3063	Area code 010
+3064	010 is Rotterdam.
+3065	Area code 040
+3066	040 is Eindhoven.
+3067	Area code 043
+3068	043 is Maastricht.
+3069	Small district name below the street plate (Amsterdam style)
+3070	The Amsterdam style.
+3071	Greenhouses as far as the eye can see
+3072	Westland, southwest of The Hague.
+3073	Port industrial area with big fuel tanks
+3074	The Port of Rotterdam (also Delfzijl in the north).
+3075	Wooden houses in green or black with white trim
+3076	The Zaan area north of Amsterdam.
+3077	A border of white crosses on the road and Belgian flags
+3078	The enclave town of Baarle.
+3079	West Flanders
+3080	East Flanders
+3081	Western Wallonia
+3082	Liège
+3083	Luxembourg (province)
+3084	Signs in Dutch
+3085	Flanders in the north.
+3086	Signs only in French
+3087	Wallonia in the south.
+3088	Street names in both French and Dutch
+3089	The capital Brussels is bilingual.
+3090	German on signs
+3091	The German-speaking area in the far east is in Liège Province.
+3092	Bus-stop signs with a yellow top
+3093	Wallonia is yellow (Flanders and Brussels are white).
+3094	Yellow-and-black striped traffic-light poles
+3095	Flanders only.
+3096	Area code 02
+3097	Brussels and around.
+3098	Area code 03
+3099	Antwerp.
+3100	Area code 09
+3101	Ghent.
+3102	Area code starting with 05 (050, 056, etc.)
+3103	Around West Flanders.
+3104	Area code 04 (9 digits, not mobile)
