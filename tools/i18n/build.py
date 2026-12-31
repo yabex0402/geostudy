@@ -41,6 +41,31 @@ for f in sorted(glob.glob('ce/*.tsv')):
       if m:
         rest=re.sub(r'^Drives on the (left|right)[^.]*\.\s*','',v0)
         if rest!=v0:D['en'].setdefault(m.group(2),rest)
+# 内容の6言語訳：c6/*.tsv は「番号 TAB fr TAB de TAB es TAB pt TAB ko TAB zh」
+for f in sorted(glob.glob('c6/*.tsv')):
+  for line in open(f,encoding='utf-8'):
+    line=line.rstrip('\n')
+    if not line:continue
+    p=line.split('\t')
+    if len(p)!=7:print('BAD',f,p[0]);continue
+    f0,k0=ck[int(p[0])]
+    if f0=='memo.js':
+      ks=re.split(r'[|\n]',k0)
+      vv=[re.split(r'[|\n]',x) for x in p[1:]]
+      if all(len(v)==len(ks) for v in vv):
+        for i,a in enumerate(ks):
+          a=norm(re.sub(r'^[a-z0-9]+ ','',a.strip()))
+          for j,l in enumerate(L[1:]):D[l].setdefault(a,re.sub(r'^[a-z0-9]+ ','',vv[j][i].strip()))
+      continue
+    k=norm(k0)
+    for j,l in enumerate(L[1:]):D[l].setdefault(k,p[j+1])
+    if f0=='data.js':
+      m=re.match(r'^(左側通行|右側通行)。(.+)$',k)
+      if m:
+        pre={'fr':r'^(Conduite|Circulation)[^.]*\.\s*','de':r'^(Links|Rechts)verkehr\.\s*','es':r'^(Circula|Conduce)[^.]*\.\s*','pt':r'^(Mão|Dirige|Circula)[^.]*\.\s*','ko':r'^(좌측|우측) 통행\.\s*','zh':r'^靠(左|右)行駛。'}
+        for j,l in enumerate(L[1:]):
+          r=re.sub(pre[l],'',p[j+1])
+          if r!=p[j+1]:D[l].setdefault(m.group(2),r)
 # other languages: fall back to English where no translation yet
 for l in L[1:]:
   for k,v in D['en'].items():D[l].setdefault(k,v)

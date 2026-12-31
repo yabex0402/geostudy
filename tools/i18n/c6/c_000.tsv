@@ -1,0 +1,84 @@
+138	jaune	gelb	amarillo	amarelo	노란색	黃色
+139	bleu clair	hellblau	celeste	azul-claro	하늘색	淺藍色
+140	gris	grau	gris	cinza	회색	灰色
+141	bleu-vert	blaugrün	verde azulado	verde-azulado	청록색	藍綠色
+142	bordeaux	weinrot	granate	bordô	자주색	暗紅色
+143	Schéma de plaque	Kennzeichen-Skizze	Esquema de matrícula	Esquema da placa	번호판 그림	車牌示意圖
+144	Type américain court et haut	Kurzer, hoher US-Typ	Tipo estadounidense corto y alto	Tipo americano curto e alto	짧고 세로로 긴 미국형	短而偏高的美國型
+145	Petit type haut	Kleiner, hoher Typ	Tipo pequeño y alto	Tipo pequeno e alto	작고 세로로 긴 형	小而偏高的型
+146	Type un peu court	Etwas kürzerer Typ	Tipo algo corto	Tipo um pouco curto	약간 짧은 형	稍短的型
+147	Type Mercosur	Mercosur-Typ	Tipo Mercosur	Tipo Mercosul	메르코수르형	南方共同市場型
+148	Type assez court	Ziemlich kurzer Typ	Tipo bastante corto	Tipo bem curto	조금 짧은 형	略短的型
+149	Lettres {1} sur fond {0}	{1} Schrift auf {0}	Letras {1} sobre {0}	Letras {1} sobre {0}	{0} 바탕에 {1} 글자	{0}底{1}字
+150	jaunes	gelbe	amarillas	amarelas	노란	黃
+151	jaune	gelb	amarillo	amarelo	노란색	黃
+152	bleu clair	hellblaue	celestes	azul-claras	하늘색	淺藍
+153	bleu clair	hellblau	celeste	azul-claro	하늘색	淺藍
+154	grises	graue	grises	cinzas	회색	灰
+155	gris	grau	gris	cinza	회색	灰
+156	bordeaux	weinrote	granates	bordô	자주색	暗紅
+157	bordeaux	weinrot	granate	bordô	자주색	暗紅
+158	orange	orange	naranjas	laranja	주황	橘
+159	orange	orange	naranja	laranja	주황색	橘
+160	vertes	grüne	verdes	verdes	초록	綠
+161	vert	grün	verde	verde	초록색	綠
+162	Bande bleue UE à gauche	Blaues EU-Band links	Franja azul UE a la izquierda	Faixa azul UE à esquerda	왼쪽에 EU의 파란 띠	左側有歐盟藍帶
+163	Bande drapeau à gauche (	Flaggenband links (	Franja de bandera a la izquierda (	Faixa de bandeira à esquerda (	왼쪽에 국기 띠(	左側有國旗帶（
+164	Bande {0} à gauche	{0} Band links	Franja {0} a la izquierda	Faixa {0} à esquerda	왼쪽에 {0} 띠	左側有{0}帶
+165	Bande {0} à droite	{0} Band rechts	Franja {0} a la derecha	Faixa {0} à direita	오른쪽에 {0} 띠	右側有{0}帶
+166	Bande {0} en haut	{0} Band oben	Franja {0} arriba	Faixa {0} em cima	위에 {0} 띠	上方有{0}帶
+167	Bande {0} en bas	{0} Band unten	Franja {0} abajo	Faixa {0} embaixo	아래에 {0} 띠	下方有{0}帶
+168	Image en fond	Bild im Hintergrund	Dibujo de fondo	Desenho no fundo	배경에 그림	背景有圖
+169	Lignes {0} en haut et en bas	{0} Linien oben und unten	Líneas {0} arriba y abajo	Linhas {0} em cima e embaixo	위아래에 {0} 선	上下有{0}線
+170	Bordure {0}	{0} Rand	Borde {0}	Borda {0}	{0} 테두리	{0}邊框
+171	Petit texte en haut	Kleine Schrift oben	Texto pequeño arriba	Texto pequeno em cima	위에 작은 글자	上方有小字
+172	Petit texte en bas	Kleine Schrift unten	Texto pequeño abajo	Texto pequeno embaixo	아래에 작은 글자	下方有小字
+173	Blason au milieu	Wappen in der Mitte	Escudo en el centro	Brasão no meio	가운데에 문장	中間有徽章
+174	Blason à gauche	Wappen links	Escudo a la izquierda	Brasão à esquerda	왼쪽에 문장	左側有徽章
+175	Blasons aux deux extrémités	Wappen an beiden Enden	Escudos en ambos extremos	Brasões nas duas pontas	양 끝에 문장	兩端有徽章
+176	Damier rouge et blanc au milieu	Rot-weißes Schachbrett in der Mitte	Ajedrezado rojo y blanco en el centro	Xadrez vermelho e branco no meio	가운데에 빨강·하양 바둑판무늬	中間有紅白格紋
+177	Deux autocollants ronds au milieu	Zwei runde Plaketten in der Mitte	Dos pegatinas redondas en el centro	Dois adesivos redondos no meio	가운데에 둥근 스티커 2개	中間有2個圓形貼紙
+178	Drapeau et blason au milieu	Flagge und Wappen in der Mitte	Bandera y escudo en el centro	Bandeira e brasão no meio	가운데에 국기와 문장	中間有國旗與徽章
+179	Petit drapeau à gauche	Kleine Flagge links	Banderita a la izquierda	Bandeirinha à esquerda	왼쪽에 작은 국기	左側有小國旗
+180	Case du numéro de région à droite	Regionsnummer-Feld rechts	Casilla de número regional a la derecha	Quadro do número regional à direita	오른쪽에 지역 번호 칸	右側有地區號碼框
+181	Carré du numéro de région à droite	Regionsnummer-Quadrat rechts	Cuadro de número regional a la derecha	Quadrado do número regional à direita	오른쪽에 지역 번호 네모	右側有地區號碼方格
+182	Bornes	Leitpfosten	Bolardos	Balizadores	볼라드 편	路標柱篇
+183	Quel pays pour cette borne ?	Welches Land hat diesen Leitpfosten?	¿De qué país es este bolardo?	De que país é este balizador?	어느 나라의 볼라드?	哪個國家的路標柱？
+184	Forme et couleur des bornes routières	Form und Farbe der Leitpfosten	Forma y color de los postes de borde	Forma e cor dos balizadores	길가 말뚝의 모양과 색	路邊樁的形狀與顏色
+185	Routes	Straßen	Carreteras	Estradas	도로 편	道路篇
+186	Quel pays pour cette route ?	Welches Land hat diese Straße?	¿De qué país es esta carretera?	De que país é esta estrada?	어느 나라의 도로?	哪個國家的道路？
+187	Marquages et glissières	Fahrbahnmarkierungen und Leitplanken	Líneas de la vía y guardarraíles	Faixas e guard-rails	도로의 선·가드레일	道路標線・護欄
+188	Panneaux	Schilder	Señales	Placas	표지판 편	標誌篇
+189	Quel pays pour ce panneau ?	Welches Land hat dieses Schild?	¿De qué país es esta señal?	De que país é esta placa?	어느 나라의 표지판?	哪個國家的標誌？
+190	Stop, flèches, passages piétons…	Stopp, Pfeile, Zebrastreifen usw.	Stop, flechas, pasos de peatones…	Pare, setas, faixas de pedestres…	정지·화살표·횡단보도 등	停車・箭頭・行人穿越道等
+191	Poteaux	Masten	Postes	Postes	전봇대 편	電線桿篇
+192	Quel pays pour ce poteau ?	Welches Land hat diesen Mast?	¿De qué país es este poste?	De que país é este poste?	어느 나라의 전봇대?	哪個國家的電線桿？
+193	Forme, motifs et équipements des poteaux	Form, Muster und Zubehör der Masten	Forma, dibujos y accesorios de los postes	Forma, padrões e acessórios dos postes	전봇대의 모양·무늬·부속품	電線桿的形狀・圖案・配件
+194	Ville	Stadt	Ciudad	Cidade	거리	街道
+693	Domaines	Domains	Dominios	Domínios	도메인 편	網域篇
+694	Quel pays pour ce domaine ?	Welches Land hat diese Domain?	¿De qué país es este dominio?	De que país é este domínio?	어느 나라의 도메인?	哪個國家的網域？
+695	Fin des URL sur les panneaux et boutiques (.jp etc.)	URL-Endungen auf Schildern und Läden (.jp usw.)	Final de las URL en carteles y tiendas (.jp, etc.)	Final das URLs em placas e lojas (.jp etc.)	간판이나 가게 URL의 끝(.jp 등)	招牌或店家網址的結尾（.jp等）
+696	Numéros de téléphone	Telefonnummern	Teléfonos	Telefones	전화번호 편	電話號碼篇
+697	Quel pays écrit ainsi les numéros ?	Welches Land schreibt Nummern so?	¿Qué país escribe así los teléfonos?	Que país escreve assim os telefones?	어느 나라의 전화번호 표기?	哪個國家的電話號碼寫法？
+698	Écriture des numéros sur les panneaux	Schreibweise von Nummern auf Schildern	Cómo se escriben los teléfonos en los carteles	Como os telefones são escritos nas placas	간판의 전화번호 표기	招牌上電話號碼的寫法
+699	Le Royaume-Uni utilise « .uk », pas « .gb ».	Das Vereinigte Königreich nutzt „.uk“, nicht „.gb“.	El Reino Unido usa «.uk», no «.gb».	O Reino Unido usa ".uk", não ".gb".	영국은 「.gb」가 아니라 「.uk」를 써요.	英國用「.uk」而不是「.gb」。
+700	« {0} » est le domaine de {1}.	„{0}“ ist die Domain von {1}.	«{0}» es el dominio de {1}.	"{0}" é o domínio de {1}.	「{0}」는 {1}의 도메인.	「{0}」是{1}的網域。
+701	Indicatif régional à 2 chiffres entre parenthèses, mobiles commençant par 9, tiret avant les 4 derniers chiffres. Format brésilien.	Zweistellige Vorwahl in Klammern, Handys beginnen mit 9, Bindestrich vor den letzten 4 Ziffern. Brasilianisches Format.	Prefijo de 2 cifras entre paréntesis, móviles que empiezan por 9 y guion antes de las 4 últimas cifras. Formato brasileño.	DDD de 2 dígitos entre parênteses, celulares começando com 9 e hífen antes dos 4 últimos. Formato brasileiro.	괄호 안에 지역 번호 2자리, 휴대폰은 9로 시작, 마지막 4자리 앞에 「-」. 브라질 표기.	括號內2位區碼，手機以9開頭，最後4位前加「-」。巴西的寫法。
+702	3 chiffres entre parenthèses, puis 3-4. Format des pays « +1 » comme les États-Unis et le Canada.	3 Ziffern in Klammern, dann 3-4. Format der „+1“-Länder wie USA und Kanada.	3 cifras entre paréntesis y luego 3-4. Formato de los países «+1» como EE. UU. y Canadá.	3 dígitos entre parênteses e depois 3-4. Formato dos países "+1" como EUA e Canadá.	괄호에 3자리, 3자리-4자리. 미국·캐나다 등 「+1」 지역 표기.	括號內3位，3位-4位。美國、加拿大等「+1」地區的寫法。
+703	10 chiffres commençant par 0, en cinq paires. Format français (outre-mer aussi).	10 Ziffern mit 0 am Anfang, in fünf Paaren. Französisches Format (auch Überseegebiete).	10 cifras que empiezan por 0, en cinco pares. Formato francés (también ultramar).	10 dígitos começando com 0, em cinco pares. Formato francês (territórios ultramarinos também).	0으로 시작하는 10자리를 2자리씩 5개로 구분. 프랑스 표기(해외 영토도 같음).	以0開頭的10位數每2位分成5組。法國的寫法（海外領地也相同）。
+704	Commence par 8, 3 chiffres entre parenthèses, finit par des paires. Format russe et ex-soviétique.	Beginnt mit 8, 3 Ziffern in Klammern, endet in Paaren. Format Russlands und ehemaliger Sowjetstaaten.	Empieza por 8, 3 cifras entre paréntesis y termina en pares. Formato ruso y exsoviético.	Começa com 8, 3 dígitos entre parênteses, termina em pares. Formato russo e ex-soviético.	8로 시작, 괄호에 3자리, 끝은 2자리씩. 러시아 등 구소련 표기.	以8開頭，括號內3位，最後每2位一組。俄羅斯等前蘇聯的寫法。
+705	3 chiffres commençant par 0 entre parenthèses, finit par des paires. Format ukrainien.	3 Ziffern mit 0 in Klammern, endet in Paaren. Ukrainisches Format.	3 cifras que empiezan por 0 entre paréntesis y termina en pares. Formato ucraniano.	3 dígitos começando com 0 entre parênteses, termina em pares. Formato ucraniano.	괄호에 0으로 시작하는 3자리, 끝은 2자리씩. 우크라이나 표기.	括號內以0開頭的3位，最後每2位一組。烏克蘭的寫法。
+706	3-3-2-2 commençant par 0. Format suisse.	3-3-2-2 mit 0 am Anfang. Schweizer Format.	3-3-2-2 empezando por 0. Formato suizo.	3-3-2-2 começando com 0. Formato suíço.	0으로 시작하는 3·3·2·2자리. 스위스 표기.	以0開頭的3・3・2・2位。瑞士的寫法。
+707	Mobiles en 090, 080 ou 070 séparés par des tirets. Format japonais.	Handys mit 090, 080 oder 070, mit Bindestrichen getrennt. Japanisches Format.	Móviles con 090, 080 o 070 separados por guiones. Formato japonés.	Celulares com 090, 080 ou 070 separados por hífens. Formato japonês.	090·080·070으로 시작하는 휴대폰 번호를 「-」로 구분. 일본 표기.	以090・080・070開頭的手機號碼用「-」分隔。日本的寫法。
+708	Mobiles en 010 séparés par des tirets. Format coréen.	Handys mit 010, mit Bindestrichen getrennt. Koreanisches Format.	Móviles con 010 separados por guiones. Formato coreano.	Celulares com 010 separados por hífens. Formato coreano.	010으로 시작하는 휴대폰 번호를 「-」로 구분. 한국 표기.	以010開頭的手機號碼用「-」分隔。韓國的寫法。
+709	10 chiffres en 08 ou 09, en 3-3-4. Format mobile thaïlandais.	10 Ziffern mit 08 oder 09, als 3-3-4. Thailändisches Handyformat.	10 cifras con 08 o 09, en 3-3-4. Formato móvil tailandés.	10 dígitos com 08 ou 09, em 3-3-4. Formato de celular tailandês.	08이나 09로 시작하는 10자리를 3-3-4. 태국 휴대폰 표기.	以08或09開頭的10位數分成3-3-4。泰國手機的寫法。
+710	Mobiles en 08 par groupes de 4. Format indonésien.	Handys mit 08 in Vierergruppen. Indonesisches Format.	Móviles con 08 en grupos de 4. Formato indonesio.	Celulares com 08 em grupos de 4. Formato indonésio.	08로 시작하는 휴대폰 번호를 4자리씩 구분. 인도네시아 표기.	以08開頭的手機號碼每4位分隔。印尼的寫法。
+711	11 chiffres en 09, en 4-3-4. Format mobile philippin.	11 Ziffern mit 09, als 4-3-4. Philippinisches Handyformat.	11 cifras con 09, en 4-3-4. Formato móvil filipino.	11 dígitos com 09, em 4-3-4. Formato de celular filipino.	09로 시작하는 11자리를 4·3·4. 필리핀 휴대폰 표기.	以09開頭的11位數分成4・3・4。菲律賓手機的寫法。
+712	Indicatif 02–08 entre parenthèses, puis 4-4. Format taïwanais (plus le nombre est grand, plus c'est au sud ; mobiles 09).	Vorwahl 02–08 in Klammern, dann 4-4. Taiwanisches Format (höher = weiter südlich; Handys 09).	Prefijo 02–08 entre paréntesis y luego 4-4. Formato taiwanés (cuanto mayor, más al sur; móviles 09).	DDD 02–08 entre parênteses e depois 4-4. Formato taiwanês (maior = mais ao sul; celulares 09).	괄호에 02~08 지역 번호, 4자리-4자리. 대만 표기(숫자가 클수록 남쪽, 휴대폰은 09).	括號內02～08區碼，4位-4位。台灣的寫法（數字越大越南，手機是09）。
+713	Mobiles de 10 chiffres en deux groupes de 5. Format indien.	10-stellige Handynummern in zwei Fünfergruppen. Indisches Format.	Móviles de 10 cifras en dos grupos de 5. Formato indio.	Celulares de 10 dígitos em dois grupos de 5. Formato indiano.	10자리 휴대폰 번호를 5자리씩 구분. 인도 표기.	10位手機號碼每5位分隔。印度的寫法。
+714	10 chiffres en 2-4-4. Format de Mexico (55 = Mexico).	10 Ziffern als 2-4-4. Format von Mexiko-Stadt (55 = Mexiko-Stadt).	10 cifras en 2-4-4. Formato de Ciudad de México (55 es CDMX).	10 dígitos em 2-4-4. Formato da Cidade do México (55 é a capital).	10자리를 2·4·4. 멕시코시티 표기(55가 멕시코시티).	10位數分成2・4・4。墨西哥城的寫法（55是墨西哥城）。
+715	0 puis indicatif à 3 chiffres entre parenthèses, finit par des paires. Format turc.	0, dann dreistellige Vorwahl in Klammern, endet in Paaren. Türkisches Format.	0 y prefijo de 3 cifras entre paréntesis, termina en pares. Formato turco.	0 e DDD de 3 dígitos entre parênteses, termina em pares. Formato turco.	0 뒤에 괄호로 3자리 지역 번호, 끝은 2자리씩. 터키 표기.	0之後括號內3位區碼，最後每2位一組。土耳其的寫法。
+716	Commencer par 06 est le format national hongrois.	Mit 06 beginnen ist das ungarische Inlandsformat.	Empezar por 06 es el formato nacional húngaro.	Começar com 06 é o formato nacional húngaro.	06으로 시작하는 것은 헝가리 국내 표기.	以06開頭是匈牙利的國內寫法。
+717	8 chiffres en quatre paires. Format norvégien et danois.	8 Ziffern in vier Paaren. Norwegisches und dänisches Format.	8 cifras en cuatro pares. Formato noruego y danés.	8 dígitos em quatro pares. Formato norueguês e dinamarquês.	8자리를 2자리씩 4개로. 노르웨이·덴마크 표기.	8位數每2位分成4組。挪威、丹麥的寫法。
+718	Mobiles de 10 chiffres en 04, en 4-3-3. Format australien.	10-stellige Handynummern mit 04, als 4-3-3. Australisches Format.	Móviles de 10 cifras con 04, en 4-3-3. Formato australiano.	Celulares de 10 dígitos com 04, em 4-3-3. Formato australiano.	04로 시작하는 10자리 휴대폰을 4·3·3. 호주 표기.	以04開頭的10位手機分成4・3・3。澳洲的寫法。
+719	Indicatif en 0, puis 4-4. Format britannique (Londres).	Vorwahl mit 0, dann 4-4. Britisches (Londoner) Format.	Prefijo con 0 y luego 4-4. Formato británico (Londres).	DDD com 0 e depois 4-4. Formato britânico (Londres).	0으로 시작하는 지역 번호 뒤에 4자리·4자리. 영국(런던) 표기.	以0開頭的區碼後接4位・4位。英國（倫敦）的寫法。
