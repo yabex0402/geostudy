@@ -23,9 +23,24 @@ for f in sorted(glob.glob('ce/*.tsv')):
   for line in open(f,encoding='utf-8'):
     line=line.rstrip('\n')
     if not line:continue
-    p=line.split('\t');k=norm(ck[int(p[0])][1])
-    if k==p[1] or not k:continue
-    D['en'].setdefault(k,p[1])
+    p=line.split('\t');f0,k0=ck[int(p[0])];v0=p[1]
+    if f0=='memo.js':
+      # 覚え方は「コード 文」を | で並べた形。コードを外して1つずつ
+      ks=re.split(r'[|\n]',k0);vs=re.split(r'[|\n]',v0)
+      if len(ks)==len(vs):
+        for a,b in zip(ks,vs):
+          a=re.sub(r'^[a-z0-9]+ ','',a.strip());b=re.sub(r'^[a-z0-9]+ ','',b.strip())
+          if a and a!=b:D['en'].setdefault(norm(a),b)
+        continue
+    k=norm(k0)
+    if k==v0 or not k:continue
+    D['en'].setdefault(k,v0)
+    if f0=='data.js':
+      # 「左側通行。」「右側通行。」は別の行に出るので、残りの文だけでも引けるように
+      m=re.match(r'^(左側通行|右側通行)。(.+)$',k)
+      if m:
+        rest=re.sub(r'^Drives on the (left|right)[^.]*\.\s*','',v0)
+        if rest!=v0:D['en'].setdefault(m.group(2),rest)
 # other languages: fall back to English where no translation yet
 for l in L[1:]:
   for k,v in D['en'].items():D[l].setdefault(k,v)
