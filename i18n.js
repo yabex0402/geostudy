@@ -16,6 +16,7 @@ const lang=pick();
 const I18N=window.I18N={lang,LANGS,loc:LOC[lang],T:s=>s,set(l){try{localStorage.setItem("geo-lang",l)}catch(e){}location.reload()}};
 document.documentElement.lang=LOC[lang];
 if(lang==="ja")return;
+document.documentElement.classList.add("i18n");
 // 辞書を、ページの読み込みの途中で読む（画面が日本語で一瞬出ないように）
 const base=(document.currentScript&&document.currentScript.src||"").replace(/i18n\.js.*$/,"");
 const ver=((document.currentScript&&document.currentScript.src||"").match(/\?v=[^&]+/)||[""])[0];
@@ -87,10 +88,28 @@ function doNode(n){
   if(n.nodeName==="INPUT"&&(n.type==="button"||n.type==="submit")&&JP.test(n.value))n.value=tr(n.value);
   for(let c=n.firstChild;c;c=c.nextSibling)doNode(c);
 }
+// ボタンの文字がはみ出たら、入るまで文字を小さくする（いちばん小さくて元の6割）
+const FS=new WeakMap(),FK=new WeakMap();let FG=0;
+function over(el){return el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+2&&getComputedStyle(el).overflowY==="hidden"}
+function fit(el){
+  const key=FG+"|"+el.textContent+"|"+el.clientWidth;if(FK.get(el)===key)return;
+  const parts=[el,...el.querySelectorAll("b,span,small")];
+  for(const c of parts)if(FS.has(c))c.style.fontSize="";
+  if(over(el)){
+    for(const c of parts)if(!FS.has(c))FS.set(c,parseFloat(getComputedStyle(c).fontSize));
+    for(let k=.94;k>=.6&&over(el);k-=.06)for(const c of parts)c.style.fontSize=(FS.get(c)*k).toFixed(1)+"px";
+  }
+  FK.set(el,FG+"|"+el.textContent+"|"+el.clientWidth);
+}
+let ft=0;
+function fitAll(){ft=0;for(const el of document.querySelectorAll("button,.pill"))if(el.offsetParent&&el.clientWidth>0)fit(el)}
+function fitSoon(){if(!ft)ft=setTimeout(fitAll,120)}
+addEventListener("resize",fitSoon);addEventListener("load",()=>{FG++;fitSoon()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{FG++;fitSoon()});
 let Q=new Set(),qd=false;
-function flush(){qd=false;const L=[...Q];Q.clear();for(const n of L)if(n.isConnected)doNode(n);if(JP.test(document.title))document.title=tr(document.title)}
-const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==="childList")m.addedNodes.forEach(n=>Q.add(n));else Q.add(m.target)}if(!qd){qd=true;queueMicrotask(flush)}});
-function start(){doNode(document.body);if(JP.test(document.title))document.title=tr(document.title);mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS})}
+function flush(){qd=false;const L=[...Q];Q.clear();for(const n of L)if(n.isConnected)doNode(n);if(JP.test(document.title))document.title=tr(document.title);fitSoon()}
+const mo=new MutationObserver(ms=>{fitSoon();for(const m of ms){if(m.type==="childList")m.addedNodes.forEach(n=>Q.add(n));else Q.add(m.target)}if(!qd){qd=true;queueMicrotask(flush)}});
+function start(){doNode(document.body);if(JP.test(document.title))document.title=tr(document.title);mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});new MutationObserver(fitSoon).observe(document.body,{subtree:true,attributes:true,attributeFilter:["hidden","class"]});fitSoon()}
 if(document.body)start();else document.addEventListener("DOMContentLoaded",start);
 // キャンバスに描く文字・確認の窓も訳す
 const C2=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;
