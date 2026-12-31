@@ -1,6 +1,6 @@
 // リンク集・意見と不具合の受付・管理者の画面
 (function(){
-const GS=window.GS,$=id=>document.getElementById(id),{store,FX,escH}=GS,VER="1.7.1";
+const GS=window.GS,$=id=>document.getElementById(id),{store,FX,escH}=GS,VER="1.8.0";
 // ================= リンク集 =================
 const LK=[
 ["GeoGuessr","本家","https://www.geoguessr.com/","#1f8a4c","ストリートビューの景色だけで、世界のどこかを当てる本家のゲーム。1日に無料で遊べる回数があります。",'<path d="M0 78q40-26 84-12t116-18v62H0z" fill="#3f9d5c"/><path d="M88 110L96 60h10l12 50z" fill="#5d6b7c"/><path d="M101 64v8M102 80v10M103 98v12" stroke="#ffcc33" stroke-width="3"/><path d="M150 18a17 17 0 0 0-17 17c0 13 17 33 17 33s17-20 17-33a17 17 0 0 0-17-17z" fill="#e8453c" stroke="#0f1a2c" stroke-width="3.500"/><circle cx="150" cy="35" r="6" fill="#fff"/>'],
@@ -12,7 +12,7 @@ const LK=[
 $("lkG").innerHTML=LK.map(([n,k,u,c,d,a],i)=>`<a class="lk${i?"":" lk0"}" href="${u}" target="_blank" rel="noopener noreferrer" style="--lc:${c}"><svg viewBox="0 0 200 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${a}</svg><div><em>${k}</em><b>${n}</b><p>${d}</p><span>${u.replace(/^https:\/\/(www\.)?|\/$/g,"")}</span></div></a>`).join("");
 
 // ================= 意見・不具合 =================
-const KN={bug:"不具合",req:"要望",etc:"その他"};let fk="bug";
+const KN={bug:"不具合",req:"要望",tr:"翻訳",etc:"その他"};let fk="bug";
 const paintK=()=>document.querySelectorAll("#fbK button").forEach(b=>b.classList.toggle("on",b.dataset.k===fk));
 function openF(){FX.SFX.tap();GS.toHome("fbk");$("fbM").textContent="";paintK()}
 $("fbkBtn").onclick=openF;$("fbkB2").onclick=openF;
@@ -21,7 +21,7 @@ $("fbS").onclick=async()=>{const t=$("fbT").value.trim();if(t.length<5){$("fbM")
   const wait=Math.ceil(((store.fbT||0)+180000-Date.now())/1000);if(wait>0){$("fbM").textContent=`続けて送るときは、あと${wait}秒待ってください`;return}
   $("fbS").disabled=true;$("fbM").textContent="送っています…";
   try{const {db,uid}=await GS.fb(),id=db.ref("fbk/m").push().key;
-    await db.ref("fbk").update({["m/"+id]:{u:uid,n:(store.name||"ななし").slice(0,10),k:fk,t:t.slice(0,500),v:VER,ts:GS.TS()},["l/"+uid]:GS.TS()});
+    await db.ref("fbk").update({["m/"+id]:{u:uid,n:(store.name||"ななし").slice(0,10),k:fk==="tr"?"etc":fk,t:(fk==="tr"?`[翻訳:${(window.I18N&&I18N.lang)||"ja"}] `:"")+t.slice(0,500),v:VER,ts:GS.TS()},["l/"+uid]:GS.TS()});
     store.fbT=Date.now();GS.save();$("fbT").value="";$("fbM").textContent="送りました。ありがとうございます！";GSX.toast("送りました。ありがとうございます！","✉️")}
   catch(e){$("fbM").textContent=/PERMISSION/i.test(String(e))?"続けて送れるのは3分に1回です。少し待ってからもう一度押してください":GS.fbErr(e)}
   $("fbS").disabled=false};

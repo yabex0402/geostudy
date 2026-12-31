@@ -152,7 +152,7 @@ function mini(k,v,mode){if(mode==="min"){const o=store.tm[k];if(o&&o<=v)return f
 function calHTML(){const t=GS.today(),mo=t.slice(0,7),[y,n]=mo.split("-").map(Number),c=store.cal[mo]||{},days=new Date(y,n,0).getDate(),w0=new Date(y,n-1,1).getDay(),td=+t.slice(8);let h="";
   for(let i=0;i<w0;i++)h+="<i></i>";for(let d=1;d<=days;d++)h+=`<i class="${c[d]?"s":""}${d===td?" t":""}${d>td?" f":""}">${d}${c[d]?`<u>${c[d]===2?"💮":"済"}</u>`:""}</i>`;
   const run=S.dLast===t||S.dLast===yday()?S.dCur:0,nx=[7,30,100].find(x=>x>S.dMax);
-  return `<div class="calh"><b>${n}月のスタンプ</b><span>${Object.keys(c).length}/${days}</span></div><div class="cal"><em>日</em><em>月</em><em>火</em><em>水</em><em>木</em><em>金</em><em>土</em>${h}</div><p class="caln">${run?`いま${run}日れんぞく。`:""}${nx?`${nx}日つづけると、限定のアイコン・バナー${nx===7?"・背景":nx===100?"・背景・アクセサリー":"・デザイン"}がもらえます。`:"100日達成ずみ。"}1か月ぜんぶ押すと、特別な称号とバナーがもらえます。</p>`}
+  return `<div class="calh"><b>${n}月のスタンプ</b><span>${Object.keys(c).length}/${days}</span></div><div class="cal"><em>日</em><em>月</em><em>火</em><em>水</em><em>木</em><em>金</em><em>土</em>${h}</div><p class="caln">${run?`<span>いま${run}日れんぞく。</span>`:""}<span>${nx?`${nx}日つづけると、限定のアイコン・バナー${nx===7?"・背景":nx===100?"・背景・アクセサリー":"・デザイン"}がもらえます。`:"100日達成ずみ。"}</span><span>1か月ぜんぶ押すと、特別な称号とバナーがもらえます。</span></p>`}
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 function ev(k,o){
   if(k==="ans"){S.ans++;if(o.ok){S.ok++;addXP(10)}else addXP(2);if(o.isNew)S.newC++}

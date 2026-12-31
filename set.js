@@ -48,5 +48,16 @@ $("icGrid").onclick=e=>{if(tab==="a"){const t=e.target.closest("button");if(!t)r
     const i=+t.dataset.o;sel=i;if(L.ok(A.cond(ap,i))){const n=A.dec(avN());n[ap]=i;const was=store.icon===avN();store.av=A.enc(n);if(was)store.icon=store.av;save();GS.renderProf();if(was&&window.GSX&&GSX.sync)GSX.sync()}return paintA()}
   const b=e.target.closest(".ic");if(!b)return;FX.SFX.tap();sel=b.dataset.k;const x=(tab==="i"?L.ICONS.find(i=>i.v===sel):L.BN.find(i=>i.id===sel))||{c:["free"]};
   if(L.ok(x.c)){if(tab==="i")store.icon=sel;else store.bn=sel;save();GS.renderProf();if(window.GSX&&GSX.sync)GSX.sync()}pick()};
+// ---- 言語 ----
+if($("langS")){$("langS").value=(window.I18N&&I18N.lang)||"ja";$("langS").onchange=()=>{FX.SFX.tap();if(window.I18N)I18N.set($("langS").value)}}
+// ---- 自分のデータを全部消す ----
+$("delAll").onclick=async()=>{
+  if(!confirm("この端末の記録と、サーバーに預けた自分の記録（プロフィール・Googleログインで預けた記録・今月と先月のランキング）を全部消します。元にもどせません。よろしいですか？"))return;
+  if(!confirm("本当に消しますか？称号・集めた国・レベルもすべてなくなります。"))return;
+  $("delAll").disabled=true;
+  try{await (window.GS.delMine?GS.delMine():Promise.resolve())}catch(e){}
+  try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(kuniate|geo-)/.test(k)&&k!=="geo-lang")ks.push(k)}ks.forEach(k=>localStorage.removeItem(k))}catch(e){}
+  try{if(window.firebase&&firebase.apps&&firebase.apps.length&&firebase.auth().currentUser)await firebase.auth().signOut()}catch(e){}
+  alert("消しました。ページを読み込み直します。");location.replace(location.pathname)};
 window.SETP={open,render};
 })();

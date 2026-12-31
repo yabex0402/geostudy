@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#1b2c47">
 <title>GEO STUDY</title>
+<script src="i18n.js?v=1.8.0"></script>
 <meta name="description" content="ジオゲッサーの練習用クイズ。国旗・ナンバー・ボラード・標識などを見て、世界地図で国を当てよう。友達と早押し対戦も。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GEO STUDY">
@@ -40,9 +41,9 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 button:disabled{opacity:.45;cursor:default}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="preload" as="style" href="v13.css?v=1.7.1">
-<script src="avatar.js?v=1.7.1"></script>
-<script src="look.js?v=1.7.1"></script>
+<link rel="preload" as="style" href="v13.css?v=1.8.0">
+<script src="avatar.js?v=1.8.0"></script>
+<script src="look.js?v=1.8.0"></script>
 </head>
 <body class="home noad">
 
@@ -351,7 +352,7 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
     </div>
     <div class="adslot"></div>
     <div class="hfoot"><button class="pfbtn" id="instBtn" hidden>📲 ホーム画面に追加（アプリにする）</button><button class="pfbtn" id="usBtn">📊 利用状況</button><button class="pfbtn" id="fbkBtn">✉️ 意見・不具合を送る</button><span class="liven" id="liveN" hidden></span></div>
-    <div class="credit">収録：<span id="sTotal"></span>か国・地域（ストリートビュー公式撮影あり）<br>国旗：flag-icons（MIT）／地図：Natural Earth・地球地図日本（国土地理院）／ナンバーの図：自作／解説の参考：Plonk It・GeoHints・GeoPinning（GeoGuessrの攻略めも https://geopinning.space/）</div><br><a href="privacy.html" style="color:inherit">プライバシーポリシー</a>
+    <div class="credit">収録：<span id="sTotal"></span>か国・地域（ストリートビュー公式撮影あり）<br>国旗：flag-icons（MIT）／地図：Natural Earth・地球地図日本（国土地理院）／ナンバーの図：自作／解説の参考：Plonk It・GeoHints・GeoPinning（GeoGuessrの攻略めも https://geopinning.space/）</div><br>GEO STUDY は、ファンが作った非公式の練習サイトです。GeoGuessr とは関係ありません。</div><div class="credit"><a href="privacy.html" style="color:inherit">プライバシーポリシー</a>　<a href="terms.html" style="color:inherit">利用規約</a>
   </div>
 </div>
 <div class="modal" id="review" hidden>
@@ -393,7 +394,7 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
   <div class="pcard setcard"><button class="back" data-back>← メニュー</button><h1>設定</h1>
     <div class="setg">
       <section><h3 class="oh">音量</h3><div class="volw"><span>BGM</span><input type="range" id="volB" min="0" max="100" step="5" aria-label="BGMの音量"><b id="volBN"></b></div><div class="volw"><span>効果音</span><input type="range" id="volR" min="0" max="100" step="5" aria-label="効果音の音量"><b id="volN"></b></div><p class="setn">音を消すときは、右上の「音 ON」を押します。</p></section>
-      <section><h3 class="oh">言語</h3><select class="setsel" id="langS" aria-label="言語"><option value="ja">日本語</option><option value="en" disabled>English（準備中）</option></select><p class="setn">画面の項目と国名の翻訳は、これから追加します。</p></section>
+      <section><h3 class="oh">言語</h3><select class="setsel" id="langS" aria-label="言語" data-noi18n><option value="ja">日本語</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="pt">Português</option><option value="ko">한국어</option><option value="zh">繁體中文</option></select><p class="setn">はじめは、スマホやPCの言語に合わせて切りかわります。翻訳がおかしいところは「意見・不具合」の「翻訳」から教えてください。</p></section>
       <section class="wide"><h3 class="oh">デザイン</h3><div class="thg" id="thG"></div></section>
       <section class="wide"><h3 class="oh">背景</h3><div class="thg" id="bgG"></div></section>
       <section><h3 class="oh">配信者モード</h3><div class="setrow"><span>対戦相手の名前・合言葉・自分のIDをかくす</span><button class="sub2 tgl" id="strmB">OFF</button></div><p class="setn">相手の名前は「プレイヤー2」などになります。合言葉は、タップしたときだけ出ます。</p></section>
@@ -402,6 +403,7 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
       <section><h3 class="oh">出身国</h3><div class="setrow"><b id="stHome"></b><button class="sub2" id="stHomeB">えらぶ</button></div></section>
       <section><h3 class="oh">集めた国のリセット</h3><div class="rset"><select id="rsetEd" aria-label="リセットする編"></select><button class="sub2" id="rsetBtn">リセット</button></div><p class="setn">称号は残ります。</p></section>
       <section><h3 class="oh">テスター</h3><div class="setrow"><span id="stTest"></span><button class="sub2" id="stChk">確認する</button></div><p class="setn" id="stUidW">あなたのID：<span id="stUid"></span> <button class="pfbtn" id="stCopy">コピー</button></p></section>
+      <section><h3 class="oh">自分のデータを全部消す</h3><div class="setrow"><span>この端末の記録と、サーバーに預けた自分の記録を消します（元にもどせません）</span><button class="sub2" id="delAll">消す</button></div></section>
       <section><h3 class="oh">クレジット</h3><div class="setrow"><span>製作者・テスター・使わせてもらった素材</span><button class="sub2" id="credBtn">見る</button></div></section>
     </div><div class="adslot"></div></div>
 </div>
@@ -413,7 +415,7 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
 </div><div id="mgEnd" hidden><div class="mgeb"><h1 id="mgEt"></h1><div id="mgEl"></div><span id="mgEr"></span><button class="start" id="mgAgain">もう一回</button><button class="sub2" id="mgRk" hidden>🏆 全国ランキング</button><button class="sub2" id="mgCard">🖼️ 結果を画像にする</button><button class="sub2" id="mgBack">ゲームをえらぶ</button></div></div></div>
 <div class="panel" id="links" hidden><div class="pcard"><button class="back" data-back>← メニュー</button><h1>リンク集</h1><p class="lead">本家で遊ぶときと、もっとくわしく知りたいときに。どれも外のサイトが開きます。</p><div class="lkg" id="lkG"></div></div></div>
 <div class="panel" id="cmap" hidden><div class="pcard"><button class="back" data-back>← メニュー</button><h1 id="cmT">収集地図</h1><div id="cmBody"></div></div></div>
-<div class="panel" id="fbk" hidden><div class="pcard"><button class="back" data-back>← メニュー</button><h1>意見・不具合を送る</h1><div class="fbkf"><div class="seg fbkk" id="fbK"><button data-k="bug">不具合</button><button data-k="req">要望</button><button data-k="etc">その他</button></div><label class="ofield">内容（500文字まで）<textarea id="fbT" maxlength="500" rows="6" placeholder="どの画面で、何をしたときに、どうなったかを書いてもらえると助かります"></textarea></label><button class="start" id="fbS">送る</button><p class="note" id="fbM"></p><p class="setn">名前とアプリの版の番号もいっしょに送られます。返事はできません。電話番号やメールアドレスなどは書かないでください。</p></div></div></div>
+<div class="panel" id="fbk" hidden><div class="pcard"><button class="back" data-back>← メニュー</button><h1>意見・不具合を送る</h1><div class="fbkf"><div class="seg fbkk" id="fbK"><button data-k="bug">不具合</button><button data-k="req">要望</button><button data-k="tr">翻訳</button><button data-k="etc">その他</button></div><label class="ofield">内容（500文字まで）<textarea id="fbT" maxlength="500" rows="6" placeholder="どの画面で、何をしたときに、どうなったかを書いてもらえると助かります"></textarea></label><button class="start" id="fbS">送る</button><p class="note" id="fbM"></p><p class="setn">名前とアプリの版の番号もいっしょに送られます。返事はできません。電話番号やメールアドレスなどは書かないでください。</p></div></div></div>
 <div class="panel" id="adm" hidden><div class="pcard"><button class="back" data-back>← メニュー</button><h1>管理者の画面</h1><div id="admBody"></div></div></div>
 <div class="panel" id="online" hidden>
   <div class="pcard">
@@ -541,11 +543,12 @@ body.home .panel{inset:52px 0 0 0;align-items:center}
   <div class="pcard crcard">
     <h1 class="rkh">クレジット</h1>
     <div class="crsec"><h4>製作者</h4><p class="crbig">YABEX</p></div>
-    <div class="crsec"><h4>スペシャルサンクス（テスター）</h4><p class="crbig">Kg_yossy　HAGEKOMA117　ktmblank　ガリレオ・ガリ</p></div>
+    <div class="crsec"><h4>スペシャルサンクス（テスター）</h4><p class="crbig" data-noi18n>Kg_yossy　HAGEKOMA117　ktmblank　ガリレオ・ガリ</p></div>
     <div class="crsec"><h4>ゲームの原案</h4><p>ジオ・コンボ：kogayoshihiro『GeoCombo』<br><small>本人の許可をもらって、GEO STUDYのゲームとして作り直しています。</small></p></div>
     <div class="crsec"><h4>参考にした資料</h4><p>Plonk It（plonkit.net）／GeoHints（geohints.com）／GeoGuessrの攻略めも（geopinning.space）<br><small>解説の文章と図は、これらを参考に自分の言葉と自作の絵で作り直しています。</small></p></div>
     <div class="crsec"><h4>使わせてもらった素材</h4><p>国旗：flag-icons（MIT License）<br>世界地図：Natural Earth（パブリックドメイン）／world-atlas（ISC License）<br>日本地図：地球地図日本（国土地理院）<br>地図の表示：D3.js・TopoJSON（ISC License）<br>息抜きの物理計算：matter-js・poly-decomp（MIT License）<br>息抜きの面積・人口：世界銀行 World Development Indicators（CC BY 4.0、2026年11月版）、台湾は台湾の内政部（2023年）<br>収集地図のバーコードの国番号：GS1の公開情報<br>文字：Google Fonts（M PLUS Rounded 1c・Rubik・Noto Sans ほか、SIL Open Font License）<br>オンライン機能：Firebase（Google）<br>BGM：Sunoで作成<br>効果音・息抜きの音楽：GEO STUDY オリジナル</p></div>
-    <p><a href="privacy.html">プライバシーポリシー</a></p>
+    <p>GEO STUDY は、ファンが作った非公式の練習サイトです。GeoGuessr および GeoGuessr AB とは関係ありません。</p>
+    <p><a href="privacy.html">プライバシーポリシー</a>　<a href="terms.html">利用規約</a></p>
     <button class="sub2" id="crClose">とじる</button>
   </div>
 </div>
@@ -1151,60 +1154,60 @@ body.noad .sad,body.noad .mad,body.noad .adslot{display:none!important}
 }
 .rkdel{margin-left:6px;font:900 14px Rubik,sans-serif;border:1.5px solid #a52a22;color:#a52a22;background:var(--card,#fff);border-radius:6px;padding:1px 6px;cursor:pointer}
 </style>
-<link rel="stylesheet" href="v13.css?v=1.7.1">
-<link rel="stylesheet" href="v15.css?v=1.7.1">
-<link rel="stylesheet" href="v15b.css?v=1.7.1">
-<link rel="stylesheet" href="v15c.css?v=1.7.1">
+<link rel="stylesheet" href="v13.css?v=1.8.0">
+<link rel="stylesheet" href="v15.css?v=1.8.0">
+<link rel="stylesheet" href="v15b.css?v=1.8.0">
+<link rel="stylesheet" href="v15c.css?v=1.8.0">
 <div class="sad" id="adL"></div><div class="sad" id="adR"></div><div class="mad" id="adM"></div>
-<div class="ver">v1.7.1</div>
+<div class="ver">v1.8.0</div>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-<script src="data.js?v=1.7.1"></script>
-<script src="world.js?v=1.7.1"></script>
-<script src="plates.js?v=1.7.1"></script>
-<script src="plate-draw.js?v=1.7.1"></script>
-<script src="names-out.js?v=1.7.1"></script>
-<script src="flags.js?v=1.7.1"></script>
-<script src="feat.js?v=1.7.1"></script>
-<script src="feat-as.js?v=1.7.1"></script>
-<script src="feat-eu.js?v=1.7.1"></script>
-<script src="feat-am.js?v=1.7.1"></script>
-<script src="feat-oc.js?v=1.7.1"></script>
-<script src="feat-af.js?v=1.7.1"></script>
-<script src="codes.js?v=1.7.1"></script>
-<script src="memo.js?v=1.7.1"></script>
-<script src="back.js?v=1.7.1"></script>
-<script src="jpreg.js?v=1.7.1"></script>
-<script src="art.js?v=1.7.1"></script>
-<script src="det-art.js?v=1.7.1"></script>
-<script src="jreg-art.js?v=1.7.1"></script>
-<script src="detail/detail.js?v=1.7.1"></script>
-<script src="detail/data-eu.js?v=1.7.1"></script>
-<script src="detail/data-as.js?v=1.7.1"></script>
-<script src="detail/data-na.js?v=1.7.1"></script>
-<script src="detail/data-sa.js?v=1.7.1"></script>
-<script src="detail/data-af.js?v=1.7.1"></script>
-<script src="detail/data-oc.js?v=1.7.1"></script>
-<script src="detail/art-eu1.js?v=1.7.1"></script>
-<script src="detail/art-eu2.js?v=1.7.1"></script>
-<script src="detail/art-eu3.js?v=1.7.1"></script>
-<script src="detail/art-as1.js?v=1.7.1"></script>
-<script src="detail/art-as2.js?v=1.7.1"></script>
-<script src="detail/art-na.js?v=1.7.1"></script>
-<script src="detail/art-sa.js?v=1.7.1"></script>
-<script src="detail/art-af.js?v=1.7.1"></script>
-<script src="detail/art-oc.js?v=1.7.1"></script>
-<script src="fx.js?v=1.7.1"></script>
-<script src="snd.js?v=1.7.1"></script>
-<script src="vs.js?v=1.7.1"></script>
-<script src="capitals.js?v=1.7.1"></script>
-<script src="trivia.js?v=1.7.1"></script>
-<script src="app.js?v=1.7.1"></script>
-<script src="gsx.js?v=1.7.1"></script>
-<script src="stats.js?v=1.7.1"></script>
-<script src="set.js?v=1.7.1"></script>
-<script src="card.js?v=1.7.1"></script>
-<script src="extra.js?v=1.7.1"></script>
+<script src="data.js?v=1.8.0"></script>
+<script src="world.js?v=1.8.0"></script>
+<script src="plates.js?v=1.8.0"></script>
+<script src="plate-draw.js?v=1.8.0"></script>
+<script src="names-out.js?v=1.8.0"></script>
+<script src="flags.js?v=1.8.0"></script>
+<script src="feat.js?v=1.8.0"></script>
+<script src="feat-as.js?v=1.8.0"></script>
+<script src="feat-eu.js?v=1.8.0"></script>
+<script src="feat-am.js?v=1.8.0"></script>
+<script src="feat-oc.js?v=1.8.0"></script>
+<script src="feat-af.js?v=1.8.0"></script>
+<script src="codes.js?v=1.8.0"></script>
+<script src="memo.js?v=1.8.0"></script>
+<script src="back.js?v=1.8.0"></script>
+<script src="jpreg.js?v=1.8.0"></script>
+<script src="art.js?v=1.8.0"></script>
+<script src="det-art.js?v=1.8.0"></script>
+<script src="jreg-art.js?v=1.8.0"></script>
+<script src="detail/detail.js?v=1.8.0"></script>
+<script src="detail/data-eu.js?v=1.8.0"></script>
+<script src="detail/data-as.js?v=1.8.0"></script>
+<script src="detail/data-na.js?v=1.8.0"></script>
+<script src="detail/data-sa.js?v=1.8.0"></script>
+<script src="detail/data-af.js?v=1.8.0"></script>
+<script src="detail/data-oc.js?v=1.8.0"></script>
+<script src="detail/art-eu1.js?v=1.8.0"></script>
+<script src="detail/art-eu2.js?v=1.8.0"></script>
+<script src="detail/art-eu3.js?v=1.8.0"></script>
+<script src="detail/art-as1.js?v=1.8.0"></script>
+<script src="detail/art-as2.js?v=1.8.0"></script>
+<script src="detail/art-na.js?v=1.8.0"></script>
+<script src="detail/art-sa.js?v=1.8.0"></script>
+<script src="detail/art-af.js?v=1.8.0"></script>
+<script src="detail/art-oc.js?v=1.8.0"></script>
+<script src="fx.js?v=1.8.0"></script>
+<script src="snd.js?v=1.8.0"></script>
+<script src="vs.js?v=1.8.0"></script>
+<script src="capitals.js?v=1.8.0"></script>
+<script src="trivia.js?v=1.8.0"></script>
+<script src="app.js?v=1.8.0"></script>
+<script src="gsx.js?v=1.8.0"></script>
+<script src="stats.js?v=1.8.0"></script>
+<script src="set.js?v=1.8.0"></script>
+<script src="card.js?v=1.8.0"></script>
+<script src="extra.js?v=1.8.0"></script>
 </body>
 </html>

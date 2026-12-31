@@ -27,8 +27,8 @@ F("sign","my",{svg:signSVG({kind:"kmMY"}),ok:1,expl:"白と青のキロポスト
 // 道路
 F("road","my",{svg:lineSVG({center:"#f4f4f2",double:true}),set:["my","dk","gr","pl"],ok:1,expl:"2車線の道路で、センターラインが白の2本線。東南アジアではマレーシアだけ（ヨーロッパではデンマーク・ポーランド・ギリシャにもある）。"});
 F("road","my",{svg:lineSVG({bars:true,edge:"#f4f4f2"}),ok:1,expl:"道路を横切る太い黄色の帯。ほぼマレーシアだけ（まれに香港やイギリス）。"});
-F("road","th",{svg:lineSVG({concrete:true,edge:null}),set:["th","ph"],ok:1,expl:"大きな四角に区切られたコンクリートの道。タイに多い（フィリピンにも、インドネシアにも少し）。"});
-F("road","tw",{svg:lineSVG({center:"#f2c200",double:true}),set:["tw","us","br","ca","mx","nz"],ok:1,expl:"黄色の2本線のセンターラインに、白い路肩の線。アメリカ・ブラジル・台湾でよく見る（カナダ・メキシコ・ニュージーランドにもある）。ヨーロッパでは黄色い線はまれ。"});
+F("road","th",{svg:lineSVG({concrete:true,edge:null}),set:["th","ph","id"],ok:1,expl:"大きな四角に区切られたコンクリートの道。タイに多い（フィリピンにも、インドネシアにも少し）。"});
+F("road","tw",{svg:lineSVG({center:"#f2c200",double:true}),set:["tw","us","br","ca","mx","nz","jp"],ok:1,expl:"黄色の2本線のセンターラインに、白い路肩の線。アメリカ・ブラジル・台湾でよく見る（カナダ・メキシコ・ニュージーランド・日本にもある）。ヨーロッパでは黄色い線はまれ。"});
 F("road","tw",{svg:lineSVG({edge:"#d7262e"}),ok:1,expl:"路肩の線が赤（駐車禁止）。町なかに多く、ほぼ台湾だけ。"});
 F("road","ru",{svg:lineSVG({cross:"#f2c200",edge:null}),set:["ru","kz"],ok:1,expl:"横断歩道の白線の間が黄色。ロシアとカザフスタンで見られる（カザフスタンは両はしに白い点線が付くことが多い）。"});
 // 標識
