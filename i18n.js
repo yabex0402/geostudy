@@ -20,7 +20,7 @@ if(lang==="ja")return;
 const base=(document.currentScript&&document.currentScript.src||"").replace(/i18n\.js.*$/,"");
 const ver=((document.currentScript&&document.currentScript.src||"").match(/\?v=[^&]+/)||[""])[0];
 document.write('<script src="'+base+'lang/'+lang+'.js'+ver+'"><\/script>');
-const JP=/[\u3040-\u30ff\u3400-\u9fff]/;
+const JP=/[\u3040-\u30ff\u3400-\u9fff]/,JPW=/[\u3040-\u30fa\u30fc-\u30ff\u3400-\u9fff]/;
 let EX=null,TP=null,TP0=null,CN=null;
 const norm=s=>s.replace(/\s+/g," ").trim();
 function build(){
@@ -61,11 +61,17 @@ function tr(s,depth){
 function one(t,depth){
   let v=EX.get(t);if(v!=null)return v;
   const cn=cnames();v=cn.get(t);if(v)return v;
+  // 先頭や最後の記号・絵文字（🔒 など）を外して訳す
+  const pm=t.match(/^([^\u3040-\u30ff\u3400-\u9fff「『（(【［\[]+)([\s\S]+)$/);
+  if(pm){const x=one(pm[2].trim(),depth);if(x!=null)return pm[1]+x}
   if(depth<3){
     const L=(TP.get(t[0])||[]).concat(TP0);
-    for(const p of L){const m=t.match(p.re);if(m){let out=p.v;p.ord.forEach((n,i)=>{const g=m[i+1];out=out.split("{"+n+"}").join(JP.test(g)?tr(g,depth+1):g)});return out}}
-    // 区切りで分けて、分かる部分だけ訳す
-    const ps=t.split(SEP);if(ps.length>1){let hit=0;const o=ps.map(p=>{if(!JP.test(p))return p;const x=one(p,depth+1);if(x!=null){hit++;return x}return p});if(hit)return o.join("")}
+    // 型に当てはめる（{0}などに入る日本語も、全部訳せたときだけ使う。中途半端に混ざらないように）
+    for(const p of L){const m=t.match(p.re);if(!m)continue;let out=p.v,ok=true;
+      p.ord.forEach((n,i)=>{let g=m[i+1];if(JP.test(g)){const x=one(norm(g),depth+1);if(x==null){ok=false;return}g=x}out=out.split("{"+n+"}").join(g)});
+      if(ok)return out}
+    // 区切りで分けて訳す（日本語の部分が全部訳せたときだけ）
+    const ps=t.split(SEP);if(ps.length>1){let ok=true;const o=ps.map(p=>{if(!JPW.test(p))return p;const x=one(p,depth+1);if(x==null){ok=false;return p}return x});if(ok)return o.join("")}
   }
   return null;
 }

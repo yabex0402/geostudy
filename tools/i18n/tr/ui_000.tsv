@@ -1,0 +1,212 @@
+0	Flags	Drapeaux	Flaggen	Banderas	Bandeiras	국기	國旗
+1	Which country?	Quel pays ?	Welches Land?	¿Qué país?	Que país?	어느 나라?	哪個國家？
+2	License Plates	Plaques	Kennzeichen	Matrículas	Placas	번호판	車牌
+3	Which country's plate?	Plaque de quel pays ?	Kennzeichen welches Landes?	¿Matrícula de qué país?	Placa de que país?	어느 나라 번호판?	哪個國家的車牌？
+4	Scripts	Écritures	Schriften	Escrituras	Escritas	문자	文字
+5	Which country's script?	Écriture de quel pays ?	Schrift welches Landes?	¿Escritura de qué país?	Escrita de que país?	어느 나라 문자?	哪個國家的文字？
+6	Q	Q	F	P	P	문제	題
+7	Regions & Capitals	Régions et capitales	Regionen & Hauptstädte	Regiones y capitales	Regiões e capitais	지역·수도	地區・首都
+8	💡 Trivia: 	💡 Le saviez-vous : 	💡 Wissenswertes: 	💡 Curiosidad: 	💡 Curiosidade: 	💡 상식: 	💡 小知識：
+9	Not included	Non inclus	Nicht enthalten	No incluido	Não incluído	미수록 국가	未收錄的國家
+10	Selected: 	Sélection : 	Ausgewählt: 	Seleccionado: 	Selecionado: 	선택: 	已選：
+11	Choose a country	Choisissez un pays	Wähle ein Land	Elige un país	Escolha um país	나라를 고르세요	請選擇國家
+12	No plate	Pas de plaque	Kein Kennzeichen	Sin matrícula	Sem placa	번호판 없음	沒有車牌
+13	Which country's flag is this?	De quel pays est ce drapeau ?	Zu welchem Land gehört diese Flagge?	¿De qué país es esta bandera?	De que país é esta bandeira?	이 국기는 어느 나라?	這面國旗是哪個國家？
+14	Front & back same	Avant et arrière identiques	Vorne & hinten gleich	Delantera y trasera iguales	Frente e traseira iguais	앞뒤 동일	前後相同
+15	Front	Avant	Vorne	Delantera	Frente	앞	前
+16	Back	Arrière	Hinten	Trasera	Traseira	뒤	後
+17	Daily 5	Défi du jour	Tägliche 5	5 del día	5 do dia	오늘의 5문제	今日5題
+18	 (Review)	 (Révision)	 (Wiederholung)	 (Repaso)	 (Revisão)	 (복습)	（複習）
+19	🔰 Hint: a country in {0}	🔰 Indice : un pays de {0}	🔰 Tipp: ein Land in {0}	🔰 Pista: un país de {0}	🔰 Dica: um país da {0}	🔰 힌트: {0}의 나라	🔰 提示：{0}的國家
+20	{0} combo	{0} combo	{0} Combo	{0} combo	{0} combo	{0} 콤보	{0} 連擊
+21	Drives on the left	Circulation à gauche	Linksverkehr	Circulación por la izquierda	Mão inglesa (esquerda)	좌측통행	靠左行駛
+22	Drives on the right	Circulation à droite	Rechtsverkehr	Circulación por la derecha	Mão direita	우측통행	靠右行駛
+23	Also correct: {0}	Aussi correct : {0}	Ebenfalls richtig: {0}	También correcto: {0}	Também correto: {0}	다른 정답: {0}	其他正確國家：{0}
+24	Back: 	Arrière : 	Hinten: 	Trasera: 	Traseira: 	뒤: 	後：
+25	 (front is the same)	 (avant identique)	 (vorne gleich)	 (delantera igual)	 (frente igual)	 (앞도 동일)	（前面相同）
+26	 / Front: no plate	 / Avant : pas de plaque	 / Vorne: kein Kennzeichen	 / Delantera: sin matrícula	 / Frente: sem placa	 / 앞: 번호판 없음	／前：沒有車牌
+27	 / Front: 	 / Avant : 	 / Vorne: 	 / Delantera: 	 / Frente: 	 / 앞: 	／前：
+28	* Being verified	* En cours de vérification	* Wird noch geprüft	* En verificación	* Em verificação	※ 정보 확인 중	※資訊確認中
+29	Same look (any is correct): {0}	Même apparence (tous corrects) : {0}	Gleiches Aussehen (alle richtig): {0}	Mismo aspecto (todos correctos): {0}	Mesma aparência (todos corretos): {0}	같은 모양의 나라(모두 정답): {0}	外觀相同的國家（都算正確）：{0}
+30	I don't know	Je ne sais pas	Weiß nicht	No lo sé	Não sei	모르겠어요	不知道
+31	 (not included)	 (non inclus)	 (nicht enthalten)	 (no incluido)	 (não incluído)	 (미수록)	（未收錄）
+32	Your answer: {0}	Votre réponse : {0}	Deine Antwort: {0}	Tu respuesta: {0}	Sua resposta: {0}	내 답: {0}	你的答案：{0}
+33	Close! Same region +0.5	Presque ! Même région +0,5	Knapp! Gleiche Region +0,5	¡Casi! Misma región +0,5	Quase! Mesma região +0,5	아깝다! 같은 지역 +0.5점	差一點！同地區 +0.5分
+34	See results	Voir les résultats	Ergebnis ansehen	Ver resultados	Ver resultados	결과 보기	查看結果
+35	Next	Suivant	Weiter	Siguiente	Próximo	다음	下一題
+36	GEO STUDY Daily 5 {0}	GEO STUDY Défi du jour {0}	GEO STUDY Tägliche 5 {0}	GEO STUDY 5 del día {0}	GEO STUDY 5 do dia {0}	GEO STUDY 오늘의 5문제 {0}	GEO STUDY 今日5題 {0}
+37	Copy result	Copier le résultat	Ergebnis kopieren	Copiar resultado	Copiar resultado	결과 복사	複製結果
+38	 · Review	 · Révision	 · Wiederholung	 · Repaso	 · Revisão	 · 복습	・複習
+39	🔰 Beginner mode (not counted in rankings or best scores)	🔰 Mode débutant (non compté dans les classements ni les records)	🔰 Anfängermodus (zählt nicht für Rangliste und Bestwerte)	🔰 Modo principiante (no cuenta para rankings ni récords)	🔰 Modo iniciante (não conta para rankings nem recordes)	🔰 초보자 모드(랭킹·최고 점수에 포함되지 않음)	🔰 新手模式（不計入排行榜與最佳成績）
+40	New best score!	Nouveau record !	Neuer Bestwert!	¡Nuevo récord!	Novo recorde!	최고 점수 갱신!	刷新最佳成績！
+41	Weak countries: {0} left	Pays difficiles : encore {0}	Schwache Länder: noch {0}	Países difíciles: quedan {0}	Países difíceis: faltam {0}	약한 나라 {0}개 남음	不熟的國家還剩{0}個
+42	All weak countries mastered!	Tous les pays difficiles maîtrisés !	Alle schwachen Länder gemeistert!	¡Todos los países difíciles dominados!	Todos os países difíceis dominados!	약한 나라 모두 극복!	不熟的國家全部克服！
+43	Nice combo!	Beau combo !	Starke Combo!	¡Buen combo!	Belo combo!	나이스 콤보!	漂亮連擊！
+44	Play again (only the first try counts)	Rejouer (seul le premier essai compte)	Nochmal (nur der erste Versuch zählt)	Otra vez (solo cuenta el primer intento)	Jogar de novo (só a primeira vale)	다시 하기(기록은 첫 번째만)	再玩一次（只記錄第一次）
+45	Play again	Rejouer	Nochmal	Otra vez	Jogar de novo	다시 하기	再玩一次
+46	🏳 Choose home country	🏳 Choisir son pays	🏳 Heimatland wählen	🏳 Elegir país de origen	🏳 Escolher país de origem	🏳 출신국 선택	🏳 選擇出身國
+47	Collecting data	Collecte de données	Daten werden gesammelt	Recopilando datos	Coletando dados	데이터 수집 중	正在收集資料
+48	Countries asked 3+ times appear here	Les pays posés 3 fois ou plus s'affichent ici	Länder ab 3 Fragen erscheinen hier	Aparecen los países preguntados 3+ veces	Aparecem os países perguntados 3+ vezes	3번 이상 나온 나라가 표시됩니다	出現3次以上的國家會顯示在這裡
+49	Friends	Amis	Freunde	Amigos	Amigos	친구	好友
+50	Random	Aléatoire	Zufällig	Aleatorio	Aleatório	랜덤	隨機對手
+51	{0}W {1}L · best #{2}	{0}V {1}D · meilleur n°{2}	{0}S {1}N · beste Platz {2}	{0}V {1}D · mejor #{2}	{0}V {1}D · melhor #{2}	{0}승 {1}패 · 최고 {2}위	{0}勝{1}敗・最佳第{2}名
+52	🔥{0}-win streak	🔥{0} victoires d'affilée	🔥{0} Siege in Folge	🔥{0} victorias seguidas	🔥{0} vitórias seguidas	🔥{0}연승 중	🔥{0}連勝中
+53	Today's result {0}/{1} {2}	Résultat du jour {0}/{1} {2}	Heutiges Ergebnis {0}/{1} {2}	Resultado de hoy {0}/{1} {2}	Resultado de hoje {0}/{1} {2}	오늘의 결과 {0}/{1} {2}	今日結果 {0}/{1} {2}
+54	5 daily questions from flags and plates. Not played yet	5 questions par jour (drapeaux et plaques). Pas encore joué	Täglich 5 Fragen zu Flaggen und Kennzeichen. Noch nicht gespielt	5 preguntas diarias de banderas y matrículas. Aún no jugado	5 perguntas diárias de bandeiras e placas. Ainda não jogou	국기와 번호판으로 매일 5문제. 아직 도전하지 않았어요	每天5題國旗與車牌。尚未挑戰
+55	No records yet. Your last 5 games will appear here	Aucun résultat. Vos 5 dernières parties apparaîtront ici	Noch keine Ergebnisse. Hier erscheinen deine letzten 5 Spiele	Aún no hay registros. Aquí aparecerán tus últimas 5 partidas	Ainda sem registros. Suas últimas 5 partidas aparecerão aqui	아직 기록이 없어요. 플레이하면 최근 5회가 표시됩니다	還沒有紀錄。遊玩後會顯示最近5次
+56	Reset collected countries for all modes ({0} countries)? Titles and rankings are kept. Continue?	Réinitialiser les pays collectés de tous les modes ({0} pays) ? Titres et classements conservés. Continuer ?	Gesammelte Länder aller Modi ({0} Länder) zurücksetzen? Titel und Ranglisten bleiben. Fortfahren?	¿Restablecer los países reunidos de todos los modos ({0} países)? Títulos y rankings se conservan. ¿Continuar?	Redefinir os países coletados de todos os modos ({0} países)? Títulos e rankings são mantidos. Continuar?	모든 모드의 모은 나라({0}개)를 초기화합니다. 칭호와 랭킹은 남습니다. 괜찮나요?	要重設所有模式收集的國家（{0}國）嗎？稱號和排行榜會保留。確定嗎？
+57	Reset collected countries for "{0}" ({1} countries)? Titles and rankings are kept. Continue?	Réinitialiser les pays collectés de « {0} » ({1} pays) ? Titres et classements conservés. Continuer ?	Gesammelte Länder von „{0}“ ({1} Länder) zurücksetzen? Titel und Ranglisten bleiben. Fortfahren?	¿Restablecer los países reunidos de «{0}» ({1} países)? Títulos y rankings se conservan. ¿Continuar?	Redefinir os países coletados de "{0}" ({1} países)? Títulos e rankings são mantidos. Continuar?	「{0}」의 모은 나라({1}개)를 초기화합니다. 칭호와 랭킹은 남습니다. 괜찮나요?	要重設「{0}」收集的國家（{1}國）嗎？稱號和排行榜會保留。確定嗎？
+58	10 Q	10 Q	10 F	10 P	10 P	10문제	10題
+59	Coming soon (playable at {0}/{1} questions)	Bientôt ({0}/{1} questions pour jouer)	Bald verfügbar (spielbar ab {1}, jetzt {0} Fragen)	Próximamente (jugable con {1}, ahora {0})	Em breve (jogável com {1}, agora {0})	준비 중(현재 {0}문제 / {1}문제부터 가능)	準備中（目前{0}題／{1}題即可遊玩）
+60	Collected {0}{1} · best {2}/{3} · max combo {4}	Collectés {0}{1} · record {2}/{3} · combo max {4}	Gesammelt {0}{1} · Bestwert {2}/{3} · Max-Combo {4}	Reunidos {0}{1} · récord {2}/{3} · combo máx. {4}	Coletados {0}{1} · recorde {2}/{3} · combo máx. {4}	모은 나라 {0}{1} · 최고 {2}/{3} · 최대 콤보 {4}	已收集 {0}{1}・最佳 {2}/{3}・最大連擊 {4}
+61	 countries	 pays	 Länder	 países	 países	개국	國
+62	Review weak ones ({0}{1})	Réviser les difficiles ({0}{1})	Schwache wiederholen ({0}{1})	Repasar los difíciles ({0}{1})	Revisar os difíceis ({0}{1})	약한 것만 복습({0}{1})	只複習不熟的（{0}{1}）
+63	{0} ({1} countries)	{0} ({1} pays)	{0} ({1} Länder)	{0} ({1} países)	{0} ({1} países)	{0}({1}개국)	{0}（{1}國）
+64	All modes	Tous les modes	Alle Modi	Todos los modos	Todos os modos	모든 모드	所有模式
+65	No collected countries yet	Aucun pays collecté	Noch keine gesammelten Länder	Aún no hay países reunidos	Ainda não há países coletados	아직 모은 나라가 없어요	還沒有收集的國家
+66	🔰 Beginner mode {0}	🔰 Mode débutant {0}	🔰 Anfängermodus {0}	🔰 Modo principiante {0}	🔰 Modo iniciante {0}	🔰 초보자 모드 {0}	🔰 新手模式 {0}
+67	Europe	Europe	Europa	Europa	Europa	유럽	歐洲
+68	Asia	Asie	Asien	Asia	Ásia	아시아	亞洲
+69	Africa	Afrique	Afrika	África	África	아프리카	非洲
+70	North & Central America	Amérique du Nord et centrale	Nord- & Mittelamerika	Norte y Centroamérica	América do Norte e Central	북아메리카·중미	北美洲・中美洲
+71	South America	Amérique du Sud	Südamerika	Sudamérica	América do Sul	남아메리카	南美洲
+72	Oceania	Océanie	Ozeanien	Oceanía	Oceania	오세아니아	大洋洲
+73	 · 	 · 	 · 	 · 	 · 	 · 	・
+74	⚠️ Same flag as {0} (either is correct)	⚠️ Même drapeau que {0} (les deux sont corrects)	⚠️ Gleiche Flagge wie {0} (beide richtig)	⚠️ Misma bandera que {0} (ambos correctos)	⚠️ Mesma bandeira que {0} (ambos corretos)	⚠️ {0}와 같은 국기(어느 쪽도 정답)	⚠️ 與{0}國旗相同（選哪個都算對）
+75	Sound OFF	Son OFF	Ton AUS	Sonido OFF	Som OFF	소리 OFF	聲音 OFF
+76	Sound ON	Son ON	Ton AN	Sonido ON	Som ON	소리 ON	聲音 ON
+77	All	Tout	Alle	Todo	Tudo	전체	全部
+78	N. America	Am. du Nord	Nordamerika	Norteamérica	Am. do Norte	북미	北美
+79	S. America	Am. du Sud	Südamerika	Sudamérica	Am. do Sul	남미	南美
+80	Nothing found	Aucun résultat	Nichts gefunden	No se encontró nada	Nada encontrado	찾을 수 없어요	找不到
+81	 mode	 mode	 Modus	 modo	 modo	 편	篇
+82	Being verified	En vérification	Wird geprüft	En verificación	Em verificação	확인 중	確認中
+83	What is GeoGuessr?	Qu'est-ce que GeoGuessr ?	Was ist GeoGuessr?	¿Qué es GeoGuessr?	O que é GeoGuessr?	지오게서란?	什麼是GeoGuessr？
+84	A game where you look only at Street View scenery and guess where in the world you are. You answer by dropping a pin on the small map in the bottom right.	Un jeu où l'on regarde uniquement le paysage de Street View pour deviner où l'on est dans le monde. On répond en plaçant une épingle sur la petite carte en bas à droite.	Ein Spiel, bei dem du nur anhand von Street-View-Bildern errätst, wo auf der Welt du bist. Geantwortet wird mit einer Nadel auf der kleinen Karte unten rechts.	Un juego en el que solo miras el paisaje de Street View y adivinas en qué lugar del mundo estás. Respondes poniendo un pin en el mapa pequeño de abajo a la derecha.	Um jogo em que você vê só a paisagem do Street View e adivinha onde no mundo está. Você responde colocando um pino no mapinha no canto inferior direito.	스트리트 뷰 풍경만 보고 그곳이 세계 어디인지 맞히는 게임입니다. 오른쪽 아래 작은 지도에 핀을 꽂아 답합니다.	只看街景畫面，猜出那裡是世界的哪個地方的遊戲。在右下角的小地圖上放圖釘作答。
+85	How scoring works	Le système de points	So funktionieren die Punkte	Cómo se puntúa	Como funciona a pontuação	점수 구조	計分方式
+86	Up to 5,000 points per round, 5 rounds per game.	Jusqu'à 5 000 points par manche, 5 manches par partie.	Bis zu 5.000 Punkte pro Runde, 5 Runden pro Spiel.	Hasta 5.000 puntos por ronda, 5 rondas por partida.	Até 5.000 pontos por rodada, 5 rodadas por jogo.	1라운드 최고 5,000점, 5라운드가 1게임.	每回合最高5,000分，5回合為一局。
+87	The farther you are from the answer, the faster your score drops (and it jumps up when you're close).	Plus on est loin, plus le score baisse vite (et il grimpe d'un coup quand on est proche).	Je weiter weg, desto schneller sinkt die Punktzahl (nah dran steigt sie stark an).	Cuanto más lejos, más rápido baja la puntuación (y sube de golpe si estás cerca).	Quanto mais longe, mais rápido cai a pontuação (e sobe de vez quando está perto).	정답에서 멀수록 점수가 크게 줄어듭니다(가까울수록 확 올라갑니다).	離正確答案越遠，分數掉得越快（越近則一口氣變高）。
+88	First, the quickest path to improvement is "don't miss the continent."	Pour progresser, le plus important est de « ne pas se tromper de continent ».	Der schnellste Weg nach oben: „Den Kontinent nicht verfehlen“.	Lo primero y más útil: «no fallar el continente».	O caminho mais rápido: "não errar o continente".	우선 "대륙을 틀리지 않는 것"이 가장 빠른 길입니다.	首先，「不要猜錯大洲」是最快的捷徑。
+89	The map in the corner stretches areas near the poles. Distances in the Nordics or Canada are shorter than they look.	La carte du coin étire les zones proches des pôles. Les distances en Scandinavie ou au Canada sont plus courtes qu'il n'y paraît.	Die Karte in der Ecke dehnt polnahe Gebiete stark. Entfernungen in Skandinavien oder Kanada sind kürzer, als sie aussehen.	El mapa de la esquina estira las zonas cercanas a los polos. Las distancias en los países nórdicos o Canadá son más cortas de lo que parecen.	O mapa do canto estica as áreas perto dos polos. As distâncias nos países nórdicos ou no Canadá são menores do que parecem.	오른쪽 아래 지도는 북쪽·남쪽 끝일수록 크게 늘어나 보입니다. 북유럽이나 캐나다의 거리는 보기보다 짧습니다.	右下的地圖越靠近南北兩端就被拉得越大。北歐或加拿大的距離其實比看起來短。
+90	Controls	Commandes	Steuerung	Controles	Controles	조작 방법	操作方式
+91	Controls (PC)	Commandes (PC)	Steuerung (PC)	Controles (PC)	Controles (PC)	조작 방법(PC)	操作方式（電腦）
+92	· Arrow keys: look around	· Flèches : regarder autour	· Pfeiltasten: umsehen	· Flechas: mirar alrededor	· Setas: olhar em volta	· 방향키: 주변 보기	・方向鍵：看周圍
+93	: move forward/back	: avancer/reculer	: vor/zurück	: avanzar/retroceder	: avançar/voltar	: 앞뒤로 이동	：前後移動
+94	: return to start	: revenir au départ	: zurück zum Start	: volver al inicio	: voltar ao início	: 시작 지점으로	：回到起點
+95	: undo one step	: annuler un pas	: einen Schritt zurück	: deshacer un paso	: desfazer um passo	: 한 단계 되돌리기	：回到上一步
+96	: checkpoint	: point de contrôle	: Checkpoint	: punto de control	: checkpoint	: 체크포인트	：檢查點
+97	 twice: face north	 deux fois : orienter au nord	 zweimal: nach Norden drehen	 dos veces: mirar al norte	 duas vezes: virar para o norte	 두 번: 정북 보기	 按兩次：朝正北
+98	: confirm pin	: valider l'épingle	: Nadel bestätigen	: confirmar pin	: confirmar pino	: 핀 확정	：確定圖釘
+99	Reading the screen	Lire l'écran	Den Bildschirm lesen	Cómo leer la pantalla	Como ler a tela	화면 보는 법	畫面說明
+100	Compass at bottom left, round and score at top right, map at bottom right. The white car roof at the bottom of the view is the camera car, and it's also a clue to the country.	Boussole en bas à gauche, manche et score en haut à droite, carte en bas à droite. Le toit blanc en bas de l'image est la voiture de prise de vue : c'est aussi un indice.	Kompass unten links, Runde und Punkte oben rechts, Karte unten rechts. Das weiße Autodach unten im Bild ist das Kamerafahrzeug – auch ein Hinweis auf das Land.	Brújula abajo a la izquierda, ronda y puntos arriba a la derecha, mapa abajo a la derecha. El techo blanco abajo es el coche de grabación, y también es una pista del país.	Bússola no canto inferior esquerdo, rodada e pontos no superior direito, mapa no inferior direito. O teto branco embaixo é o carro de gravação, e também é uma pista do país.	왼쪽 아래 나침반, 오른쪽 위 라운드와 점수, 오른쪽 아래 지도가 있습니다. 화면 아래 보이는 흰 차 지붕은 촬영 차량으로, 이것도 나라를 구별하는 단서입니다.	左下是指南針，右上是回合與分數，右下是地圖。畫面下方的白色車頂是拍攝車，也是辨別國家的線索。
+101	What to look at, in order	Ordre d'observation	Reihenfolge beim Hinsehen	Orden para observar	Ordem para observar	보는 순서	觀察順序
+102	When unsure, go from big clues to small clues in this order.	En cas de doute, passez des gros indices aux petits dans cet ordre.	Wenn du unsicher bist: von großen zu kleinen Hinweisen, in dieser Reihenfolge.	Si dudas, ve de las pistas grandes a las pequeñas en este orden.	Na dúvida, vá das pistas grandes às pequenas nesta ordem.	헷갈리면 큰 단서에서 작은 단서로, 다음 순서대로 봅니다.	猶豫時，從大線索到小線索，依下列順序觀察。
+103	① Sun and shadows	① Soleil et ombres	① Sonne und Schatten	① Sol y sombras	① Sol e sombras	① 태양과 그림자	① 太陽與影子
+104	: northern or southern hemisphere	: hémisphère nord ou sud	: Nord- oder Südhalbkugel	: hemisferio norte o sur	: hemisfério norte ou sul	: 북반구인지 남반구인지	：北半球還是南半球
+105	② Climate and plants	② Climat et végétation	② Klima und Pflanzen	② Clima y plantas	② Clima e plantas	② 기후와 식물	② 氣候與植物
+106	: hot, dry or cold	: chaud, sec ou froid	: heiß, trocken oder kalt	: cálido, seco o frío	: quente, seco ou frio	: 더운지·건조한지·추운지	：炎熱、乾燥或寒冷
+107	③ Roads	③ Routes	③ Straßen	③ Carreteras	③ Estradas	③ 도로	③ 道路
+108	: driving side, line colors, signs, bollards	: sens de circulation, couleur des lignes, panneaux, bornes	: Fahrseite, Linienfarben, Schilder, Leitpfosten	: sentido de circulación, color de líneas, señales, bolardos	: mão de direção, cor das linhas, placas, balizadores	: 통행 방향, 선 색, 표지판, 볼라드	：行駛方向、標線顏色、標誌、路標柱
+109	④ Letters and language	④ Lettres et langue	④ Schrift und Sprache	④ Letras e idioma	④ Letras e idioma	④ 문자와 언어	④ 文字與語言
+110	⑤ Buildings	⑤ Bâtiments	⑤ Gebäude	⑤ Edificios	⑤ Edifícios	⑤ 건물	⑤ 建築
+111	⑥ Place names	⑥ Noms de lieux	⑥ Ortsnamen	⑥ Topónimos	⑥ Nomes de lugares	⑥ 지명	⑥ 地名
+112	 · street names	 · noms de rues	 · Straßennamen	 · nombres de calles	 · nomes de ruas	 · 거리 이름	・街道名稱
+113	Narrow down the region with big things, then decide the country with details. That's the basic idea.	Réduisez la région avec les grands indices, puis choisissez le pays avec les détails. C'est le principe de base.	Mit großen Dingen die Region eingrenzen, mit Details das Land bestimmen – das ist die Grundidee.	Acota la región con lo grande y decide el país con los detalles. Esa es la base.	Restrinja a região com as coisas grandes e decida o país com os detalhes. Essa é a base.	큰 것으로 지역을 좁히고, 작은 것으로 나라를 정하는 것이 기본입니다.	用大線索縮小地區，用細節決定國家，這就是基本。
+114	Sun and plants	Soleil et végétation	Sonne und Pflanzen	Sol y plantas	Sol e plantas	태양과 식물	太陽與植物
+115	Sun, shadows & plants	Soleil, ombres et végétation	Sonne, Schatten & Pflanzen	Sol, sombras y plantas	Sol, sombras e plantas	태양과 그림자·식물	太陽與影子・植物
+116	Sun and shadows	Soleil et ombres	Sonne und Schatten	Sol y sombras	Sol e sombras	태양과 그림자	太陽與影子
+117	The sun is always on the equator side. Shadows point the other way, so if the sun is in the north you're in the southern hemisphere, and if it's in the south you're in the northern hemisphere.	Le soleil est toujours du côté de l'équateur. Les ombres pointent à l'opposé : soleil au nord = hémisphère sud, soleil au sud = hémisphère nord.	Die Sonne steht immer auf der Seite des Äquators. Schatten zeigen in die Gegenrichtung: Sonne im Norden = Südhalbkugel, Sonne im Süden = Nordhalbkugel.	El sol siempre está del lado del ecuador. Las sombras apuntan al lado opuesto: sol al norte = hemisferio sur; sol al sur = hemisferio norte.	O sol fica sempre do lado do equador. As sombras apontam para o outro lado: sol ao norte = hemisfério sul; sol ao sul = hemisfério norte.	태양은 항상 적도 쪽에 보입니다. 그림자는 그 반대로 생기므로, 태양이 북쪽이면 남반구, 남쪽이면 북반구입니다.	太陽總是出現在赤道那一側。影子朝反方向延伸，所以太陽在北方就是南半球，在南方就是北半球。
+118	Climate and plants	Climat et végétation	Klima und Pflanzen	Clima y plantas	Clima e plantas	기후와 식물	氣候與植物
+119	Tropical	Tropical	Tropisch	Tropical	Tropical	열대	熱帶
+120	: palm trees, stilt houses, strong sun → Southeast Asia, South America, central Africa, etc.	: palmiers, maisons sur pilotis, soleil fort → Asie du Sud-Est, Amérique du Sud, Afrique centrale…	: Palmen, Pfahlbauten, starke Sonne → Südostasien, Südamerika, Zentralafrika usw.	: palmeras, casas sobre pilotes, sol fuerte → Sudeste Asiático, Sudamérica, África central, etc.	: palmeiras, casas sobre palafitas, sol forte → Sudeste Asiático, América do Sul, África central etc.	: 야자나무, 고상 가옥, 강한 햇빛 → 동남아시아, 남미, 아프리카 중부 등	：椰子樹、高腳屋、強烈日照 → 東南亞、南美、非洲中部等
+121	Dry	Aride	Trocken	Seco	Seco	건조	乾燥
+122	: rocks, sand, low grass → Middle East, Central Asia, inland Australia, etc.	: roches, sable, herbe basse → Moyen-Orient, Asie centrale, intérieur de l'Australie…	: Felsen, Sand, niedriges Gras → Naher Osten, Zentralasien, australisches Inland usw.	: rocas, arena, hierba baja → Oriente Medio, Asia Central, interior de Australia, etc.	: rochas, areia, grama baixa → Oriente Médio, Ásia Central, interior da Austrália etc.	: 바위나 모래, 낮은 풀 → 중동, 중앙아시아, 호주 내륙 등	：岩石或沙地、低矮草叢 → 中東、中亞、澳洲內陸等
+123	Cold regions	Régions froides	Kalte Regionen	Regiones frías	Regiões frias	추운 지역	寒冷地區
+124	: conifer forests and flat land → Nordics, Russia, Canada, etc.	: forêts de conifères et terrain plat → Scandinavie, Russie, Canada…	: Nadelwälder und flaches Land → Skandinavien, Russland, Kanada usw.	: bosques de coníferas y tierras llanas → países nórdicos, Rusia, Canadá, etc.	: florestas de coníferas e terreno plano → países nórdicos, Rússia, Canadá etc.	: 침엽수림과 평평한 땅 → 북유럽, 러시아, 캐나다 등	：針葉林與平坦土地 → 北歐、俄羅斯、加拿大等
+125	Fields	Champs	Felder	Campos	Campos	밭	田地
+126	: rice paddies mean Asia; big wheat/corn fields mean North America or Europe	: rizières = Asie ; grands champs de blé/maïs = Amérique du Nord ou Europe	: Reisfelder = Asien; große Weizen-/Maisfelder = Nordamerika oder Europa	: arrozales = Asia; grandes campos de trigo o maíz = Norteamérica o Europa	: arrozais = Ásia; grandes campos de trigo/milho = América do Norte ou Europa	: 논은 아시아, 넓은 밀·옥수수밭은 북미나 유럽	：稻田是亞洲，大片麥田或玉米田是北美或歐洲
+127	Soil color	Couleur du sol	Bodenfarbe	Color del suelo	Cor do solo	흙 색	土壤顏色
+128	: red soil is seen in places like inland Brazil	: la terre rouge se voit par exemple à l'intérieur du Brésil	: roter Boden z. B. im Inland Brasiliens	: la tierra roja se ve, por ejemplo, en el interior de Brasil	: solo vermelho aparece, por exemplo, no interior do Brasil	: 붉은 흙은 브라질 내륙 등에서 볼 수 있습니다	：紅土可在巴西內陸等地看到
+129	Look at the road	Observer la route	Auf die Straße schauen	Mirar la carretera	Olhar a estrada	도로 보기	觀察道路
+130	Driving side	Sens de circulation	Fahrseite	Sentido de circulación	Mão de direção	통행 방향	行駛方向
+131	Left-hand traffic is in the minority. Japan, Thailand, Indonesia, Malaysia, Australia, the UK, South Africa, India and others drive on the left.	La circulation à gauche est minoritaire : Japon, Thaïlande, Indonésie, Malaisie, Australie, Royaume-Uni, Afrique du Sud, Inde, etc.	Linksverkehr ist die Ausnahme: Japan, Thailand, Indonesien, Malaysia, Australien, Großbritannien, Südafrika, Indien u. a. fahren links.	La circulación por la izquierda es minoritaria: Japón, Tailandia, Indonesia, Malasia, Australia, Reino Unido, Sudáfrica, India, etc.	A mão inglesa é minoria: Japão, Tailândia, Indonésia, Malásia, Austrália, Reino Unido, África do Sul, Índia etc.	좌측통행 국가는 소수입니다. 일본, 태국, 인도네시아, 말레이시아, 호주, 영국, 남아프리카, 인도 등이 좌측통행입니다.	靠左行駛的國家是少數。日本、泰國、印尼、馬來西亞、澳洲、英國、南非、印度等靠左行駛。
+132	Stop signs	Panneaux stop	Stoppschilder	Señales de stop	Placas de pare	정지 표지판	停車標誌
+133	Most countries use a red octagon, with a different word depending on the country. Only Japan uses a red inverted triangle saying 「止まれ」.	Presque tous les pays utilisent un octogone rouge, avec un mot différent selon le pays. Seul le Japon utilise un triangle rouge inversé marqué 「止まれ」.	Fast alle Länder nutzen ein rotes Achteck mit einem landestypischen Wort. Nur Japan hat ein rotes, auf der Spitze stehendes Dreieck mit 「止まれ」.	Casi todos los países usan un octógono rojo, con una palabra distinta según el país. Solo Japón usa un triángulo rojo invertido con 「止まれ」.	Quase todos os países usam um octógono vermelho, com uma palavra diferente conforme o país. Só o Japão usa um triângulo vermelho invertido com 「止まれ」.	대부분 나라는 빨간 팔각형이고, 쓰인 말이 나라마다 다릅니다. 일본만 빨간 역삼각형에 「止まれ」입니다.	大多數國家是紅色八角形，上面的文字因國家而異。只有日本是紅色倒三角形寫著「止まれ」。
+134	Road lines	Lignes de la route	Fahrbahnmarkierungen	Líneas de la carretera	Linhas da estrada	도로의 선	道路標線
+135	Center lines are mostly yellow in the Americas and white in Europe. Yellow edge lines are seen in southern Africa and the Middle East.	Les lignes centrales sont surtout jaunes dans les Amériques et blanches en Europe. Les lignes de rive jaunes se voient en Afrique australe et au Moyen-Orient.	Mittellinien sind in Amerika meist gelb, in Europa weiß. Gelbe Randlinien sieht man im südlichen Afrika und im Nahen Osten.	Las líneas centrales suelen ser amarillas en América y blancas en Europa. Las líneas de borde amarillas se ven en el sur de África y Oriente Medio.	As linhas centrais costumam ser amarelas nas Américas e brancas na Europa. Linhas de borda amarelas aparecem no sul da África e no Oriente Médio.	중앙선은 아메리카 대륙에서는 노란색, 유럽에서는 흰색이 많습니다. 갓길의 노란 선은 남부 아프리카나 중동에서 볼 수 있습니다.	中線在美洲多為黃色，歐洲多為白色。路肩的黃線可在南部非洲與中東看到。
+136	Bollards	Bornes	Leitpfosten	Bolardos	Balizadores	볼라드	路標柱
+137	Roadside white posts (bollards) differ in shape and color by country and rarely overlap with others, so they're strong clues.	Les poteaux blancs au bord de la route (bornes) varient en forme et couleur selon le pays et se ressemblent rarement : c'est un indice fort.	Die weißen Pfosten am Straßenrand (Leitpfosten) unterscheiden sich je nach Land in Form und Farbe und ähneln sich selten – ein starker Hinweis.	Los postes blancos al borde de la carretera (bolardos) cambian de forma y color según el país y casi no se repiten: son pistas fuertes.	Os postes brancos à beira da estrada (balizadores) mudam de forma e cor conforme o país e quase não se repetem: são pistas fortes.	도로 옆 흰 말뚝(볼라드)은 나라마다 모양과 색이 달라 다른 나라와 겹치는 일이 적은 강력한 단서입니다.	路邊的白色柱子（路標柱）每個國家形狀和顏色都不同，很少和其他國家重複，是很強的線索。
+138	Narrow down by script	Réduire grâce à l'écriture	Mit der Schrift eingrenzen	Acotar por la escritura	Restringir pela escrita	문자로 지역 좁히기	用文字縮小範圍
+139	Latin script	Alphabet latin	Lateinische Schrift	Alfabeto latino	Alfabeto latino	라틴 문자	拉丁字母
+140	: accents tell you the country (e.g., ő/ű = Hungary, ã/ç = Portugal or Brazil)	: les accents indiquent le pays (ex. : ő/ű = Hongrie, ã/ç = Portugal ou Brésil)	: Akzente verraten das Land (z. B. ő/ű = Ungarn, ã/ç = Portugal oder Brasilien)	: los acentos indican el país (p. ej., ő/ű = Hungría, ã/ç = Portugal o Brasil)	: os acentos indicam o país (ex.: ő/ű = Hungria, ã/ç = Portugal ou Brasil)	: 악센트 기호로 나라를 알 수 있습니다(예: ő·ű면 헝가리, ã·ç면 포르투갈이나 브라질)	：從重音符號可判斷國家（例：ő・ű是匈牙利，ã・ç是葡萄牙或巴西）
+141	Cyrillic	Cyrillique	Kyrillisch	Cirílico	Cirílico	키릴 문자	西里爾字母
+142	: Russia, Ukraine, Bulgaria, Central Asia, etc.	: Russie, Ukraine, Bulgarie, Asie centrale…	: Russland, Ukraine, Bulgarien, Zentralasien usw.	: Rusia, Ucrania, Bulgaria, Asia Central, etc.	: Rússia, Ucrânia, Bulgária, Ásia Central etc.	: 러시아, 우크라이나, 불가리아, 중앙아시아 등	：俄羅斯、烏克蘭、保加利亞、中亞等
+143	Greek	Grec	Griechisch	Griego	Grego	그리스 문자	希臘字母
+144	: Greece, Cyprus	: Grèce, Chypre	: Griechenland, Zypern	: Grecia, Chipre	: Grécia, Chipre	: 그리스, 키프로스	：希臘、賽普勒斯
+145	Arabic	Arabe	Arabisch	Árabe	Árabe	아랍 문자	阿拉伯字母
+146	 (right to left): Middle East, North Africa	 (de droite à gauche) : Moyen-Orient, Afrique du Nord	 (von rechts nach links): Naher Osten, Nordafrika	 (de derecha a izquierda): Oriente Medio, norte de África	 (da direita para a esquerda): Oriente Médio, Norte da África	 (오른쪽에서 왼쪽): 중동, 북아프리카	（由右到左）：中東、北非
+147	Devanagari	Devanagari	Devanagari	Devanagari	Devanágari	데바나가리	天城文
+148	 (a line runs across the top): northern India, Nepal	 (une barre relie le haut des lettres) : nord de l'Inde, Népal	 (durchgehender Strich oben): Nordindien, Nepal	 (una línea une la parte superior): norte de la India, Nepal	 (uma linha une o topo): norte da Índia, Nepal	 (위에 가로선이 이어짐): 인도 북부, 네팔	（上方有連在一起的橫線）：印度北部、尼泊爾
+149	Thai, Hangul, Kanji & Kana	Thaï, hangeul, kanji et kana	Thai, Hangul, Kanji & Kana	Tailandés, hangul, kanji y kana	Tailandês, hangul, kanji e kana	태국 문자·한글·한자와 가나	泰文・韓文・漢字與假名
+150	: Thailand, South Korea, Japan	: Thaïlande, Corée du Sud, Japon	: Thailand, Südkorea, Japan	: Tailandia, Corea del Sur, Japón	: Tailândia, Coreia do Sul, Japão	: 태국, 한국, 일본	：泰國、韓國、日本
+151	You can practice common scripts in this site's "Scripts" mode.	Vous pouvez vous entraîner aux écritures courantes dans le mode « Écritures » de ce site.	Im Modus „Schriften“ auf dieser Seite kannst du häufige Schriften üben.	Puedes practicar las escrituras comunes en el modo «Escrituras» de este sitio.	Você pode praticar as escritas comuns no modo "Escritas" deste site.	이 사이트의 "문자 편"에서 자주 나오는 문자를 모아 연습할 수 있습니다.	可以在本站的「文字篇」集中練習常見文字。
+152	Practicing on this site	S'entraîner sur ce site	Üben auf dieser Seite	Practicar en este sitio	Praticar neste site	이 사이트에서 연습하기	在本站練習
+153	How to practice on this site	Comment s'entraîner sur ce site	So übst du auf dieser Seite	Cómo practicar en este sitio	Como praticar neste site	이 사이트에서 연습하는 방법	在本站練習的方法
+154	Start with Flags	Commencez par les drapeaux	Starte mit Flaggen	Empieza por Banderas	Comece pelas Bandeiras	먼저 국기 편	先從國旗篇開始
+155	: learn country names and locations	: apprendre les noms et l'emplacement des pays	: Ländernamen und Lage lernen	: aprende nombres y ubicaciones de países	: aprenda nomes e localização dos países	: 나라 이름과 위치를 익히기	：記住國名與位置
+156	Then Scripts	Puis les écritures	Dann Schriften	Luego Escrituras	Depois Escritas	다음은 문자 편	接著是文字篇
+157	: narrow down regions from the letters on signs	: réduire la région grâce aux lettres des panneaux	: Regionen anhand der Schrift auf Schildern eingrenzen	: acotar regiones por las letras de los carteles	: restringir regiões pelas letras das placas	: 간판 문자로 지역을 좁힐 수 있게 하기	：能用招牌文字縮小地區
+158	: decide the country from license plates	: trouver le pays grâce aux plaques	: das Land am Kennzeichen erkennen	: decidir el país por las matrículas	: decidir o país pelas placas	: 자동차 번호판으로 나라 정하기	：用車牌決定國家
+159	Review weak ones only	Réviser uniquement les difficiles	Nur Schwache wiederholen	Repasar solo los difíciles	Revisar só os difíceis	약한 것만 복습	只複習不熟的
+160	: retry only the countries you got wrong	: rejouer seulement les pays ratés	: nur die falsch beantworteten Länder nochmal	: repetir solo los países fallados	: repetir só os países errados	: 틀린 나라만 다시 한 번	：只重做答錯的國家
+161	: a little every day, with a global ranking too	: un peu chaque jour, avec un classement général	: jeden Tag ein bisschen, mit Rangliste	: un poco cada día, con ranking general	: um pouco por dia, com ranking geral	: 매일 조금씩. 전국 랭킹도 있습니다	：每天一點點，也有全國排行榜
+162	Guide	Fiches	Länderinfos	Fichas	Fichas	자료	資料
+163	: see each country's features in one place	: voir les caractéristiques de chaque pays	: die Merkmale jedes Landes auf einen Blick	: ver las características de cada país	: ver as características de cada país	: 나라별 특징을 한눈에 볼 수 있습니다	：可一次瀏覽各國特徵
+164	After playing a round in GeoGuessr, read that country's guide. Repeating this is the fastest way to improve.	Après une manche sur GeoGuessr, lisez la fiche du pays. Répéter cela est le moyen le plus rapide de progresser.	Nach einer Runde in GeoGuessr die Infos zu dem Land lesen. Das zu wiederholen ist der schnellste Weg nach oben.	Tras jugar una ronda en GeoGuessr, lee la ficha de ese país. Repetirlo es la forma más rápida de mejorar.	Depois de jogar uma rodada no GeoGuessr, leia a ficha daquele país. Repetir isso é o caminho mais rápido para melhorar.	본가에서 1라운드 플레이했다면 그 나라의 자료를 읽기. 이것을 반복하는 것이 실력 향상의 지름길입니다.	在正版玩完一回合後，閱讀該國的資料。反覆這麼做就是進步的捷徑。
+165	Practice in Single →	S'entraîner en solo →	Im Einzelmodus üben →	Practicar en individual →	Praticar no modo solo →	싱글로 연습하기 →	用單人模式練習 →
+166	Next →	Suivant →	Weiter →	Siguiente →	Próximo →	다음 →	下一頁 →
+167	Best {0} / {1}	Record {0} / {1}	Bestwert {0} / {1}	Récord {0} / {1}	Recorde {0} / {1}	최고 {0} / {1}	最佳 {0} / {1}
+168	{0} Q	{0} Q	{0} F	{0} P	{0} P	{0}문제	{0}題
+169	Guess which region of {0} from the clues	Devinez la région de {0} grâce aux indices	Errate anhand der Hinweise die Region von {0}	Adivina la región de {0} con las pistas	Adivinhe a região de {0} pelas pistas	단서로 {0}의 어느 지방인지 맞히기	從線索猜出是{0}的哪個地區
+170	Review missed questions ({0} Q)	Réviser les questions ratées ({0})	Falsche Fragen wiederholen ({0})	Repasar preguntas falladas ({0})	Revisar perguntas erradas ({0})	틀린 문제 복습({0}문제)	複習答錯的題目（{0}題）
+171	Nothing found.	Aucun résultat.	Nichts gefunden.	No se encontró nada.	Nada encontrado.	찾을 수 없어요.	找不到。
+172	All	Tout	Alle	Todo	Tudo	전부	全部
+173	N. & C. America	Am. du N. et centrale	Nord- & Mittelamerika	Norte y Centroamérica	Am. do Norte e Central	북중미	北中美
+174	 and GUESS	 puis GUESS	 und GUESS	 y GUESS	 e GUESS	 하고 GUESS	 後按 GUESS
+175	{0} pts	{0} pts	{0} Pkt.	{0} pts	{0} pts	{0}점	{0}分
+176	Pick a region and GUESS	Choisissez une région puis GUESS	Region wählen und GUESS	Elige una región y GUESS	Escolha uma região e GUESS	지방을 고르고 GUESS	選擇地區後按 GUESS
+177	○ Correct!	○ Correct !	○ Richtig!	○ ¡Correcto!	○ Correto!	○ 정답!	○ 答對了！
+178	△ Close! Neighboring region +0.5	△ Presque ! Région voisine +0,5	△ Knapp! Nachbarregion +0,5	△ ¡Casi! Región vecina +0,5	△ Quase! Região vizinha +0,5	△ 아깝다! 이웃 지방 +0.5점	△ 差一點！相鄰地區 +0.5分
+179	× Too bad	× Dommage	× Schade	× Lástima	× Que pena	× 아쉬워요	× 可惜
+180	🧠 Memory tip: {0}	🧠 Astuce : {0}	🧠 Merkhilfe: {0}	🧠 Truco: {0}	🧠 Dica para lembrar: {0}	🧠 외우는 법: {0}	🧠 記憶法：{0}
+181	Answer: {0}	Réponse : {0}	Lösung: {0}	Respuesta: {0}	Resposta: {0}	정답: {0}	正確答案：{0}
+182	Result: {0} / {1}	Résultat : {0} / {1}	Ergebnis: {0} / {1}	Resultado: {0} / {1}	Resultado: {0} / {1}	결과: {0} / {1}	結果：{0} / {1}
+183	Well done! Play again for different questions.	Bravo ! Rejouez pour avoir d'autres questions.	Gut gemacht! Spiel nochmal für andere Fragen.	¡Buen trabajo! Juega otra vez para otras preguntas.	Muito bem! Jogue de novo para outras perguntas.	수고했어요! 다시 하면 다른 문제가 나옵니다.	辛苦了！再玩一次會出不同的題目。
+184	Couldn't load. Check your connection and press again	Chargement impossible. Vérifiez la connexion et réessayez	Laden fehlgeschlagen. Verbindung prüfen und erneut drücken	No se pudo cargar. Revisa la conexión y vuelve a pulsar	Não foi possível carregar. Verifique a conexão e toque de novo	불러오지 못했어요. 통신을 확인하고 다시 눌러 주세요	無法載入。請確認網路後再按一次
+185	Battle	Bataille	Kampf	Batalla	Batalha	배틀	對戰
+186	Answer fast to damage everyone else. Last one standing wins (up to 4)	Répondez vite pour infliger des dégâts aux autres. Le dernier debout gagne (jusqu'à 4)	Schnell richtig antworten schadet allen anderen. Wer übrig bleibt, gewinnt (bis 4)	Responde rápido para dañar a los demás. Gana el último en pie (hasta 4)	Responda rápido para causar dano aos outros. Vence o último de pé (até 4)	빨리 정답을 맞히면 다른 모두에게 대미지. 마지막까지 남은 사람이 승리(4명까지)	越快答對，其他人全都受傷害。留到最後的人獲勝（最多4人）
+187	Race	Course	Rennen	Carrera	Corrida	레이스	競速
+188	Solve the same 10 questions at your own pace; ranked by finish order (up to 10)	Résolvez les 10 mêmes questions à votre rythme ; classement par ordre d'arrivée (jusqu'à 10)	Dieselben 10 Fragen im eigenen Tempo; Rang nach Zielreihenfolge (bis 10)	Resuelve las mismas 10 preguntas a tu ritmo; gana quien llegue antes (hasta 10)	Resolva as mesmas 10 perguntas no seu ritmo; vence quem chegar primeiro (até 10)	같은 10문제를 각자 속도로 풀어 먼저 골인한 순(10명까지)	用自己的步調解同樣的10題，依完成順序排名（最多10人）
+189	Battle Royale	Battle royale	Battle Royale	Battle royale	Battle royale	배틀로얄	大逃殺
+190	Seconds you take to answer become damage to yourself. It gets harder and harder (up to 10)	Le temps mis à répondre devient des dégâts pour vous. De plus en plus dur (jusqu'à 10)	Deine Antwortzeit in Sekunden wird zu Schaden an dir. Es wird immer härter (bis 10)	Los segundos que tardas son daño para ti. Cada vez más difícil (hasta 10)	Os segundos que você leva viram dano para você. Fica cada vez mais difícil (até 10)	답할 때까지의 초가 나에게 대미지. 점점 힘들어진다(10명까지)	作答花的秒數就是自己受到的傷害，會越來越難（最多10人）
+191	Teams	Équipes	Teams	Equipos	Equipes	팀	團隊
+192	2v2 or 1v3. Teams share HP (up to 4)	2c2 ou 1c3. Les équipes partagent les PV (jusqu'à 4)	2 gegen 2 oder 1 gegen 3. Teams teilen sich die LP (bis 4)	2c2 o 1c3. Los equipos comparten vida (hasta 4)	2x2 ou 1x3. As equipes dividem a vida (até 4)	2대2나 1대3. 팀이 체력을 나눠 가진다(4명까지)	2對2或1對3。團隊共享體力（最多4人）
+193	Red team	Équipe rouge	Team Rot	Equipo rojo	Equipe vermelha	레드 팀	紅隊
+194	Blue team	Équipe bleue	Team Blau	Equipo azul	Equipe azul	블루 팀	藍隊
+195	You	Vous	Du	Tú	Você	나	你
+196	CPU · Easy	CPU · Facile	CPU · Leicht	CPU · Fácil	CPU · Fácil	CPU·쉬움	CPU・簡單
+197	Trainee Computer	Ordinateur apprenti	Lehrlings-Computer	Ordenador aprendiz	Computador aprendiz	견습 컴퓨터	見習電腦
+198	CPU · Normal	CPU · Normal	CPU · Normal	CPU · Normal	CPU · Normal	CPU·보통	CPU・普通
+199	Map-Loving Computer	Ordinateur fan de cartes	Kartenliebhaber-Computer	Ordenador amante de mapas	Computador fã de mapas	지도 좋아하는 컴퓨터	愛地圖的電腦
+200	CPU · Hard	CPU · Difficile	CPU · Schwer	CPU · Difícil	CPU · Difícil	CPU·강함	CPU・困難
+201	Serious Computer	Ordinateur sérieux	Ernsthafter Computer	Ordenador en serio	Computador sério	진심인 컴퓨터	認真的電腦
+202	Flags	Drapeaux	Flaggen	Banderas	Bandeiras	국기	國旗
+203	Regions & Capitals	Régions et capitales	Regionen & Hauptstädte	Regiones y capitales	Regiões e capitais	지역·수도	地區・首都
+204	Scripts	Écritures	Schriften	Escrituras	Escritas	문자	文字
+205	Plates	Plaques	Kennzeichen	Matrículas	Placas	번호판	車牌
+206	Domains	Domaines	Domains	Dominios	Domínios	도메인	網域
+207	Phone numbers	Numéros de téléphone	Telefonnummern	Números de teléfono	Números de telefone	전화번호	電話號碼
+208	Mix	Mélange	Mix	Mezcla	Mistura	믹스	混合
+209	Japan (8 regions)	Japon (8 régions)	Japan (8 Regionen)	Japón (8 regiones)	Japão (8 regiões)	일본(8지방)	日本（8地方）
+210	Which region of Japan?	Quelle région du Japon ?	Welche Region Japans?	¿Qué región de Japón?	Qual região do Japão?	일본의 어느 지방?	日本的哪個地方？
+211	Which region of {0}?	Quelle région de {0} ?	Welche Region von {0}?	¿Qué región de {0}?	Qual região de {0}?	{0}의 어느 지방?	{0}的哪個地方？

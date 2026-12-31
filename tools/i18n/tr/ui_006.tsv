@@ -1,0 +1,200 @@
+1400	Black diagonal	Diagonale noire	Schwarze Diagonale	Diagonal negra	Diagonal preta	검은 사선	黑斜線
+1401	Yellow post	Poteau jaune	Gelber Pfosten	Poste amarillo	Poste amarelo	노란 기둥	黃柱
+1402	Blue top	Sommet bleu	Blaue Kappe	Cabeza azul	Topo azul	파란 머리	藍頭
+1403	Striped stone	Pierre rayée	Gestreifter Stein	Piedra rayada	Pedra listrada	줄무늬 돌	條紋石
+1404	Chevron	Chevron	Winkelpfeil	Chevrón	Chevron	화살 깃	箭羽
+1405	Green circle	Rond vert	Grüner Kreis	Círculo verde	Círculo verde	초록 원	綠圓
+1406	Same bollard	Même borne	Gleicher Leitpfosten	Mismo bolardo	Mesmo balizador	같은 볼라드	相同路標柱
+1407	Neighbor chain	Chaîne de voisins	Nachbarkette	Cadena de vecinos	Cadeia de vizinhos	이웃 나라 연결	鄰國相連
+1408	Basic win	Main de base	Grundsieg	Mano básica	Mão básica	기본 화료	基本胡牌
+1409	All bollards	Que des bornes	Nur Leitpfosten	Todo bolardos	Só balizadores	볼라드 일색	全路標柱
+1410	Red flags	Drapeaux rouges	Rote Flaggen	Banderas rojas	Bandeiras vermelhas	빨간 국기	紅色國旗
+1411	Blue flags	Drapeaux bleus	Blaue Flaggen	Banderas azules	Bandeiras azuis	파란 국기	藍色國旗
+1412	Green flags	Drapeaux verts	Grüne Flaggen	Banderas verdes	Bandeiras verdes	초록 국기	綠色國旗
+1413	Yellow flags	Drapeaux jaunes	Gelbe Flaggen	Banderas amarillas	Bandeiras amarelas	노란 국기	黃色國旗
+1414	All Northern Hemisphere	Tout hémisphère nord	Nur Nordhalbkugel	Todo hemisferio norte	Só hemisfério norte	북반구 일색	全北半球
+1415	All Southern Hemisphere	Tout hémisphère sud	Nur Südhalbkugel	Todo hemisferio sur	Só hemisfério sul	남반구 일색	全南半球
+1416	Microstate set	Avec micro-États	Mit Zwergstaaten	Con microestados	Com microestados	미니 국가 포함	含迷你國家
+1417	★ Star flags	★ Drapeaux étoilés	★ Sternflaggen	★ Banderas con estrellas	★ Bandeiras com estrelas	★ 별 국기	★ 星星國旗
+1418	✚ Cross flags	✚ Drapeaux à croix	✚ Kreuzflaggen	✚ Banderas con cruz	✚ Bandeiras com cruz	✚ 십자 국기	✚ 十字國旗
+1419	☾ Moon flags	☾ Drapeaux à lune	☾ Mondflaggen	☾ Banderas con luna	☾ Bandeiras com lua	☾ 달 국기	☾ 月亮國旗
+1420	One Continent	Un seul continent	Ein Kontinent	Un solo continente	Um só continente	대륙 한 색	大陸一色
+1421	All island nations	Que des îles	Nur Inselstaaten	Todo islas	Só ilhas	섬나라 일색	全島國
+1422	All left-driving	Que de la conduite à gauche	Nur Linksverkehr	Todo por la izquierda	Só mão inglesa	좌측 통행 일색	全靠左行駛
+1423	All neighbors	Que des voisins	Nur Nachbarn	Todo vecinos	Só vizinhos	이웃 나라 일색	全鄰國
+1424	Giant nations	Pays géants	Riesenstaaten	Países gigantes	Países gigantes	거대 국가	巨大國家
+1425	Equator line	Ligne de l'équateur	Äquatorlinie	Línea del ecuador	Linha do equador	적도 라인	赤道線
+1426	Neighbor/bollard sets ×{0}	Groupes voisins/bornes ×{0}	Nachbar-/Leitpfostensätze ×{0}	Grupos de vecinos/bolardos ×{0}	Grupos de vizinhos/balizadores ×{0}	이웃 나라·볼라드 조 ×{0}	鄰國・路標柱組 ×{0}
+1427	Riichi	Riichi	Riichi	Riichi	Riichi	리치	立直
+1428	 sets	 groupes	 Sätze	 grupos	 grupos	조	組
+1429	One Continent ({0})	Un seul continent ({0})	Ein Kontinent ({0})	Un solo continente ({0})	Um só continente ({0})	대륙 한 색({0})	大陸一色（{0}）
+1430	 tiles	 tuiles	 Steine	 fichas	 peças	장	張
+1431	Bollard tiles (4 of each). 3 identical = a set, 2 identical = a pair. You can pon.	Tuiles bornes (4 de chaque). 3 identiques = un groupe, 2 identiques = une paire. Pon possible.	Leitpfosten-Steine (je 4). 3 gleiche = ein Satz, 2 gleiche = ein Paar. Pon möglich.	Fichas de bolardo (4 de cada). 3 iguales = un grupo, 2 iguales = una pareja. Se puede hacer pon.	Peças de balizador (4 de cada). 3 iguais = um grupo, 2 iguais = um par. Dá para fazer pon.	볼라드 패(같은 것이 4장). 같은 3장으로 1조, 같은 2장으로 2장 조. 퐁 가능.	路標柱牌（相同的有4張）。相同3張為1組，相同2張為對子。可以碰。
+1432	Red	Rouge	Rot	Rojo	Vermelho	빨강	紅
+1433	Blue	Bleu	Blau	Azul	Azul	파랑	藍
+1434	Green	Vert	Grün	Verde	Verde	초록	綠
+1435	Yellow	Jaune	Gelb	Amarillo	Amarelo	노랑	黃
+1436	White	Blanc	Weiß	Blanco	Branco	하양	白
+1437	Black	Noir	Schwarz	Negro	Preto	검정	黑
+1438	Orange	Orange	Orange	Naranja	Laranja	주황	橘
+1439	Flag colors	Couleurs du drapeau	Flaggenfarben	Colores de la bandera	Cores da bandeira	국기 색	國旗顏色
+1440	Script of that country	Écriture du pays	Schrift des Landes	Escritura del país	Escrita do país	그 나라의 문자	該國文字
+1441	Coastal	Côtier	Küstenland	Costero	Litorâneo	해안	沿海
+1442	Normal size	Taille normale	Normale Größe	Tamaño normal	Tamanho normal	보통 크기	普通大小
+1443	Land neighbor	Voisin terrestre	Landnachbar	Vecino terrestre	Vizinho terrestre	육지로 이웃	陸地相鄰
+1444	Major trait	Grand attribut	Hauptmerkmal	Atributo mayor	Atributo maior	대속성	大屬性
+1445	1 match makes a set of 3	1 en commun = groupe de 3	1 gleiches = 3er-Satz	1 en común = grupo de 3	1 em comum = grupo de 3	1개 같으면 3장 조	1個相同即成3張組
+1446	Minor trait	Petit attribut	Nebenmerkmal	Atributo menor	Atributo menor	소속성	小屬性
+1447	2 or more matches make a set of 3	2 en commun ou plus = groupe de 3	2 oder mehr gleiche = 3er-Satz	2 o más en común = grupo de 3	2 ou mais em comum = grupo de 3	2개 이상 같으면 3장 조	2個以上相同即成3張組
+1448	Easy	Facile	Leicht	Fácil	Fácil	쉬움	易
+1449	OK if the shape is complete	OK si la forme est complète	OK, wenn die Form stimmt	Vale si la forma está completa	Vale se a forma estiver completa	모양만 갖추면 OK	湊齊形狀即可
+1450	Red / blue / green / yellow flags	Drapeaux rouges / bleus / verts / jaunes	Rote / blaue / grüne / gelbe Flaggen	Banderas rojas / azules / verdes / amarillas	Bandeiras vermelhas / azuis / verdes / amarelas	빨간·파란·초록·노란 국기	紅・藍・綠・黃色國旗
+1451	Every flag contains that color	Chaque drapeau contient cette couleur	Jede Flagge enthält diese Farbe	Todas las banderas tienen ese color	Todas as bandeiras têm essa cor	모든 국기에 그 색이 들어 있다	所有國旗都含有該顏色
+1452	All Northern Hemisphere countries	Tous des pays de l'hémisphère nord	Alle Länder auf der Nordhalbkugel	Todos países del hemisferio norte	Todos países do hemisfério norte	전부 북반구 나라	全部是北半球國家
+1453	All Southern Hemisphere countries	Tous des pays de l'hémisphère sud	Alle Länder auf der Südhalbkugel	Todos países del hemisferio sur	Todos países do hemisfério sul	전부 남반구 나라	全部是南半球國家
+1454	There's a set of 3 microstates only	Il y a un groupe de 3 micro-États	Es gibt einen 3er-Satz nur aus Zwergstaaten	Hay un grupo de 3 solo de microestados	Há um grupo de 3 só de microestados	미니 국가만으로 된 3장 조가 있다	有只由迷你國家組成的3張組
+1455	Neighbor/bollard sets	Groupes voisins/bornes	Nachbar-/Leitpfostensätze	Grupos de vecinos/bolardos	Grupos de vizinhos/balizadores	이웃 나라·볼라드 조	鄰國・路標柱組
+1456	per set	par groupe	pro Satz	por grupo	por grupo	1조마다	每1組
+1457	Declare when 1 tile away	Annoncer à 1 tuile du but	Ansagen, wenn 1 Stein fehlt	Declarar cuando falta 1 ficha	Declarar quando falta 1 peça	1장 남았을 때 선언	差1張時宣告
+1458	★ Star / ✚ Cross / Tricolor / ☾ Moon flags	★ Étoile / ✚ Croix / Tricolore / ☾ Lune	★ Stern / ✚ Kreuz / Trikolore / ☾ Mond	★ Estrella / ✚ Cruz / Tricolor / ☾ Luna	★ Estrela / ✚ Cruz / Tricolor / ☾ Lua	★별·✚십자·삼색기·☾달 국기	★星星・✚十字・三色旗・☾月亮國旗
+1459	Every flag has that pattern	Chaque drapeau a ce motif	Jede Flagge hat dieses Muster	Todas las banderas tienen ese diseño	Todas as bandeiras têm esse padrão	모든 국기에 그 무늬	所有國旗都有該圖案
+1460	All on the same continent	Tous du même continent	Alle auf demselben Kontinent	Todos del mismo continente	Todos do mesmo continente	전부 같은 대륙	全部在同一大洲
+1461	All island nations / all left-driving	Que des îles / que de la conduite à gauche	Nur Inselstaaten / nur Linksverkehr	Todo islas / todo por la izquierda	Só ilhas / só mão inglesa	섬나라 일색·좌측 통행 일색	全島國・全靠左行駛
+1462	All the same	Tous identiques	Alle gleich	Todos iguales	Todos iguais	전부 같다	全部相同
+1463	Every set of 3 is a neighbor chain	Chaque groupe de 3 est une chaîne de voisins	Jeder 3er-Satz ist eine Nachbarkette	Cada grupo de 3 es una cadena de vecinos	Cada grupo de 3 é uma cadeia de vizinhos	3장 조가 전부 이웃 나라 연결	3張組全部是鄰國相連
+1464	Hard	Difficile	Schwer	Difícil	Difícil	어려움	難
+1465	2 or more sets of 3 giant nations only	Au moins 2 groupes de 3 pays géants	Mindestens 2 3er-Sätze nur aus Riesenstaaten	2 o más grupos de 3 solo de países gigantes	2 ou mais grupos de 3 só de países gigantes	거대국만으로 된 3장 조가 2개 이상	只由巨大國家組成的3張組有2組以上
+1466	A set of equatorial countries + a north-only set + a south-only set	Un groupe équatorial + un groupe nord + un groupe sud	Ein Äquator-Satz + ein Nur-Nord-Satz + ein Nur-Süd-Satz	Un grupo ecuatorial + uno solo norte + uno solo sur	Um grupo equatorial + um só norte + um só sul	적도 나라의 3장 조 + 북쪽만의 조 + 남쪽만의 조	赤道國家3張組＋只有北的組＋只有南的組
+1467	Yakuman	Yakuman	Yakuman	Yakuman	Yakuman	역만	役滿
+1468	Countries from 6 continents + 4 different bollards + one tile repeated	Pays de 6 continents + 4 bornes différentes + une tuile en double	Länder von 6 Kontinenten + 4 verschiedene Leitpfosten + ein doppelter Stein	Países de 6 continentes + 4 bolardos distintos + una ficha repetida	Países de 6 continentes + 4 balizadores diferentes + uma peça repetida	6대륙의 나라 + 다른 볼라드 4종류 + 어느 1장이 겹침	6大洲的國家＋不同路標柱4種＋任1張重複
+1469	All bollards	Que des bornes	Nur Leitpfosten	Todo bolardos	Só balizadores	전부 볼라드	全部路標柱
+1470	Traits that make sets of 3	Attributs qui forment des groupes de 3	Merkmale für 3er-Sätze	Atributos que forman grupos de 3	Atributos que formam grupos de 3	3장 조가 되는 속성	能組成3張組的屬性
+1471	Rare traits. 	Attributs rares. 	Seltene Merkmale. 	Atributos raros. 	Atributos raros. 	드문 속성. 	少見的屬性。
+1472	One	Un seul	Ein	Uno	Um	1개	1個
+1473	 in common makes a set of 3	 en commun = groupe de 3	 gleiches ergibt einen 3er-Satz	 en común forma un grupo de 3	 em comum forma um grupo de 3	 같으면 3장 조	相同即成3張組
+1474	e.g. Turkey, Tunisia, Pakistan → share "Moon flag" → ○	ex. Turquie, Tunisie, Pakistan → « drapeau à lune » en commun → ○	z. B. Türkei, Tunesien, Pakistan → gemeinsame „Mondflagge“ → ○	p. ej. Turquía, Túnez, Pakistán → comparten «bandera con luna» → ○	ex.: Turquia, Tunísia, Paquistão → têm "bandeira com lua" → ○	예: 터키·튀니지·파키스탄 → 「달 국기」가 같다 → ○	例：土耳其・突尼西亞・巴基斯坦 →「月亮國旗」相同 → ○
+1475	Common traits. 	Attributs courants. 	Häufige Merkmale. 	Atributos comunes. 	Atributos comuns. 	흔한 속성. 	常見的屬性。
+1476	Two or more	Deux ou plus	Zwei oder mehr	Dos o más	Dois ou mais	2개 이상	2個以上
+1477	Continent	Continent	Kontinent	Continente	Continente	대륙	大洲
+1478	Flag pattern	Motif du drapeau	Flaggenmuster	Diseño de la bandera	Padrão da bandeira	국기 무늬	國旗圖案
+1479	Terrain & location	Relief et situation	Gelände & Lage	Terreno y ubicación	Terreno e localização	지형·장소	地形・位置
+1480	Driving & script	Conduite et écriture	Verkehr & Schrift	Conducción y escritura	Direção e escrita	통행·문자	行駛・文字
+1481	e.g. Denmark, Switzerland, Iceland → share "Europe" and "Cross flag" → ○	ex. Danemark, Suisse, Islande → « Europe » et « drapeau à croix » en commun → ○	z. B. Dänemark, Schweiz, Island → gemeinsam „Europa“ und „Kreuzflagge“ → ○	p. ej. Dinamarca, Suiza, Islandia → comparten «Europa» y «bandera con cruz» → ○	ex.: Dinamarca, Suíça, Islândia → têm "Europa" e "bandeira com cruz" → ○	예: 덴마크·스위스·아이슬란드 → 「유럽」과 「십자 국기」가 같다 → ○	例：丹麥・瑞士・冰島 →「歐洲」與「十字國旗」相同 → ○
+1482	Only "Europe" in common → ×	Seulement « Europe » en commun → ×	Nur „Europa“ gemeinsam → ×	Solo «Europa» en común → ×	Só "Europa" em comum → ×	「유럽」만 같다 → ×	只有「歐洲」相同 → ×
+1483	Not used for sets	Pas utilisé pour les groupes	Nicht für Sätze	No se usa para grupos	Não usado em grupos	조에는 쓰지 않음	不用於組
+1484	Only used for combos	Utilisé seulement pour les combinaisons	Nur für Kombinationen	Solo se usa para combinaciones	Só usado em combinações	역에만 사용	只用於役
+1485	Small numbers are the number of countries with that trait. Long-press a tile to see the country's major and minor traits.	Les petits nombres = nombre de pays ayant cet attribut. Appui long sur une tuile pour voir ses grands et petits attributs.	Kleine Zahlen = Anzahl der Länder mit diesem Merkmal. Stein lange drücken, um Haupt- und Nebenmerkmale zu sehen.	Los números pequeños son cuántos países tienen ese atributo. Mantén pulsada una ficha para ver sus atributos mayores y menores.	Números pequenos = quantos países têm esse atributo. Toque longo numa peça mostra os atributos maiores e menores.	작은 숫자는 그 속성을 가진 나라 수. 패를 길게 누르면 그 나라의 대속성과 소속성을 볼 수 있어요.	小數字是擁有該屬性的國家數。長按牌可查看該國的大屬性與小屬性。
+1486	Combos & points	Combinaisons et points	Kombinationen & Punkte	Combinaciones y puntos	Combinações e pontos	역과 점수 목록	役與分數一覽
+1487	4-player mahjong with flag tiles	Mahjong à 4 avec des tuiles drapeaux	Mahjong zu viert mit Flaggensteinen	Mahjong de 4 jugadores con fichas de banderas	Mahjong de 4 jogadores com peças de bandeiras	국기 패를 모으는 4인 마작	湊齊國旗牌的4人麻將
+1488	Draw one, discard one. Win with 3 sets of 3 and 1 pair (11 tiles)	Piochez une tuile, défaussez-en une. Gagnez avec 3 groupes de 3 et 1 paire (11 tuiles)	Einen Stein ziehen, einen abwerfen. Gewinne mit 3 Dreiersätzen und 1 Paar (11 Steine)	Roba una y descarta una. Gana con 3 grupos de 3 y 1 pareja (11 fichas)	Compre uma e descarte uma. Vença com 3 grupos de 3 e 1 par (11 peças)	1장 뽑고 1장 버려요. 3장 조 3개와 2장 조 1개(합계 11장)를 모으면 화료	抽1張丟1張。湊齊3組3張與1組對子（共11張）即胡牌
+1489	Set ①: 3 countries linked by land (e.g. France → Germany → Poland)	Groupe ① : 3 pays reliés par la terre (ex. France → Allemagne → Pologne)	Satz ①: 3 über Land verbundene Länder (z. B. Frankreich → Deutschland → Polen)	Grupo ①: 3 países unidos por tierra (p. ej. Francia → Alemania → Polonia)	Grupo ①: 3 países ligados por terra (ex.: França → Alemanha → Polônia)	3장 조①: 육지로 이어진 3개국(프랑스→독일→폴란드 등)	3張組①：陸地相連的3國（法國→德國→波蘭等）
+1490	Set ②: 3 countries sharing traits. One major (rare) trait or two or more minor (common) traits. See the table below	Groupe ② : 3 pays partageant des attributs. Un grand attribut (rare) ou au moins deux petits (courants). Voir le tableau	Satz ②: 3 Länder mit gemeinsamen Merkmalen. Ein Hauptmerkmal (selten) oder zwei oder mehr Nebenmerkmale (häufig). Siehe Tabelle unten	Grupo ②: 3 países con atributos en común. Un atributo mayor (raro) o dos o más menores (comunes). Ver la tabla	Grupo ②: 3 países com atributos em comum. Um atributo maior (raro) ou dois ou mais menores (comuns). Veja a tabela	3장 조②: 같은 속성을 가진 3개국. 대속성(드문 속성)이면 1개, 소속성(흔한 속성)이면 2개 이상 같으면 성립. 자세한 건 아래 표	3張組②：擁有相同屬性的3國。大屬性（少見）1個、小屬性（常見）2個以上相同即成立。詳見下表
+1491	Set ③: 3 identical bollards	Groupe ③ : 3 bornes identiques	Satz ③: 3 gleiche Leitpfosten	Grupo ③: 3 bolardos iguales	Grupo ③: 3 balizadores iguais	3장 조③: 같은 볼라드 3장	3張組③：相同路標柱3張
+1492	Pair: 2 neighboring countries by land, or 2 identical bollards	Paire : 2 pays voisins par la terre, ou 2 bornes identiques	Paar: 2 Landnachbarn oder 2 gleiche Leitpfosten	Pareja: 2 países vecinos por tierra o 2 bolardos iguales	Par: 2 países vizinhos por terra ou 2 balizadores iguais	2장 조: 육지로 이웃한 2개국이나 같은 볼라드 2장	對子：陸地相鄰的2國，或相同路標柱2張
+1493	You can win on someone else's discard (ron). With 2 bollards you can pon	On peut gagner sur la défausse d'un autre (ron). Avec 2 bornes on peut faire pon	Man kann mit dem Abwurf eines anderen gewinnen (Ron). Mit 2 Leitpfosten kann man Pon machen	Puedes ganar con el descarte de otro (ron). Con 2 bolardos puedes hacer pon	Dá para vencer com o descarte de outro (ron). Com 2 balizadores dá para fazer pon	다른 사람이 버린 패로도 화료할 수 있어요(론). 볼라드는 2장 있으면 퐁 가능	也能用別人丟的牌胡牌（榮和）。路標柱有2張就能碰
+1494	When 1 tile away you can declare riichi. More points, but you can't change your hand	À 1 tuile du but, vous pouvez annoncer riichi. Plus de points, mais la main est figée	Fehlt 1 Stein, kannst du Riichi ansagen. Mehr Punkte, aber die Hand ist fixiert	Cuando te falte 1 ficha puedes declarar riichi. Más puntos, pero no puedes cambiar la mano	Faltando 1 peça você pode declarar riichi. Mais pontos, mas não pode mudar a mão	1장 남으면 리치를 걸 수 있어요. 점수가 늘지만 손패를 바꿀 수 없게 돼요	差1張時可以立直。分數增加，但手牌不能再改
+1495	4 hands, starting from 25,000 points; most points wins. Long-press a tile to see its traits	4 manches en partant de 25 000 points ; le plus de points gagne. Appui long sur une tuile pour voir ses attributs	4 Runden ab 25.000 Punkten; wer die meisten Punkte hat, gewinnt. Stein lange drücken für Merkmale	4 manos empezando con 25.000 puntos; gana quien más tenga. Mantén pulsada una ficha para ver sus atributos	4 mãos começando com 25.000 pontos; vence quem tiver mais. Toque longo numa peça mostra os atributos	4국, 25000점에서 시작해 점수가 가장 많은 사람이 승리. 패를 길게 누르면 속성을 볼 수 있어요	共4局，從25000分開始，分數最多者獲勝。長按牌可查看屬性
+1496	Completed sets line up automatically on the left of your hand. It also tells you combos you're close to (can be turned OFF in settings)	Les groupes complets se rangent automatiquement à gauche. Les combinaisons proches sont aussi indiquées (désactivable dans les réglages)	Fertige Sätze ordnen sich automatisch links an. Fast fertige Kombinationen werden angezeigt (in den Einstellungen abschaltbar)	Los grupos completos se colocan solos a la izquierda. También te indica combinaciones cercanas (se puede desactivar en ajustes)	Grupos completos se alinham sozinhos à esquerda. Também mostra combinações próximas (dá para desligar nas configurações)	완성된 조는 손패 왼쪽에 자동으로 늘어서요. 완성될 것 같은 역도 알려줘요(설정에서 OFF 가능)	湊齊的組會自動排在手牌左側。也會提示快湊齊的役（可在設定關閉）
+1497	Hand {0}	Manche {0}	Runde {0}	Mano {0}	Mão {0}	제{0}국	第{0}局
+1498	{0} tiles left	{0} tuiles restantes	{0} Steine übrig	Quedan {0} fichas	Restam {0} peças	남은 {0}장	剩餘{0}張
+1499	Pair	Paire	Paar	Pareja	Par	2장 조	對子
+1500	{0}{1} more for	Encore {0}{1} pour	Noch {0}{1} für	{0}{1} más para	Faltam {0}{1} para	{0}{1}만 더 있으면	再{0}{1}就是
+1501	Complete: 	Complet : 	Fertig: 	Completo: 	Completo: 	갖춰졌어요: 	已湊齊：
+1502	💡 Possible combos	💡 Combinaisons possibles	💡 Mögliche Kombinationen	💡 Combinaciones posibles	💡 Combinações possíveis	💡 노릴 수 있는 역	💡 可瞄準的役
+1503	M	G	H	M	M	대	大
+1504	No sets yet	Aucun groupe pour l'instant	Noch keine Sätze	Aún no hay grupos	Ainda sem grupos	아직 조가 없어요	還沒有組
+1505	 and {0} more kinds	 et {0} autres types	 und {0} weitere Arten	 y {0} tipos más	 e mais {0} tipos	 등 {0}종류	等{0}種
+1506	1 more tile! Waiting: {0}{1}	Plus qu'une tuile ! Attente : {0}{1}	Noch 1 Stein! Wartet auf: {0}{1}	¡1 ficha más! Esperas: {0}{1}	Falta 1 peça! Esperando: {0}{1}	1장 남았다! 대기: {0}{1}	再1張！聽牌：{0}{1}
+1507	Tsumo! Win	Tsumo ! Gagner	Tsumo! Gewinnen	¡Tsumo! Ganar	Tsumo! Vencer	쯔모! 화료	自摸！胡牌
+1508	: choose a tile to discard	 : choisissez une tuile à défausser	: Stein zum Abwerfen wählen	: elige una ficha para descartar	: escolha uma peça para descartar	: 버릴 패를 고르세요	：選擇要丟的牌
+1509	Riichi{0}	Riichi{0}	Riichi{0}	Riichi{0}	Riichi{0}	리치{0}	立直{0}
+1510	Discard 	Défausser 	Abwerfen: 	Descartar 	Descartar 	버리기: 	丟掉
+1511	Choose a tile to discard	Choisissez une tuile à défausser	Stein zum Abwerfen wählen	Elige una ficha para descartar	Escolha uma peça para descartar	버릴 패를 고르세요	選擇要丟的牌
+1512	M {0}	G {0}	H {0}	M {0}	M {0}	대 {0}	大 {0}
+1513	Ron! Win	Ron ! Gagner	Ron! Gewinnen	¡Ron! Ganar	Ron! Vencer	론! 화료	榮和！胡牌
+1514	Pon	Pon	Pon	Pon	Pon	퐁	碰
+1515	Skip	Passer	Auslassen	Dejar pasar	Deixar passar	넘기기	略過
+1516	{0} starts	{0} commence	{0} beginnt	Empieza {0}	{0} começa	{0}부터 시작합니다	從{0}開始
+1517	Tsumo!	Tsumo !	Tsumo!	¡Tsumo!	Tsumo!	쯔모!	自摸！
+1518	Ron!	Ron !	Ron!	¡Ron!	Ron!	론!	榮和！
+1519	{0} wins	{0} gagne	{0} gewinnt	Gana {0}	{0} vence	{0}의 화료	{0}胡牌
+1520	Won by drawing (tsumo)	Gagné en piochant (tsumo)	Durch Ziehen gewonnen (Tsumo)	Ganó robando (tsumo)	Venceu comprando (tsumo)	직접 뽑아서 화료(쯔모)	自己摸牌胡牌（自摸）
+1521	Won on {1} discarded by {0} (ron)	Gagné sur {1} défaussé par {0} (ron)	Mit {1}, abgeworfen von {0}, gewonnen (Ron)	Ganó con {1} descartado por {0} (ron)	Venceu com {1} descartado por {0} (ron)	{0}가 버린 {1}로 화료(론)	以{0}丟出的{1}胡牌（榮和）
+1522	Hand {0}: {1} {2} {3} pts	Manche {0} : {1} {2} {3} pts	Runde {0}: {1} {2} {3} P	Mano {0}: {1} {2} {3} pts	Mão {0}: {1} {2} {3} pts	제{0}국: {1} {2} {3}점	第{0}局：{1} {2} {3}分
+1523	Draw	Partie nulle	Remis	Empate	Empate	유국	流局
+1524	Nobody won	Personne n'a gagné	Niemand hat gewonnen	Nadie ganó	Ninguém venceu	아무도 화료하지 못했어요	沒有人胡牌
+1525	Hand {0}: draw	Manche {0} : nulle	Runde {0}: Remis	Mano {0}: empate	Mão {0}: empate	제{0}국: 유국	第{0}局：流局
+1526	Drew {0}	Pioché : {0}	{0} gezogen	Robaste {0}	Comprou {0}	{0}를 뽑았어요	摸到{0}
+1527	Discard one tile	Défaussez une tuile	Wirf einen Stein ab	Descarta una ficha	Descarte uma peça	1장 버려 주세요	請丟1張牌
+1528	Riichi!	Riichi !	Riichi!	¡Riichi!	Riichi!	리치!	立直！
+1529	{0} discarded {1}	{0} a défaussé {1}	{0} hat {1} abgeworfen	{0} descartó {1}	{0} descartou {1}	{0}가 {1}를 버렸어요	{0}丟出了{1}
+1530	You can win!	Vous pouvez gagner !	Du kannst gewinnen!	¡Puedes ganar!	Você pode vencer!	화료할 수 있어요!	可以胡牌！
+1531	You can pon	Pon possible	Du kannst Pon machen	Puedes hacer pon	Dá para fazer pon	퐁할 수 있어요	可以碰
+1532	Pon!	Pon !	Pon!	¡Pon!	Pon!	퐁!	碰！
+1533	Final score: {0} pts	Score final : {0} pts	Endstand: {0} P	Puntuación final: {0} pts	Pontuação final: {0} pts	최종 점수: {0}점	最終分數：{0}分
+1534	Best {0}	Record {0}	Bestwert {0}	Mejor {0}	Melhor {0}	베스트 {0}	最佳 {0}
+1535	 · Best {0}	 · Record {0}	 · Bestwert {0}	 · Mejor {0}	 · Melhor {0}	·베스트 {0}	・最佳 {0}
+1536	{0} countries{1}	{0} pays{1}	{0} Länder{1}	{0} países{1}	{0} países{1}	{0}개국{1}	{0}國{1}
+1537	Where do you want to play?	Où voulez-vous jouer ?	Wo möchtest du spielen?	¿Dónde quieres jugar?	Onde quer jogar?	어디서 플레이할까요?	要玩哪裡？
+1538	Whole world ({0} countries){1}	Monde entier ({0} pays){1}	Ganze Welt ({0} Länder){1}	Todo el mundo ({0} países){1}	Mundo todo ({0} países){1}	전 세계({0}개국){1}	全世界（{0}國）{1}
+1539	World Map Puzzle	Puzzle carte du monde	Weltkarten-Puzzle	Puzle del mapa mundial	Quebra-cabeça do mapa-múndi	세계 지도 퍼즐	世界地圖拼圖
+1540	Complete the map with country pieces	Complétez la carte avec des pièces pays	Vervollständige die Karte mit Länderteilen	Completa el mapa con piezas de países	Complete o mapa com peças de países	나라 조각으로 지도 완성	用國家拼圖完成地圖
+1541	Drag the country pieces below to the right place on the map	Faites glisser les pièces pays vers leur place sur la carte	Ziehe die Länderteile unten an die richtige Stelle auf der Karte	Arrastra las piezas de países al lugar correcto del mapa	Arraste as peças de países para o lugar certo no mapa	아래에 늘어선 나라 조각을 지도의 올바른 곳으로 끌어다 놓기	把下方的國家拼圖拖到地圖上正確的位置
+1542	You can also tap a piece, then tap the map	Vous pouvez aussi toucher une pièce, puis la carte	Du kannst auch ein Teil antippen und dann die Karte	También puedes tocar una pieza y luego el mapa	Também dá para tocar numa peça e depois no mapa	조각을 한 번 누른 뒤 지도를 눌러도 놓을 수 있어요	也可以先點拼圖，再點地圖放置
+1543	If you're close to the exact spot, it snaps into place	Proche du bon endroit, la pièce s'emboîte	Nah genug an der richtigen Stelle rastet es ein	Si estás cerca del lugar exacto, encaja	Se estiver perto do lugar exato, encaixa	딱 맞는 곳에 가까우면 딸깍 끼워져요	接近正確位置就會喀一聲嵌入
+1544	Records the time to place every piece. Very small countries don't appear	Le temps pour tout placer est enregistré. Les très petits pays n'apparaissent pas	Die Zeit bis alle Teile liegen wird gespeichert. Sehr kleine Länder kommen nicht vor	Se registra el tiempo hasta colocarlo todo. Los países muy pequeños no salen	Registra o tempo até encaixar tudo. Países muito pequenos não aparecem	전부 끼울 때까지의 시간을 기록해요. 아주 작은 나라는 나오지 않아요	記錄全部拼完的時間。非常小的國家不會出現
+1545	Pieces include islands (very small islands and distant territories are omitted)	Les pièces incluent les îles (les très petites îles et territoires éloignés sont omis)	Teile enthalten Inseln (sehr kleine Inseln und entfernte Gebiete fehlen)	Las piezas incluyen islas (se omiten islas muy pequeñas y territorios lejanos)	As peças incluem ilhas (ilhas muito pequenas e territórios distantes foram omitidos)	조각은 섬도 포함한 모양(아주 작은 섬이나 멀리 떨어진 영토는 생략)	拼圖形狀含島嶼（極小島嶼與遠離本土的領土已省略）
+1546	Time	Temps	Zeit	Tiempo	Tempo	시간	時間
+1547	Left	Restant	Übrig	Quedan	Restam	남은	剩餘
+1548	Pieces to the map. Pinch (or wheel) to zoom	Pièces vers la carte. Pincez (ou molette) pour zoomer	Teile auf die Karte. Mit zwei Fingern (oder Mausrad) zoomen	Piezas al mapa. Pellizca (o rueda) para ampliar	Peças para o mapa. Pinça (ou roda) para ampliar	조각을 지도로. 두 손가락(휠)으로 확대할 수 있어요	把拼圖放到地圖上。可用雙指（滾輪）放大
+1549	New record!	Nouveau record !	Neuer Rekord!	¡Nuevo récord!	Novo recorde!	신기록!	新紀錄！
+1550	Complete!	Terminé !	Fertig!	¡Completado!	Completo!	완성!	完成！
+1551	{0}: {1} countries	{0} : {1} pays	{0}: {1} Länder	{0}: {1} países	{0}: {1} países	{0}: {1}개국	{0}：{1}國
+1552	{0} mistakes	{0} erreurs	{0} Fehler	{0} fallos	{0} erros	미스 {0}회	失誤{0}次
+1553	Time {0}	Temps {0}	Zeit {0}	Tiempo {0}	Tempo {0}	시간 {0}	時間 {0}
+1554	Completed {0}: {1} countries	{0} terminé : {1} pays	{0} geschafft: {1} Länder	Completado {0}: {1} países	Completou {0}: {1} países	{0} {1}개국 완성	完成{0} {1}國
+1555	Best	Record	Bestwert	Mejor	Melhor	베스트	最佳
+1556	Country Merge	Fusion de pays	Länderfusion	Fusión de países	Fusão de países	나라 합체	國家合體
+1557	Merge identical countries into bigger ones	Fusionnez des pays identiques pour en créer de plus grands	Verschmelze gleiche Länder zu größeren	Une países iguales para crear otros más grandes	Junte países iguais para formar maiores	같은 나라를 붙여 큰 나라로	把相同國家合在一起變成大國
+1558	Drop countries into the suitcase. When two identical countries touch, they become the next bigger country	Faites tomber des pays dans la valise. Deux pays identiques qui se touchent deviennent le pays plus grand suivant	Lass Länder in den Koffer fallen. Berühren sich zwei gleiche, werden sie zum nächstgrößeren Land	Deja caer países en la maleta. Cuando dos iguales se tocan, se convierten en el siguiente país más grande	Solte países na mala. Quando dois iguais se tocam, viram o próximo país maior	나라를 여행 트렁크 안으로 떨어뜨려요. 같은 나라끼리 붙으면 한 단계 큰 나라로 바뀌어요	把國家丟進旅行箱。相同國家碰在一起，就會變成大一級的國家
+1559	Order: {0}	Ordre : {0}	Reihenfolge: {0}	Orden: {0}	Ordem: {0}	순서: {0}	順序：{0}
+1560	Making Russia, the biggest, is a huge success. When two Russias touch, they vanish for big points	Créer la Russie, la plus grande, est une réussite. Deux Russies qui se touchent disparaissent et rapportent beaucoup	Russland, das größte, zu erschaffen ist ein großer Erfolg. Berühren sich zwei Russlands, verschwinden sie für viele Punkte	Crear Rusia, la más grande, es todo un éxito. Si dos Rusias se tocan, desaparecen y dan muchos puntos	Criar a Rússia, a maior, é um grande sucesso. Quando duas Rússias se tocam, somem e dão muitos pontos	가장 큰 러시아를 만들면 대성공. 러시아끼리 붙으면 사라지고 큰 점수가 들어와요	做出最大的俄羅斯就大成功。俄羅斯互相碰到會消失並獲得高分
+1561	It's over if a country stays over the suitcase rim (red line)	Partie terminée si un pays reste au-dessus du bord (ligne rouge)	Vorbei, wenn ein Land über dem Kofferrand (rote Linie) bleibt	Se acaba si un país queda por encima del borde (línea roja)	Acaba se um país ficar acima da borda (linha vermelha)	나라가 트렁크 가장자리(빨간 선)를 넘은 채로 있으면 끝	若有國家一直超出旅行箱邊緣（紅線）就結束
+1562	Best {0} pts	Record {0} pts	Bestwert {0} P	Mejor {0} pts	Melhor {0} pts	최고 {0}점	最高 {0}分
+1563	No records yet	Aucun record pour l'instant	Noch keine Einträge	Aún no hay récords	Ainda sem recordes	아직 기록이 없어요	還沒有紀錄
+1564	Start	Commencer	Start	Empezar	Começar	시작하기	開始
+1565	Best	Record	Rekord	Récord	Recorde	최고	最高
+1566	Biggest country	Plus grand pays	Größtes Land	País más grande	Maior país	가장 큰 나라	最大的國家
+1567	Next	Suivant	Nächstes	Siguiente	Próximo	다음	下一個
+1568	Move left/right, release to drop	Déplacez à gauche/droite, relâchez pour lâcher	Nach links/rechts bewegen, loslassen zum Fallenlassen	Mueve a izquierda/derecha y suelta para soltar	Mova para esquerda/direita e solte para largar	좌우로 움직이고 놓으면 떨어져요	左右移動，放開就會落下
+1569	Merge identical countries!	Fusionnez des pays identiques !	Verschmelze gleiche Länder!	¡Une países iguales!	Junte países iguais!	같은 나라끼리 붙여 보자	把相同國家合在一起吧
+1570	New best!	Nouveau record !	Neuer Rekord!	¡Nuevo récord!	Novo recorde!	최고 기록 경신!	刷新最高紀錄！
+1571	Biggest country: {0}	Plus grand pays : {0}	Größtes Land: {0}	País más grande: {0}	Maior país: {0}	가장 큰 나라: {0}	最大的國家：{0}
+1572	Countries dropped: {0}	Pays lâchés : {0}	Fallengelassene Länder: {0}	Países soltados: {0}	Países largados: {0}	떨어뜨린 나라: {0}	丟下的國家：{0}
+1573	Countries dropped	Pays lâchés	Fallengelassene Länder	Países soltados	Países largados	떨어뜨린 나라	丟下的國家
+1574	See the country name, tap the map	Voyez le nom, touchez la carte	Ländernamen sehen, Karte antippen	Mira el nombre y toca el mapa	Veja o nome e toque no mapa	나라 이름을 보고 지도 누르기	看國名點地圖
+1575	When a country name appears, tap that country on the map	Quand un nom de pays apparaît, touchez ce pays sur la carte	Erscheint ein Ländername, tippe das Land auf der Karte an	Cuando aparezca un nombre de país, toca ese país en el mapa	Quando aparecer o nome de um país, toque nele no mapa	나라 이름이 나오면 지도에서 그 나라를 눌러요	出現國名後，在地圖上點那個國家
+1576	A mistake adds 3 seconds. After 3 mistakes the location lights up	Une erreur ajoute 3 s. Après 3 erreurs, l'emplacement s'allume	Ein Fehler kostet 3 s. Nach 3 Fehlern leuchtet die Stelle auf	Un fallo suma 3 s. Tras 3 fallos, el lugar se ilumina	Um erro soma 3 s. Depois de 3 erros, o lugar acende	틀리면 3초 추가. 3번 틀리면 위치가 빛나요	答錯加3秒。答錯3次位置會發光
+1577	If you don't know, "Later" (adds 3 seconds). It comes back at the end	Si vous ne savez pas, « Plus tard » (+3 s). Il revient à la fin	Wenn du es nicht weißt: „Später“ (+3 s). Es kommt am Ende wieder	Si no lo sabes, «Después» (+3 s). Vuelve a salir al final	Se não souber, "Depois" (+3 s). Ele volta no final	모르겠으면 「나중에」(3초 추가). 마지막에 한 번 더 나와요	不知道時按「稍後」（加3秒）。最後會再出現一次
+1578	Zoom the map with two fingers (wheel on PC) and drag to move. Tap the round mark for small countries	Zoomez avec deux doigts (molette sur PC) et faites glisser. Touchez le rond pour les petits pays	Mit zwei Fingern zoomen (Mausrad am PC) und ziehen zum Verschieben. Für kleine Länder den Kreis antippen	Amplía con dos dedos (rueda en PC) y arrastra para mover. Toca el círculo en países pequeños	Amplie com dois dedos (roda no PC) e arraste para mover. Toque no círculo para países pequenos	지도는 손가락 2개(PC는 휠)로 확대, 끌어서 이동할 수 있어요. 작은 나라는 동그란 표시를 눌러요	地圖可用雙指（電腦用滾輪）放大、拖曳移動。小國家請點圓點
+1579	There are rankings for the whole world and each continent (reset on the 1st of every month). Your fastest time of the month is listed	Classements pour le monde entier et chaque continent (réinitialisés le 1er de chaque mois). Votre meilleur temps du mois apparaît	Ranglisten für die ganze Welt und jeden Kontinent (Reset am 1. jedes Monats). Deine schnellste Zeit des Monats erscheint	Hay rankings del mundo entero y de cada continente (se reinician el día 1 de cada mes). Aparece tu mejor tiempo del mes	Há rankings do mundo todo e de cada continente (reiniciam no dia 1 de cada mês). Aparece seu tempo mais rápido do mês	전 세계와 대륙별로 전국 랭킹이 있어요(매월 1일 초기화). 그 달의 가장 빠른 시간이 실려요	全世界與各大洲都有全國排行榜（每月1日重置）。會列出當月最快的時間
+1580	Correct! {0}	Correct ! {0}	Richtig! {0}	¡Correcto! {0}	Correto! {0}	정답! {0}	答對！{0}
+1581	{0} complete!	{0} terminé !	{0} geschafft!	¡{0} completado!	{0} completo!	{0} 완성!	{0} 完成！
+1582	That's {0}	C'est {0}	Das ist {0}	Eso es {0}	Isso é {0}	거기는 {0}입니다	那裡是{0}
+1583	Later	Plus tard	Später	Después	Depois	나중에	稍後
+1584	View all	Tout voir	Alles ansehen	Ver todo	Ver tudo	전체 보기	查看全部
+1585	+3 s	+3 s	+3 s	+3 s	+3 s	+3초	+3秒
+1586	{0} will come back later	{0} reviendra plus tard	{0} kommt später wieder	{0} volverá a salir después	{0} vai voltar depois	{0}는 나중에 한 번 더 나와요	{0}稍後會再出現一次
+1587	Lap complete!	Tour accompli !	Runde geschafft!	¡Vuelta completada!	Volta completa!	일주 달성!	完成一圈！
+1588	{0} mistakes (+{1} s)	{0} erreurs (+{1} s)	{0} Fehler (+{1} s)	{0} fallos (+{1} s)	{0} erros (+{1} s)	미스 {0}회(+{1}초)	失誤{0}次（+{1}秒）
+1589	This month's record was sent to the ranking	Le résultat du mois a été envoyé au classement	Der Monatsrekord wurde an die Rangliste gesendet	Tu récord del mes se envió al ranking	O recorde do mês foi enviado ao ranking	이번 달 기록을 랭킹에 보냈어요	已將本月紀錄送到排行榜
+1590	Toured {0}: {1} countries	Tour de {0} : {1} pays	{0} umrundet: {1} Länder	Vuelta a {0}: {1} países	Volta por {0}: {1} países	{0} {1}개국 일주	環遊{0} {1}國
+1591	Country Stack	Pile de pays	Länderstapel	Torre de países	Pilha de países	나라 쌓기	國家疊疊樂
+1592	Stack country shapes; drop one and you lose	Empilez des formes de pays ; si l'un tombe, vous perdez	Staple Länderformen; fällt eines, verlierst du	Apila formas de países; si cae uno, pierdes	Empilhe formas de países; se uma cair, você perde	나라 모양을 쌓고, 떨어뜨리면 패배	堆疊國家形狀，掉下去就輸
+1593	Take turns dropping country shapes onto the platform to stack them (2–4 players)	À tour de rôle, lâchez des formes de pays sur le socle pour les empiler (2–4 joueurs)	Reihum Länderformen auf die Plattform fallen lassen und stapeln (2–4 Spieler)	Por turnos, deja caer formas de países sobre la base para apilarlas (2–4 jugadores)	Na sua vez, solte formas de países na base para empilhar (2–4 jogadores)	순서대로 나라 모양을 받침대 위로 떨어뜨려 쌓아요(2~4명)	輪流把國家形狀丟到平台上堆疊（2～4人）
+1594	Move left/right, rotate 45° at a time, then "Drop". It drops automatically after 20 seconds	Déplacez à gauche/droite, tournez de 45°, puis « Lâcher ». Chute automatique après 20 s	Nach links/rechts bewegen, um 45° drehen, dann „Fallen lassen“. Nach 20 s fällt es automatisch	Muévelo, gíralo 45° cada vez y pulsa «Soltar». Cae solo a los 20 s	Mova, gire 45° por vez e toque em "Largar". Cai sozinho após 20 s	좌우로 움직이고 45도씩 돌려서 「떨어뜨리기」. 20초가 지나면 자동으로 떨어져요	左右移動、每次轉45度，然後「放下」。20秒後自動落下
+1595	If anything falls off the platform on your turn, you lose and everyone else wins	Si quelque chose tombe du socle pendant votre tour, vous perdez et tous les autres gagnent	Fällt in deinem Zug etwas von der Plattform, verlierst du und alle anderen gewinnen	Si algo cae de la base en tu turno, pierdes y ganan todos los demás	Se algo cair da base na sua vez, você perde e todos os outros vencem	자기 차례에 하나라도 받침대에서 떨어지면 패배. 다른 모두의 승리	輪到自己時若有任何一個掉下平台就輸，其他人全勝
+1596	Larger countries are bigger and heavier shapes	Plus un pays est grand, plus sa forme est grande et lourde	Größere Länder haben größere, schwerere Formen	Cuanto más grande el país, más grande y pesada es la forma	Quanto maior o país, maior e mais pesada a forma	면적이 큰 나라일수록 모양도 크고 무거워요	面積越大的國家，形狀越大越重
+1597	Height {0} m	Hauteur {0} m	Höhe {0} m	Altura {0} m	Altura {0} m	높이 {0}m	高度 {0}m
+1598	Heavy and big	Lourd et grand	Schwer und groß	Pesado y grande	Pesado e grande	무겁고 크다	又重又大
+1599	Light and small	Léger et petit	Leicht und klein	Ligero y pequeño	Leve e pequeno	가볍고 작다	又輕又小

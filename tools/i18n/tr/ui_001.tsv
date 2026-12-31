@@ -1,0 +1,239 @@
+231	That name can't be used	Ce nom n'est pas autorisé	Dieser Name ist nicht erlaubt	Ese nombre no se puede usar	Esse nome não pode ser usado	그 이름은 사용할 수 없습니다	不能使用這個名字
+232	Anonymous	Anonyme	Anonym	Anónimo	Anônimo	이름없음	無名氏
+233	Player	Joueur	Spieler	Jugador	Jogador	플레이어	玩家
+234	">Tap to show the room code	">Touchez pour afficher le code	">Tippen, um den Code zu zeigen	">Toca para ver el código	">Toque para ver o código	">탭하면 암호 표시	">點一下顯示通關密語
+235	Tap to show the room code	Touchez pour afficher le code	Tippen, um den Code zu zeigen	Toca para ver el código	Toque para ver o código	탭하면 암호 표시	點一下顯示通關密語
+236	Bonus question	Question bonus	Bonusfrage	Pregunta bonus	Pergunta bônus	보너스 문제	加分題
+237	This question only: 3× damage	Cette question : dégâts ×3	Nur diese Frage: 3-facher Schaden	Solo esta pregunta: daño ×3	Só esta pergunta: dano ×3	이 문제만 대미지 3배	僅此題傷害3倍
+238	Comeback chance	Chance de remontée	Comeback-Chance	Oportunidad de remontada	Chance de virada	대역전 찬스	大逆轉機會
+239	If the player behind answers correctly, they recover HP	Si le joueur en retard répond juste, il récupère des PV	Wer hinten liegt, bekommt bei richtiger Antwort LP zurück	Si quien va perdiendo acierta, recupera vida	Se quem está perdendo acertar, recupera vida	지고 있는 사람이 정답을 맞히면 체력 회복	落後的人答對就回復體力
+240	Hint chest	Coffre à indices	Tipp-Truhe	Cofre de pistas	Baú de dicas	힌트 보물상자	提示寶箱
+241	Only players behind get a hint	Seuls les joueurs en retard reçoivent un indice	Nur wer hinten liegt, bekommt einen Tipp	Solo quien va perdiendo recibe una pista	Só quem está perdendo recebe uma dica	지고 있는 사람에게만 힌트	只有落後的人會出現提示
+242	Weird map	Carte bizarre	Komische Karte	Mapa raro	Mapa estranho	이상한 지도	奇怪的地圖
+243	The map flips (players behind see it normally)	La carte se retourne (normale pour les joueurs en retard)	Die Karte wird gespiegelt (normal für Zurückliegende)	El mapa se da la vuelta (normal para quien va perdiendo)	O mapa vira (normal para quem está perdendo)	지도가 뒤집힌다(지고 있는 사람은 그대로)	地圖翻轉（落後的人正常）
+244	Only your opponents' maps are flipped	Seules les cartes des adversaires sont retournées	Nur die Karten der Gegner sind gespiegelt	Solo los mapas de los rivales están volteados	Só os mapas dos adversários estão virados	상대의 지도만 뒤집혀 있다	只有對手的地圖是翻轉的
+245	Map mirrored left–right	Carte inversée gauche–droite	Karte links–rechts gespiegelt	Mapa en espejo	Mapa espelhado	지도 좌우 반전	地圖左右顛倒
+246	Map upside down	Carte à l'envers	Karte auf dem Kopf	Mapa al revés	Mapa de cabeça para baixo	지도가 거꾸로	地圖上下顛倒
+247	🎁 Hint: 	🎁 Indice : 	🎁 Tipp: 	🎁 Pista: 	🎁 Dica: 	🎁 힌트: 	🎁 提示：
+248	, starting with "	, commençant par « 	, beginnend mit „	, empieza por «	, começa com "	의 「	的「
+249	"	 »	“	»	"	」로 시작하는 나라	」開頭的國家
+250	All modes	Tous les modes	Alle Modi	Todos los modos	Todos os modos	전편	全篇
+251	{0} · starting soon	{0} · début imminent	{0} · gleich geht's los	{0} · empieza pronto	{0} · começa em breve	{0}·곧 시작	{0}・即將開始
+252	{0} · Q{1}	{0} · Q{1}	{0} · Frage {1}	{0} · P{1}	{0} · P{1}	{0}·제{1}문	{0}・第{1}題
+253	Answer flag	Drapeau de la réponse	Flagge der Lösung	Bandera de la respuesta	Bandeira da resposta	정답 국기	答案的國旗
+254	Hint: a country in {0}	Indice : un pays de {0}	Tipp: ein Land in {0}	Pista: un país de {0}	Dica: um país da {0}	힌트: {0}의 나라	提示：{0}的國家
+255	{0} miss −{1}pt	{0} erreur −{1}pt	{0} Fehler −{1}P	{0} fallo −{1}pt	{0} erro −{1}pt	{0} 미스 −{1}pt	{0} 失誤 −{1}pt
+256	Correct in {0}s! Waiting for others…	Correct en {0} s ! En attente des autres…	Richtig in {0} s! Warte auf die anderen…	¡Correcto en {0} s! Esperando a los demás…	Correto em {0} s! Esperando os outros…	{0}초에 정답! 다른 사람을 기다리는 중…	{0}秒答對！等待其他人…
+257	Wrong… waiting for others…	Raté… en attente des autres…	Falsch… warte auf die anderen…	Fallo… esperando a los demás…	Errou… esperando os outros…	틀렸어요… 다른 사람을 기다리는 중…	答錯了…等待其他人…
+258	{0} answered	{0} a répondu	{0} hat geantwortet	{0} respondió	{0} respondeu	{0}가 답변	{0} 已作答
+259	+{0} more	+{0} autres	+{0} weitere	+{0} más	+{0} outros	외 {0}명	另外{0}人
+260	Spectating	Spectateur	Zuschauen	Observando	Assistindo	관전 중	觀戰中
+261	Correct in {0}s!	Correct en {0} s !	Richtig in {0} s!	¡Correcto en {0} s!	Correto em {0} s!	{0}초에 정답!	{0}秒答對！
+262	Close! (same region)	Presque ! (même région)	Knapp! (gleiche Region)	¡Casi! (misma región)	Quase! (mesma região)	아깝다! (같은 지방)	差一點！（同地區）
+263	Wrong	Faux	Falsch	Incorrecto	Errado	오답	答錯
+264	Time's up	Temps écoulé	Zeit abgelaufen	Se acabó el tiempo	Tempo esgotado	시간 초과	時間到
+265	Multiplier this question ×{0}	Multiplicateur de cette question ×{0}	Multiplikator dieser Frage ×{0}	Multiplicador de esta pregunta ×{0}	Multiplicador desta pergunta ×{0}	이 문제의 배율 ×{0}	本題倍率 ×{0}
+266	−{0}pt to you (×{1})	−{0}pt pour vous (×{1})	−{0}P für dich (×{1})	−{0}pt para ti (×{1})	−{0}pt para você (×{1})	나에게 −{0}pt(배율 ×{1})	你 −{0}pt（倍率 ×{1}）
+267	{0} was close! (half damage, same region)	{0} presque ! (moitié des dégâts, même région)	{0} war knapp! (halber Schaden, gleiche Region)	¡{0} casi! (mitad de daño, misma región)	{0} quase! (metade do dano, mesma região)	{0} 아깝다! (같은 지방이라 절반 공격)	{0} 差一點！（同地區，攻擊減半）
+268	{0} correct in {1}s!	{0} correct en {1} s !	{0} richtig in {1} s!	¡{0} acertó en {1} s!	{0} acertou em {1} s!	{0} {1}초에 정답!	{0} {1}秒答對！
+269	everyone else	tous les autres	alle anderen	todos los demás	todos os outros	다른 모두	其他所有人
+270	−{1}pt to {0}	−{1}pt pour {0}	−{1}P für {0}	−{1}pt para {0}	−{1}pt para {0}	{0}에게 −{1}pt	{0} −{1}pt
+271	 (streak ×{0})	 (série ×{0})	 (Serie ×{0})	 (racha ×{0})	 (sequência ×{0})	 (연속 ×{0})	（連續 ×{0}）
+272	 (bonus ×3)	 (bonus ×3)	 (Bonus ×3)	 (bonus ×3)	 (bônus ×3)	 (보너스 ×3)	（加分 ×3）
+273	 (comeback chance)	 (chance de remontée)	 (Comeback-Chance)	 (oportunidad de remontada)	 (chance de virada)	 (대역전 찬스)	（大逆轉機會）
+274	Everyone missed	Tout le monde a raté	Alle falsch	Todos fallaron	Todos erraram	전원 미스	全員失誤
+275	No answer: −{0}pt	Sans réponse : −{0}pt	Keine Antwort: −{0}P	Sin respuesta: −{0}pt	Sem resposta: −{0}pt	답하지 않은 사람은 −{0}pt	未作答的人 −{0}pt
+276	 KO	 KO	 K.O.	 KO	 KO	명 KO	人 KO
+277	{0} Answer: {1}	{0} Réponse : {1}	{0} Lösung: {1}	{0} Respuesta: {1}	{0} Resposta: {1}	{0} 정답: {1}	{0} 正確答案：{1}
+278	Next (skips when everyone presses)	Suivant (passe quand tous appuient)	Weiter (überspringt, wenn alle drücken)	Siguiente (se salta cuando todos pulsan)	Próximo (pula quando todos tocarem)	다음(모두 누르면 건너뜀)	下一題（全員按下就跳過）
+279	Auto-skip {0}	Passage auto {0}	Auto-Weiter {0}	Salto auto {0}	Pular auto {0}	자동 건너뛰기 {0}	自動跳過 {0}
+280	Waiting for others…	En attente des autres…	Warte auf die anderen…	Esperando a los demás…	Esperando os outros…	다른 사람을 기다리는 중…	等待其他人…
+281	Eliminated	Éliminé	Ausgeschieden	Eliminado	Eliminado	탈락	淘汰
+282	No answer	Sans réponse	Keine Antwort	Sin respuesta	Sem resposta	미응답	未作答
+283	{0} correct in {1}s	{0} correct en {1} s	{0} richtig in {1} s	{0} acertó en {1} s	{0} acertou em {1} s	{0} {1}초에 정답	{0} {1}秒答對
+284	Nobody got it	Personne n'a trouvé	Niemand lag richtig	Nadie acertó	Ninguém acertou	아무도 못 맞힘	沒人答對
+285	Q{0} {1}	Q{0} {1}	Frage {0} {1}	P{0} {1}	P{0} {1}	제{0}문 {1}	第{0}題 {1}
+286	Answer: 	Réponse : 	Lösung: 	Respuesta: 	Resposta: 	정답: 	正確答案：
+287	You: 	Vous : 	Du: 	Tú: 	Você: 	나: 	你：
+288	No records	Aucun résultat	Keine Einträge	Sin registros	Sem registros	기록이 없습니다	沒有紀錄
+289	Win	Victoire	Sieg	Victoria	Vitória	승리	勝
+290	Draw	Égalité	Unentschieden	Empate	Empate	무승부	平手
+291	Loss	Défaite	Niederlage	Derrota	Derrota	패배	敗
+292	#{0}/{1}	{0}e/{1}	Platz {0}/{1}	{0}.º/{1}	{0}º/{1}	{0}위/{1}명	第{0}名/{1}人
+293	🔥 {0}-win streak!	🔥 {0} victoires d'affilée !	🔥 {0} Siege in Folge!	🔥 ¡{0} victorias seguidas!	🔥 {0} vitórias seguidas!	🔥 {0}연승 중!	🔥 {0}連勝中！
+294	Victory!	Victoire !	Sieg!	¡Victoria!	Vitória!	승리!	勝利！
+295	Double KO	Double KO	Doppel-K.O.	Doble KO	Duplo KO	동시 KO	同歸於盡
+296	Result	Résultat	Ergebnis	Resultado	Resultado	결과	結果
+297	Team wins	L'équipe gagne	Team gewinnt	Gana el equipo	A equipe vence	팀 승리	團隊獲勝
+298	Team loses	L'équipe perd	Team verliert	Pierde el equipo	A equipe perde	팀 패배	團隊落敗
+299	#{0} / {1}	{0}e / {1}	Platz {0} / {1}	{0}.º / {1}	{0}º / {1}	{0}위 / {1}명	第{0}名 / {1}人
+300	Out at Q{0}	Éliminé à la Q{0}	Ausgeschieden bei Frage {0}	Eliminado en la P{0}	Eliminado na P{0}	{0}번째 문제에서 탈락	第{0}題淘汰
+301	Decided at Q{0} · {1}pt left	Terminé à la Q{0} · {1}pt restants	Entschieden bei Frage {0} · {1}P übrig	Decidido en la P{0} · quedan {1}pt	Decidido na P{0} · restam {1}pt	{0}문제에서 결착·남은 {1}pt	第{0}題分出勝負・剩 {1}pt
+302	To menu	Vers le menu	Zum Menü	Al menú	Ao menu	메뉴로	回到選單
+303	{0} · starting soon	{0} · départ imminent	{0} · gleich geht's los	{0} · empieza pronto	{0} · começa em breve	{0}·곧 시작	{0}・即將開始
+304	Back in the race	Retour dans la course	Zurück im Rennen	De vuelta en la carrera	De volta à corrida	레이스로 돌아왔어요	回到競速了
+305	Waiting for the remaining time…	En attente du temps restant…	Warte die Restzeit ab…	Esperando el tiempo restante…	Esperando o tempo restante…	남은 시간을 기다리는 중…	等待剩餘時間…
+306	Frozen…	Gelé…	Eingefroren…	Congelado…	Congelado…	프리즈 중…	凍結中…
+307	Pick a country ({0} tries left)	Choisissez un pays (encore {0} essais)	Wähle ein Land (noch {0} Versuche)	Elige un país (quedan {0} intentos)	Escolha um país (restam {0} tentativas)	나라를 고르세요(남은 {0}회)	選擇國家（還有{0}次）
+308	Close! Same region counts as correct	Presque ! Même région = correct	Knapp! Gleiche Region zählt als richtig	¡Casi! Misma región cuenta como correcto	Quase! Mesma região conta como correto	아깝다! 같은 지방이라 정답	差一點！同地區算答對
+309	Couldn't get it	Pas trouvé	Nicht geschafft	No lo lograste	Não conseguiu	정답을 맞히지 못했어요	沒能答對
+310	Finish!	Arrivée !	Ziel!	¡Meta!	Chegada!	골인!	抵達終點！
+311	{0} · waiting for others	{0} · en attente des autres	{0} · warte auf die anderen	{0} · esperando a los demás	{0} · esperando os outros	{0}·다른 사람을 기다리는 중	{0}・等待其他人
+312	Finished in {0}s	Arrivé en {0} s	Im Ziel nach {0} s	Meta en {0} s	Chegou em {0} s	{0}초에 골인	{0}秒抵達終點
+313	Up to Q{0}	Jusqu'à la Q{0}	Bis Frage {0}	Hasta la P{0}	Até a P{0}	{0}번째 문제까지	到第{0}題
+314	{0}, {1} correct	{0}, {1} bonnes réponses	{0}, {1} richtig	{0}, {1} aciertos	{0}, {1} acertos	{0}, {1}문제 정답	{0}，答對{1}題
+315	s	s	s	s	s	초	秒
+316	 Q reached	 Q atteintes	 Fragen erreicht	 P alcanzadas	 P alcançadas	문제까지	題為止
+317	#{0} {1}	{0}e {1}	Platz {0} {1}	{0}.º {1}	{0}º {1}	{0}위 {1}	第{0}名 {1}
+318	{0} ({1} correct)	{0} ({1} bonnes)	{0} ({1} richtig)	{0} ({1} aciertos)	{0} ({1} acertos)	{0}({1}문제 정답)	{0}（答對{1}題）
+319	th	e	.	.º	º	위	名
+320	Back	Retour	Zurück	Volver	Voltar	돌아가기	返回
+321	No activity for 10 minutes, so you left the room	Aucune activité depuis 10 minutes : vous avez quitté la salle	10 Minuten keine Aktivität – du hast den Raum verlassen	Sin actividad 10 minutos: saliste de la sala	Sem atividade por 10 minutos: você saiu da sala	10분간 조작이 없어 방에서 나왔습니다	10分鐘沒有操作，已離開房間
+322	No activity for a while, so you were disconnected from online play.	Aucune activité depuis un moment : vous avez été déconnecté du jeu en ligne.	Länger keine Aktivität – die Online-Verbindung wurde getrennt.	Sin actividad un rato: te desconectamos del juego en línea.	Sem atividade por um tempo: você foi desconectado do modo online.	한동안 조작이 없어 온라인에서 연결을 끊었습니다.	一段時間沒有操作，已中斷線上連線。
+323	World Tour	Tour du monde	Weltreise	Vuelta al mundo	Volta ao mundo	세계 일주	環遊世界
+324	Whole world	Monde entier	Ganze Welt	Todo el mundo	Mundo todo	전 세계	全世界
+325	N. & C. America	Am. du N. et centrale	Nord- & Mittelamerika	Norte y Centroamérica	Am. do Norte e Central	북·중미	北・中美
+326	First attempt of today's Daily 5. Resets every day at midnight	Premier essai du défi du jour. Réinitialisé chaque jour à minuit	Erster Versuch der Tägliche 5. Reset täglich um Mitternacht	Primer intento de los 5 del día. Se reinicia cada día a medianoche	Primeira tentativa dos 5 do dia. Reinicia todo dia à meia-noite	오늘의 5문제 첫 번째 기록. 매일 0시에 초기화	今日5題的第一次紀錄。每天0點重置
+327	World Tour time attack ranking for {1}/{0}. Shorter time ranks higher (mistakes and skips add 3 seconds). One entry per person (that month's best). Resets on the 1st of each month; the top 3 get a title and badge	Classement du contre-la-montre Tour du monde pour {1}/{0}. Le temps le plus court l'emporte (erreurs et passes : +3 s). Une entrée par personne (meilleur du mois). Réinitialisé le 1er de chaque mois ; le top 3 reçoit un titre et un badge	Weltreise-Zeitrennen-Rangliste für {1}/{0}. Kürzere Zeit ist besser (Fehler und Überspringen +3 s). Ein Eintrag pro Person (Monatsbestwert). Reset am 1. jedes Monats; die Top 3 erhalten Titel und Abzeichen	Ranking de contrarreloj Vuelta al mundo de {1}/{0}. Menos tiempo, mejor puesto (errores y saltos suman 3 s). Una entrada por persona (mejor del mes). Se reinicia el día 1 de cada mes; el top 3 recibe título e insignia	Ranking do contra-relógio Volta ao mundo de {1}/{0}. Menos tempo fica acima (erros e pulos somam 3 s). Uma entrada por pessoa (melhor do mês). Reinicia no dia 1 de cada mês; o top 3 ganha título e emblema	{0}년 {1}월 세계 일주 타임어택 랭킹. 시간이 짧을수록 위(실수·나중에는 3초 추가). 1인 1개(그 달의 자기 최고). 매월 1일 초기화, 상위 3명은 별명과 배지	{0}年{1}月環遊世界計時賽排行榜。時間越短排名越高（答錯・跳過加3秒）。每人一筆（該月個人最佳）。每月1日重置，前3名可獲得稱號與徽章
+328	Ranking for {1}/{0}. Most correct out of 10; ties go to the shorter total time. One entry per person (that month's best). Resets on the 1st of each month; the top 3 get a title and badge	Classement de {1}/{0}. Bonnes réponses sur 10, puis temps total le plus court. Une entrée par personne (meilleur du mois). Réinitialisé le 1er de chaque mois ; le top 3 reçoit un titre et un badge	Rangliste für {1}/{0}. Richtige von 10, bei Gleichstand zählt die kürzere Gesamtzeit. Ein Eintrag pro Person (Monatsbestwert). Reset am 1. jedes Monats; die Top 3 erhalten Titel und Abzeichen	Ranking de {1}/{0}. Aciertos sobre 10; empate, menos tiempo total. Una entrada por persona (mejor del mes). Se reinicia el día 1 de cada mes; el top 3 recibe título e insignia	Ranking de {1}/{0}. Acertos em 10; empate, menor tempo total. Uma entrada por pessoa (melhor do mês). Reinicia no dia 1 de cada mês; o top 3 ganha título e emblema	{0}년 {1}월 랭킹. 10문제 정답 수, 같으면 합계 시간이 짧은 쪽이 위. 1인 1개(그 달의 자기 최고). 매월 1일 초기화, 상위 3명은 별명과 배지	{0}年{1}月排行榜。比10題答對數，相同則總時間短者在前。每人一筆（該月個人最佳）。每月1日重置，前3名可獲得稱號與徽章
+329	Loading…	Chargement…	Wird geladen…	Cargando…	Carregando…	불러오는 중…	載入中…
+330	🔥{0} streak	🔥{0} d'affilée	🔥{0} in Folge	🔥{0} seguidas	🔥{0} seguidas	🔥{0}연승	🔥{0}連勝
+331	Misses	Erreurs	Fehler	Fallos	Erros	미스	失誤
+332	Report a strange record or name	Signaler un résultat ou un nom étrange	Seltsamen Eintrag oder Namen melden	Denunciar un registro o nombre raro	Denunciar registro ou nome estranho	이상한 기록·이름 신고	檢舉奇怪的紀錄或名字
+333	Report	Signaler	Melden	Denunciar	Denunciar	신고	檢舉
+334	No records yet. Be the first!	Aucun résultat. Soyez le premier !	Noch keine Einträge. Sei der Erste!	Aún no hay registros. ¡Sé el primero!	Ainda sem registros. Seja o primeiro!	아직 기록이 없어요. 첫 번째가 되자!	還沒有紀錄。成為第一人吧！
+335	Around you	Autour de vous	In deiner Nähe	A tu alrededor	Perto de você	내 주변	你的附近
+336	Delete this record (admin)	Supprimer ce résultat (admin)	Diesen Eintrag löschen (Admin)	Borrar este registro (admin)	Excluir este registro (admin)	이 기록 삭제(관리자)	刪除這筆紀錄（管理員）
+337	Delete the record of "{0}"? (admin)	Supprimer le résultat de « {0} » ? (admin)	Eintrag von „{0}“ löschen? (Admin)	¿Borrar el registro de «{0}»? (admin)	Excluir o registro de "{0}"? (admin)	「{0}」의 기록을 삭제할까요? (관리자)	要刪除「{0}」的紀錄嗎？（管理員）
+338	You are #{0}	Vous êtes {0}e	Du bist Platz {0}	Eres el n.º {0}	Você é o nº {0}	나는 {0}위	你是第{0}名
+339	You are below #500	Vous êtes au-delà de la 500e place	Du bist unter Platz 500	Estás por debajo del puesto 500	Você está abaixo do 500º	나는 500위 아래	你在500名之後
+340	Play today's Daily 5 to join	Jouez au défi du jour pour participer	Spiele die Tägliche 5, um teilzunehmen	Juega los 5 del día para participar	Jogue os 5 do dia para participar	오늘의 5문제를 하면 참가할 수 있어요	玩今日5題即可參加
+341	You didn't take part last month	Vous n'avez pas participé le mois dernier	Du hast letzten Monat nicht teilgenommen	No participaste el mes pasado	Você não participou no mês passado	지난달에는 참가하지 않았어요	上個月沒有參加
+342	Clear a World Tour time attack to join	Terminez un contre-la-montre Tour du monde pour participer	Schließe ein Weltreise-Zeitrennen ab, um teilzunehmen	Completa una contrarreloj Vuelta al mundo para participar	Complete um contra-relógio Volta ao mundo para participar	세계 일주 타임어택을 클리어하면 참가할 수 있어요	完成環遊世界計時賽即可參加
+343	Play 10 questions in this mode to join	Jouez 10 questions dans ce mode pour participer	Spiele 10 Fragen in diesem Modus, um teilzunehmen	Juega 10 preguntas en este modo para participar	Jogue 10 perguntas neste modo para participar	이 모드를 10문제 플레이하면 참가할 수 있어요	玩此模式10題即可參加
+344	Report to the admin that the record or name of "{0}" looks wrong?	Signaler à l'administrateur que le résultat ou le nom de « {0} » semble anormal ?	Dem Betreiber melden, dass Eintrag oder Name von „{0}“ seltsam ist?	¿Avisar al administrador de que el registro o nombre de «{0}» es raro?	Avisar o administrador que o registro ou nome de "{0}" está estranho?	「{0}」의 기록이나 이름이 이상하다고 운영자에게 알릴까요?	要通知營運者「{0}」的紀錄或名字有問題嗎？
+345	Reported to the admin	Signalé à l'administrateur	An den Betreiber gemeldet	Aviso enviado al administrador	Aviso enviado ao administrador	운영자에게 알렸습니다	已通知營運者
+346	You've already reported this player	Vous avez déjà signalé ce joueur	Diesen Spieler hast du schon gemeldet	Ya denunciaste a este jugador	Você já denunciou este jogador	이미 신고한 사람입니다	已經檢舉過這個人
+347	"Anonymous" sign-in isn't enabled in Firebase.	La connexion « anonyme » n'est pas activée dans Firebase.	Die „anonyme“ Anmeldung ist in Firebase nicht aktiviert.	El inicio de sesión «anónimo» no está activado en Firebase.	O login "anônimo" não está ativado no Firebase.	Firebase에서 "익명" 로그인이 활성화되어 있지 않습니다.	Firebase 未啟用「匿名」登入。
+348	Firebase rules don't allow reading/writing. Please update the rules to the new version.	Les règles Firebase n'autorisent pas la lecture/écriture. Mettez-les à jour.	Die Firebase-Regeln erlauben kein Lesen/Schreiben. Bitte die Regeln aktualisieren.	Las reglas de Firebase no permiten leer/escribir. Actualízalas a la nueva versión.	As regras do Firebase não permitem ler/escrever. Atualize para a nova versão.	Firebase 규칙에서 읽기·쓰기가 허용되지 않습니다. 규칙을 새 것으로 업데이트하세요.	Firebase 規則不允許讀寫。請將規則更新為新版。
+349	This account can no longer use online features.	Ce compte ne peut plus utiliser les fonctions en ligne.	Dieses Konto kann die Online-Funktionen nicht mehr nutzen.	Esta cuenta ya no puede usar las funciones en línea.	Esta conta não pode mais usar os recursos online.	이 계정은 온라인 기능을 사용할 수 없게 되었습니다.	此帳號已無法使用線上功能。
+350	It's busy right now. Wait a bit and try again, or play against the computer.	Il y a du monde en ce moment. Patientez un peu et réessayez, ou jouez contre l'ordinateur.	Gerade ist viel los. Warte kurz und versuche es erneut oder spiele gegen den Computer.	Hay mucha gente ahora. Espera un poco y vuelve a intentarlo, o juega contra el ordenador.	Está lotado agora. Espere um pouco e tente de novo, ou jogue contra o computador.	지금 혼잡합니다. 잠시 후 다시 시도하거나 컴퓨터와 대전하세요.	目前很擁擠。請稍後再試，或和電腦對戰。
+351	Couldn't connect. It may be busy or your connection is unstable. Wait a bit and try again, or play against the computer.	Connexion impossible. Le serveur est peut-être chargé ou la connexion instable. Patientez et réessayez, ou jouez contre l'ordinateur.	Keine Verbindung. Vielleicht ist viel los oder die Verbindung ist instabil. Warte kurz und versuche es erneut oder spiele gegen den Computer.	No se pudo conectar. Puede haber mucha gente o la conexión es inestable. Espera y vuelve a intentarlo, o juega contra el ordenador.	Não foi possível conectar. Pode estar lotado ou a conexão instável. Espere e tente de novo, ou jogue contra o computador.	온라인에 연결하지 못했습니다. 혼잡하거나 통신이 불안정합니다. 잠시 후 다시 시도하거나 컴퓨터와 대전하세요.	無法連上線。可能很擁擠或網路不穩。請稍後再試，或和電腦對戰。
+352	🔰1.5× HP	🔰PV ×1,5	🔰1,5-fache LP	🔰Vida ×1,5	🔰Vida ×1,5	🔰체력 1.5배	🔰體力1.5倍
+353	🔰Half attack in same region	🔰Moitié des dégâts si même région	🔰Halber Angriff bei gleicher Region	🔰Mitad de ataque si misma región	🔰Metade do ataque na mesma região	🔰같은 지방이면 절반 공격	🔰同地區攻擊減半
+354	🔰Hint after 4s	🔰Indice après 4 s	🔰Tipp nach 4 s	🔰Pista a los 4 s	🔰Dica após 4 s	🔰4초 후 힌트	🔰4秒後提示
+355	🔰Answer flag	🔰Drapeau de la réponse	🔰Flagge der Lösung	🔰Bandera de la respuesta	🔰Bandeira da resposta	🔰정답 국기	🔰答案的國旗
+356	Expert: half attack	Expert : moitié des dégâts	Profi: halber Angriff	Experto: mitad de ataque	Experiente: metade do ataque	상급자: 공격 절반	高手：攻擊減半
+357	🔰+1 try	🔰+1 essai	🔰+1 Versuch	🔰+1 intento	🔰+1 tentativa	🔰답변 기회 +1회	🔰作答次數+1
+358	🔰Same region counts as correct	🔰Même région = correct	🔰Gleiche Region zählt als richtig	🔰Misma región cuenta como correcto	🔰Mesma região conta como correto	🔰같은 지방도 정답	🔰同地區也算答對
+359	Expert: +1s freeze	Expert : +1 s de gel	Profi: +1 s Einfrieren	Experto: +1 s de congelación	Experiente: +1 s congelado	상급자: 멈춤 +1초	高手：凍結+1秒
+360	🔰Half damage in same region	🔰Moitié des dégâts si même région	🔰Halber Schaden bei gleicher Region	🔰Mitad de daño si misma región	🔰Metade do dano na mesma região	🔰같은 지방이면 대미지 절반	🔰同地區傷害減半
+361	Expert: 1.5× damage	Expert : dégâts ×1,5	Profi: 1,5-facher Schaden	Experto: daño ×1,5	Experiente: dano ×1,5	상급자: 대미지 1.5배	高手：傷害1.5倍
+362	Nickname	Pseudo	Spitzname	Apodo	Apelido	닉네임	暱稱
+363	Nickname (up to 10 characters)	Pseudo (10 caractères max.)	Spitzname (bis 10 Zeichen)	Apodo (hasta 10 caracteres)	Apelido (até 10 caracteres)	닉네임(10자까지)	暱稱（最多10字）
+364	Guest	Invité	Gast	Invitado	Convidado	게스트	訪客
+365	This round's questions	Questions de cette partie	Fragen dieser Runde	Preguntas de esta partida	Perguntas desta partida	이번 문제	本次題目
+366	Easy	Facile	Leicht	Fácil	Fácil	약	弱
+367	Normal	Normal	Normal	Normal	Normal	중	中
+368	Hard	Difficile	Schwer	Difícil	Difícil	강	強
+369	1 vs 1	1 contre 1	1 gegen 1	1 contra 1	1 contra 1	1대1	1對1
+370	4 players	4 joueurs	4 Spieler	4 jugadores	4 jogadores	4인전	4人戰
+371	4 players	À 4	Zu viert	A 4	Em 4	4명이서	4人
+372	10 players	À 10	Zu zehnt	A 10	Em 10	10명이서	10人
+373	2 vs 2	2 contre 2	2 gegen 2	2 contra 2	2 contra 2	2대2	2對2
+374	1 vs 3	1 contre 3	1 gegen 3	1 contra 3	1 contra 3	1대3	1對3
+375	Vs computer (works offline)	Contre l'ordinateur (hors ligne OK)	Gegen den Computer (auch offline)	Contra el ordenador (sin conexión OK)	Contra o computador (funciona offline)	컴퓨터와(오프라인 OK)	與電腦對戰（離線也可）
+376	Other countries' detailed modes…	Modes détaillés d'autres pays…	Detailmodi anderer Länder…	Modos detallados de otros países…	Modos detalhados de outros países…	다른 나라의 상세 편…	其他國家的詳細篇…
+377	CPU race	Course CPU	CPU-Rennen	Carrera CPU	Corrida CPU	CPU 레이스	CPU競速
+378	Ally	Allié	Verbündeter	Aliado	Aliado	동료	隊友
+379	Foe 1	Ennemi 1	Gegner 1	Rival 1	Rival 1	적1	敵人1
+380	Foe 2	Ennemi 2	Gegner 2	Rival 2	Rival 2	적2	敵人2
+381	Foe 3	Ennemi 3	Gegner 3	Rival 3	Rival 3	적3	敵人3
+382	CPU match	Match CPU	CPU-Match	Partida CPU	Partida CPU	CPU전	CPU戰
+383	With friends	Avec des amis	Mit Freunden	Con amigos	Com amigos	친구와	和好友
+384	e.g. K7QM2	ex. K7QM2	z. B. K7QM2	p. ej. K7QM2	ex.: K7QM2	예: K7QM2	例：K7QM2
+385	Create a room	Créer une salle	Raum erstellen	Crear sala	Criar sala	방 만들기	建立房間
+386	The host picks the modes inside the room	L'hôte choisit les modes dans la salle	Der Host wählt die Modi im Raum	El anfitrión elige los modos en la sala	O anfitrião escolhe os modos na sala	출제할 편은 방 안에서 호스트가 정합니다	出題篇章由房主在房間內決定
+387	Join with a code	Rejoindre avec un code	Mit Code beitreten	Unirse con código	Entrar com código	암호로 들어가기	用通關密語加入
+388	Join	Rejoindre	Beitreten	Unirse	Entrar	들어가기	加入
+389	Creating room…	Création de la salle…	Raum wird erstellt…	Creando sala…	Criando sala…	방을 만드는 중…	正在建立房間…
+390	The code is 5 characters	Le code fait 5 caractères	Der Code hat 5 Zeichen	El código tiene 5 caracteres	O código tem 5 caracteres	암호는 5글자입니다	通關密語是5個字
+391	Joining room…	Connexion à la salle…	Raum wird betreten…	Entrando en la sala…	Entrando na sala…	방에 들어가는 중…	正在加入房間…
+392	No room found with that code	Aucune salle avec ce code	Kein Raum mit diesem Code gefunden	No hay ninguna sala con ese código	Nenhuma sala com esse código	그 암호의 방을 찾지 못했습니다	找不到這個通關密語的房間
+393	That room's match has already started	La partie de cette salle a déjà commencé	Das Spiel in diesem Raum hat schon begonnen	La partida de esa sala ya empezó	A partida dessa sala já começou	그 방의 대전은 이미 시작되었습니다	該房間的對戰已經開始
+394	That room is full (up to {0})	Cette salle est pleine (max. {0})	Dieser Raum ist voll (bis {0})	Esa sala está llena (hasta {0})	Essa sala está cheia (até {0})	그 방은 만원입니다({0}명까지)	該房間已滿（最多{0}人）
+395	Looking for opponents…	Recherche d'adversaires…	Suche Gegner…	Buscando rivales…	Procurando adversários…	상대를 찾는 중…	正在尋找對手…
+396	Cancel	Annuler	Abbrechen	Cancelar	Cancelar	그만두기	取消
+397	HP	PV	LP	Vida	Vida	체력	體力
+398	Red team HP	PV équipe rouge	LP Team Rot	Vida del equipo rojo	Vida da equipe vermelha	레드 팀 체력	紅隊體力
+399	Blue team HP	PV équipe bleue	LP Team Blau	Vida del equipo azul	Vida da equipe azul	블루 팀 체력	藍隊體力
+400	Time limit	Limite de temps	Zeitlimit	Tiempo límite	Tempo limite	제한 시간	限制時間
+401	Explanation time (auto-next when it ends)	Durée de l'explication (suivant automatique)	Erklärungszeit (danach automatisch weiter)	Tiempo de explicación (pasa solo al acabar)	Tempo de explicação (avança sozinho)	해설 시간(지나면 자동으로 다음)	解說時間（時間到自動下一題）
+402	Tries per question	Essais par question	Versuche pro Frage	Intentos por pregunta	Tentativas por pergunta	한 문제에 답할 수 있는 횟수	每題可作答次數
+403	×	×	×	×	×	회	次
+404	Freeze time after a mistake	Temps de gel après une erreur	Einfrieren nach einem Fehler	Congelación tras un fallo	Congelamento após erro	틀렸을 때 멈추는 시간	答錯時凍結的時間
+405	Happenings (about once every 10 questions)	Imprévus (environ 1 fois sur 10 questions)	Ereignisse (etwa einmal pro 10 Fragen)	Sucesos (aprox. 1 de cada 10 preguntas)	Imprevistos (cerca de 1 a cada 10 perguntas)	해프닝(10문제에 1번 정도)	突發事件（約每10題發生1次）
+406	Room code	Code de la salle	Raumcode	Código de sala	Código da sala	암호	通關密語
+407	Copy invite link	Copier le lien d'invitation	Einladungslink kopieren	Copiar enlace de invitación	Copiar link de convite	초대 링크 복사	複製邀請連結
+408	Your name (can be changed in the room)	Votre nom (modifiable dans la salle)	Dein Name (im Raum änderbar)	Tu nombre (se puede cambiar en la sala)	Seu nome (pode mudar na sala)	내 이름(방 안에서도 바꿀 수 있어요)	你的名字（在房間內也能修改）
+409	🔰 The host can set handicaps for each player (any number)	🔰 L'hôte peut choisir des handicaps par joueur (autant qu'il veut)	🔰 Der Host kann pro Spieler Handicaps wählen (beliebig viele)	🔰 El anfitrión puede elegir hándicaps por jugador (los que quiera)	🔰 O anfitrião pode escolher handicaps por jogador (quantos quiser)	🔰 핸디캡은 호스트가 사람마다 고를 수 있어요(몇 개든)	🔰房主可為每個人選擇讓分（不限數量）
+410	Question modes (pick any number)	Modes de questions (au choix)	Fragemodi (beliebig viele)	Modos de preguntas (los que quieras)	Modos de perguntas (quantos quiser)	출제할 편(몇 개든 고를 수 있어요)	出題篇章（可多選）
+411	Mode	Mode	Modus	Modo	Modo	모드	模式
+412	Start	Démarrer	Start	Empezar	Começar	시작	開始
+413	Leave room	Quitter la salle	Raum verlassen	Salir de la sala	Sair da sala	방 나가기	離開房間
+414	Challenge me on GEO STUDY! Room code: {0}	Défie-moi sur GEO STUDY ! Code : {0}	Fordere mich bei GEO STUDY heraus! Code: {0}	¡Rétame en GEO STUDY! Código: {0}	Me desafie no GEO STUDY! Código: {0}	GEO STUDY로 승부! 암호: {0}	來GEO STUDY一決勝負！通關密語：{0}
+415	Copied	Copié	Kopiert	Copiado	Copiado	복사했습니다	已複製
+416	Couldn't copy	Copie impossible	Kopieren fehlgeschlagen	No se pudo copiar	Não foi possível copiar	복사하지 못했습니다	無法複製
+417	No handicap	Sans handicap	Kein Handicap	Sin hándicap	Sem handicap	핸디캡 없음	無讓分
+418	 (you)	 (vous)	 (du)	 (tú)	 (você)	 (나)	（你）
+419	🔥Friend matches: {0}-win streak	🔥Matchs entre amis : {0} victoires d'affilée	🔥Freundesspiele: {0} Siege in Folge	🔥Partidas con amigos: {0} victorias seguidas	🔥Partidas com amigos: {0} vitórias seguidas	🔥친구전 {0}연승 중	🔥好友戰 {0}連勝中
+420	Host	Hôte	Host	Anfitrión	Anfitrião	호스트	房主
+421	Found!	Trouvé !	Gefunden!	¡Encontrado!	Encontrado!	찾았습니다!	找到了！
+422	Looking for opponents… {0}s left	Recherche d'adversaires… encore {0} s	Suche Gegner… noch {0} s	Buscando rivales… quedan {0} s	Procurando adversários… faltam {0} s	상대를 찾는 중… 남은 {0}초	正在尋找對手…剩{0}秒
+423	The host chooses modes and game type.	L'hôte choisit les modes et le type de partie.	Der Host wählt Fragemodi und Spielart.	El anfitrión elige los modos y el tipo de partida.	O anfitrião escolhe os modos e o tipo de partida.	호스트가 편과 모드를 고릅니다.	由房主選擇篇章與模式。
+424	{0}{1}/{2} players	{0}{1}/{2} joueurs	{0}{1}/{2} Spieler	{0}{1}/{2} jugadores	{0}{1}/{2} jogadores	{0}{1}/{2}명	{0}{1}/{2}人
+425	Need 2 or more players to start	Il faut au moins 2 joueurs pour démarrer	Zum Starten braucht es mindestens 2 Spieler	Se necesitan 2 o más jugadores para empezar	São necessários 2 ou mais jogadores para começar	2명 이상이면 시작할 수 있어요	2人以上即可開始
+426	Put at least one player on red and one on blue	Placez au moins un joueur en rouge et un en bleu	Mindestens einen Spieler in Rot und einen in Blau einteilen	Pon al menos un jugador en rojo y uno en azul	Coloque pelo menos um jogador no vermelho e um no azul	레드와 블루에 1명 이상씩 나눠 주세요	請把紅隊與藍隊各分配至少1人
+427	Waiting for the host to start…	En attente du départ de l'hôte…	Warte auf den Start durch den Host…	Esperando a que el anfitrión empiece…	Esperando o anfitrião começar…	호스트의 시작을 기다리는 중…	等待房主開始…
+428	{0} allows up to {1} players	{0} : {1} joueurs max.	{0}: bis {1} Spieler	{0} admite hasta {1} jugadores	{0} permite até {1} jogadores	{0}은(는) {1}명까지입니다	{0}最多{1}人
+429	The room is gone	La salle n'existe plus	Der Raum existiert nicht mehr	La sala ya no existe	A sala não existe mais	방이 없어졌습니다	房間已消失
+430	The room filled up while you were reconnecting	La salle s'est remplie pendant la reconnexion	Der Raum wurde während der Neuverbindung voll	La sala se llenó mientras te reconectabas	A sala encheu enquanto você reconectava	다시 연결하는 동안 방이 만원이 되었습니다	重新連線期間房間已滿
+431	Auto-start in {0}:{1} (the room closes if you're alone)	Départ auto dans {0}:{1} (la salle ferme si vous êtes seul)	Autostart in {0}:{1} (allein wird der Raum geschlossen)	Inicio automático en {0}:{1} (si estás solo, la sala se cierra)	Início automático em {0}:{1} (se estiver sozinho, a sala fecha)	{0}:{1} 후 자동 시작(1명이면 방을 닫습니다)	{0}:{1} 後自動開始（只有1人則關閉房間）
+432	Nobody joined within 5 minutes, so the room was closed	Personne n'est venu en 5 minutes : la salle a été fermée	Nach 5 Minuten ist niemand gekommen – der Raum wurde geschlossen	Nadie entró en 5 minutos, así que se cerró la sala	Ninguém entrou em 5 minutos, então a sala foi fechada	5분이 지나도 사람이 모이지 않아 방을 닫았습니다	5分鐘內沒人加入，已關閉房間
+433	The host left, so you left the room	L'hôte est parti : vous avez quitté la salle	Der Host ist weg – du hast den Raum verlassen	El anfitrión se fue, así que saliste de la sala	O anfitrião saiu, então você saiu da sala	호스트가 없어져 방에서 나왔습니다	房主離開了，已離開房間
+434	Friend match	Match entre amis	Freundesspiel	Partida con amigos	Partida com amigos	친구전	好友戰
+435	Back in the match	Retour dans le match	Zurück im Spiel	De vuelta en la partida	De volta à partida	대전으로 돌아왔어요	回到對戰了
+436	Waiting for others… ({0}/{1})	En attente des autres… ({0}/{1})	Warte auf die anderen… ({0}/{1})	Esperando a los demás… ({0}/{1})	Esperando os outros… ({0}/{1})	다른 사람을 기다리는 중…({0}/{1})	等待其他人…（{0}/{1}）
+437	Judging…	Vérification…	Wird ausgewertet…	Comprobando…	Verificando…	판정 중…	判定中…
+438	Rematch (everyone to a new room)	Revanche (tous dans une nouvelle salle)	Revanche (alle in einen neuen Raum)	Revancha (todos a una sala nueva)	Revanche (todos para uma nova sala)	재대결(모두 새 방으로)	再戰（全員進新房間）
+439	Waiting for the host's rematch…	En attente de la revanche de l'hôte…	Warte auf die Revanche des Hosts…	Esperando la revancha del anfitrión…	Esperando a revanche do anfitrião…	호스트의 재대결을 기다리는 중…	等待房主再戰…
+440	When the host presses rematch, you'll move to a new room automatically	Quand l'hôte lance la revanche, vous passez automatiquement dans une nouvelle salle	Drückt der Host auf Revanche, wechselst du automatisch in einen neuen Raum	Cuando el anfitrión pulse revancha, pasarás a una sala nueva automáticamente	Quando o anfitrião tocar em revanche, você vai para uma nova sala automaticamente	호스트가 재대결을 누르면 자동으로 새 방으로 옮겨집니다	房主按下再戰後，會自動移到新房間
+441	A 1-on-1 speed match against someone online now. It starts as soon as an opponent is found. If no one is found within 30 seconds, you'll play against another player's recording (ghost). The modes are random each time and several are mixed (announced at the start).	Un duel rapide en 1 contre 1 avec quelqu'un en ligne. Il commence dès qu'un adversaire est trouvé. Si personne n'est trouvé en 30 secondes, vous affrontez l'enregistrement d'un autre joueur (fantôme). Les modes sont aléatoires et mélangés (annoncés au début).	Ein 1-gegen-1-Schnellduell gegen jemanden, der gerade online ist. Es startet, sobald ein Gegner gefunden ist. Findet sich in 30 Sekunden niemand, spielst du gegen die Aufzeichnung eines anderen Spielers (Geist). Die Modi sind jedes Mal zufällig und gemischt (zu Beginn angesagt).	Un duelo rápido 1 contra 1 con alguien en línea ahora. Empieza en cuanto se encuentra rival. Si no hay nadie en 30 segundos, juegas contra la grabación de otro jugador (fantasma). Los modos son aleatorios y se mezclan varios (se anuncian al inicio).	Um duelo rápido 1 contra 1 com alguém online agora. Começa assim que um adversário é encontrado. Se ninguém aparecer em 30 segundos, você joga contra a gravação de outro jogador (fantasma). Os modos são aleatórios e vários se misturam (anunciados no início).	지금 온라인인 사람과 1대1 빠른 대결을 합니다. 상대를 찾으면 바로 시작합니다. 30초가 지나도 찾지 못하면 다른 사람의 기록(고스트)과 대전합니다. 출제 편은 매번 랜덤이며 여러 편이 섞입니다(처음에 발표).	和目前在線的人進行1對1搶答對決。找到對手就立刻開始。30秒內沒找到，就和其他人的紀錄（幽靈）對戰。出題篇章每次隨機，會混合多個篇章（開始時公布）。
+442	Find an opponent	Trouver un adversaire	Gegner suchen	Buscar rival	Procurar adversário	상대 찾기	尋找對手
+443	Connecting…	Connexion…	Verbinde…	Conectando…	Conectando…	연결하는 중…	連線中…
+444	No opponent found, so you'll play a ghost…	Aucun adversaire trouvé : vous affrontez un fantôme…	Kein Gegner gefunden – du spielst gegen einen Geist…	No se encontró rival: jugarás contra un fantasma…	Nenhum adversário encontrado: você jogará contra um fantasma…	상대를 찾지 못해 고스트와 대전합니다…	沒找到對手，將和幽靈對戰…
+445	 (ghost)	 (fantôme)	 (Geist)	 (fantasma)	 (fantasma)	 (고스트)	（幽靈）
+446	Ghost (CPU)	Fantôme (CPU)	Geist (CPU)	Fantasma (CPU)	Fantasma (CPU)	고스트(CPU)	幽靈（CPU）
+447	Couldn't copy. Long-press the text above to copy it	Copie impossible. Appuyez longuement sur le texte ci-dessus pour le copier	Kopieren fehlgeschlagen. Text oben lange drücken, um ihn zu kopieren	No se pudo copiar. Mantén pulsado el texto de arriba para copiarlo	Não foi possível copiar. Toque e segure o texto acima para copiar	복사하지 못했어요. 위의 글자를 길게 눌러 복사하세요	無法複製。請長按上方文字複製
+448	✅ Installed	✅ Installée	✅ Installiert	✅ Instalada	✅ Instalado	✅ 다운로드 완료	✅ 已下載
+449	📲 Add to home screen (as an app)	📲 Ajouter à l'écran d'accueil (comme une appli)	📲 Zum Startbildschirm hinzufügen (als App)	📲 Añadir a la pantalla de inicio (como app)	📲 Adicionar à tela inicial (como app)	📲 홈 화면에 추가(앱으로 만들기)	📲 加到主畫面（變成App）
+450	Couldn't load. Check your connection and press again.	Chargement impossible. Vérifiez la connexion et réessayez.	Laden fehlgeschlagen. Verbindung prüfen und erneut drücken.	No se pudo cargar. Revisa la conexión y vuelve a pulsar.	Não foi possível carregar. Verifique a conexão e toque de novo.	불러오지 못했어요. 통신을 확인하고 다시 눌러 주세요.	無法載入。請確認網路後再按一次。
+451	Couldn't load the map. Please reload.	Impossible de charger la carte. Rechargez la page.	Karte konnte nicht geladen werden. Bitte neu laden.	No se pudo cargar el mapa. Recarga la página.	Não foi possível carregar o mapa. Recarregue a página.	지도를 불러오지 못했어요. 새로고침하세요.	無法載入地圖。請重新整理。
+452	Short	Court	Kurz	Corto	Curto	쇼트	短髮
+453	Bob	Carré	Bob	Melena	Chanel	단발	鮑伯頭
+454	Long	Long	Lang	Largo	Longo	롱	長髮
+455	Spiky	En pointes	Stachelig	De punta	Espetado	삐죽삐죽	刺蝟頭
+456	Side part	Raie sur le côté	Seitenscheitel	Raya al lado	Repartido	가르마	旁分
+457	Ponytail	Queue de cheval	Pferdeschwanz	Coleta	Rabo de cavalo	포니테일	馬尾
+458	Bun	Chignon	Dutt	Moño	Coque	똥머리	丸子頭
+459	Curly	Bouclé	Lockig	Rizado	Cacheado	곱슬	捲髮
+460	Afro	Afro	Afro	Afro	Black power	아프로	爆炸頭
+461	Mohawk	Iroquois	Irokese	Cresta	Moicano	모히칸	莫西干頭
+462	T-shirt	T-shirt	T-Shirt	Camiseta	Camiseta	티셔츠	T恤
+463	Red T-shirt	T-shirt rouge	Rotes T-Shirt	Camiseta roja	Camiseta vermelha	빨간 티셔츠	紅色T恤
+464	Stripes	Rayures	Streifen	Rayas	Listras	줄무늬	條紋
+465	Hoodie	Sweat à capuche	Kapuzenpulli	Sudadera con capucha	Moletom	후드티	帽T
+466	Shirt and tie	Chemise et cravate	Hemd und Krawatte	Camisa y corbata	Camisa e gravata	셔츠와 넥타이	襯衫與領帶
+467	Overalls	Salopette	Latzhose	Peto	Macacão	멜빵바지	吊帶褲
+468	Winter sweater	Pull d'hiver	Winterpullover	Jersey de invierno	Suéter de inverno	겨울 스웨터	冬季毛衣
+469	Red uniform	Maillot rouge	Rotes Trikot	Uniforme rojo	Uniforme vermelho	빨간 유니폼	紅色隊服

@@ -1,0 +1,239 @@
+1160	{0} banners	{0} bannières	{0} Banner	{0} banners	{0} banners	배너 {0}개	{0}個橫幅
+1161	{0} avatar parts	{0} pièces d'avatar	{0} Avatar-Teile	{0} piezas de avatar	{0} peças de avatar	아바타 부품 {0}개	{0}個虛擬形象零件
+1162	 and 	 et 	 und 	 y 	 e 	과 	和
+1163	New {0} unlocked	Nouveau : {0} débloqué	Neu freigeschaltet: {0}	Nuevo desbloqueado: {0}	Novo desbloqueado: {0}	새 {0}를 쓸 수 있게 되었어요	已可使用新的{0}
+1164	Europe	Europe	Europa	Europa	Europa	유럽	歐洲
+1165	Oceania	Océanie	Ozeanien	Oceanía	Oceania	오세아니아	大洋洲
+1166	Driving side	Côté de conduite	Fahrseite	Lado de conducción	Mão de direção	통행 방향	行駛方向
+1167	Right	Droite	Rechts	Derecha	Direita	우측	右側
+1168	Left	Gauche	Links	Izquierda	Esquerda	좌측	左側
+1169	Hemisphere	Hémisphère	Hemisphäre	Hemisferio	Hemisfério	반구	半球
+1170	Northern Hemisphere	Hémisphère nord	Nordhalbkugel	Hemisferio norte	Hemisfério norte	북반구	北半球
+1171	N	N	N	N	N	북	北
+1172	Southern Hemisphere	Hémisphère sud	Südhalbkugel	Hemisferio sur	Hemisfério sul	남반구	南半球
+1173	S	S	S	S	S	남	南
+1174	Latin	Latin	Lateinisch	Latino	Latino	라틴	拉丁
+1175	Cyrillic	Cyrillique	Kyrillisch	Cirílico	Cirílico	키릴	西里爾
+1176	Other	Autre	Sonstige	Otro	Outro	그 밖	其他
+1177	Asian scripts	Écritures asiatiques	Asiatische Schriften	Escrituras asiáticas	Escritas asiáticas	아시아 문자	亞洲文字
+1178	English	Anglais	Englisch	Inglés	Inglês	영어	英語
+1179	Non-English-speaking	Non anglophone	Nicht englischsprachig	No anglófono	Não anglófono	비영어권	非英語圈
+1180	Non-English	Non anglais	Nicht Englisch	No inglés	Não inglês	비영어	非英語
+1181	English-speaking	Anglophone	Englischsprachig	Anglófono	Anglófono	영어권	英語圈
+1183	Flag #{0}	Drapeau n°{0}	Flagge Nr. {0}	Bandera n.º {0}	Bandeira nº {0}	{0}번째 국기	第{0}面國旗
+1184	{0} ({1} pts)	{0} ({1} pts)	{0} ({1} P)	{0} ({1} pts)	{0} ({1} pts)	{0}({1}점)	{0}（{1}分）
+1185	Combos	Combinaisons	Kombinationen	Combinaciones	Combinações	역	役
+1186	{0} cards	{0} cartes	{0} Karten	{0} cartas	{0} cartas	{0}장	{0}張
+1187	Country group	Groupe de pays	Ländergruppe	Grupo de países	Grupo de países	나라 그룹	國家群組
+1188	Countries with similar flags	Pays aux drapeaux similaires	Länder mit ähnlichen Flaggen	Países con banderas parecidas	Países com bandeiras parecidas	국기가 비슷한 나라	國旗相似的國家
+1189	{0} countries	{0} pays	{0} Länder	{0} países	{0} países	{0}개국	{0}國
+1190	Features & base points	Caractéristiques et points de base	Merkmale & Grundpunkte	Rasgos y puntos base	Características e pontos base	특징과 기본점	特徵與基本分
+1191	Rarer features score more. Small numbers are country counts	Plus une caractéristique est rare, plus elle rapporte. Les petits nombres = nombre de pays	Seltenere Merkmale bringen mehr. Kleine Zahlen = Anzahl der Länder	Los rasgos más raros dan más puntos. Los números pequeños son el número de países	Características mais raras valem mais. Números pequenos = quantidade de países	적은 특징일수록 점수가 높아요. 작은 숫자는 나라 수	越少見的特徵分數越高。小數字是國家數
+1192	Combo multiplier	Multiplicateur de combo	Combo-Multiplikator	Multiplicador de combo	Multiplicador de combo	콤보 배율	連擊倍率
+1193	How many cards in a row share the same feature	Combien de cartes d'affilée partagent la même caractéristique	Wie viele Karten in Folge dasselbe Merkmal teilen	Cuántas cartas seguidas comparten el mismo rasgo	Quantas cartas seguidas têm a mesma característica	같은 특징이 끊기지 않고 몇 장 이어졌는지	相同特徵不間斷地連了幾張
+1194	Special combos (25)	Combinaisons spéciales (25)	Spezialkombinationen (25)	Combinaciones especiales (25)	Combinações especiais (25)	특수 역(25개)	特殊役（25個）
+1195	Bonus when countries of the same group sit side by side. Same multiplier as above	Bonus si des pays du même groupe sont côte à côte. Même multiplicateur que ci-dessus	Bonus, wenn Länder derselben Gruppe nebeneinander liegen. Gleicher Multiplikator wie oben	Bonus si países del mismo grupo quedan juntos. Mismo multiplicador que arriba	Bônus quando países do mesmo grupo ficam lado a lado. Mesmo multiplicador acima	같은 그룹의 나라가 이웃하면 보너스. 배율은 위와 같아요	同群組的國家相鄰就有獎勵。倍率同上
+1196	Geo Combo	Geo Combo	Geo Combo	Geo Combo	Geo Combo	지오 콤보	Geo Combo
+1197	Line up country cards and link their features	Alignez des cartes pays et reliez leurs caractéristiques	Länderkarten auslegen und Merkmale verbinden	Alinea cartas de países y enlaza sus rasgos	Alinhe cartas de países e ligue suas características	나라 카드를 늘어놓아 특징을 잇기	排列國家卡牌，串連特徵
+1198	How features are shown	Affichage des caractéristiques	Anzeige der Merkmale	Cómo se muestran los rasgos	Como as características aparecem	특징 표시 방법	特徵的顯示方式
+1199	Flags only	Drapeaux seulement	Nur Flaggen	Solo banderas	Só bandeiras	국기만	只有國旗
+1200	Features are written on the cards	Les caractéristiques sont écrites sur les cartes	Die Merkmale stehen auf den Karten	Los rasgos están escritos en las cartas	As características estão escritas nas cartas	카드에 특징이 적혀 있어요	卡牌上寫有特徵
+1201	Country names and features stay secret until the reveal. Good practice for learning flags	Noms et caractéristiques restent secrets jusqu'à la révélation. Bon entraînement pour les drapeaux	Ländernamen und Merkmale bleiben bis zur Aufdeckung geheim. Gutes Training für Flaggen	Los nombres y rasgos son secretos hasta revelarlos. Buena práctica para aprender banderas	Nomes e características ficam secretos até a revelação. Bom treino para bandeiras	나라 이름과 특징은 공개 때까지 비밀. 국기를 외우는 연습이 돼요	國名與特徵在公開前保密。可練習記國旗
+1202	Each player gets 6 country cards. Line them up in a row; 	Chaque joueur reçoit 6 cartes pays. Alignez-les ; 	Jeder bekommt 6 Länderkarten. Lege sie in eine Reihe; 	Se reparten 6 cartas de países. Ponlas en fila; 	Cada um recebe 6 cartas de países. Coloque-as em fila; 	나라 카드를 6장씩 나눠 줘요. 1줄로 늘어놓아	每人發6張國家卡牌。排成一列，
+1203	matching features side by side	des caractéristiques identiques côte à côte	gleiche Merkmale nebeneinander	rasgos iguales juntos	características iguais lado a lado	같은 특징이 이웃하면	相同特徵相鄰
+1204	 score points	 rapportent des points	 bringen Punkte	 dan puntos	 dão pontos	 득점	就得分
+1205	There are 5 features: region, driving side, hemisphere, script, English-speaking. Every feature is counted on the same order	5 caractéristiques : région, côté de conduite, hémisphère, écriture, anglophone. Toutes sont comptées sur le même ordre	5 Merkmale: Region, Fahrseite, Hemisphäre, Schrift, englischsprachig. Alle werden in derselben Reihenfolge gezählt	Hay 5 rasgos: región, lado de conducción, hemisferio, escritura, anglófono. Todos se cuentan sobre el mismo orden	São 5 características: região, mão de direção, hemisfério, escrita, anglófono. Todas contam na mesma ordem	특징은 5가지: 지역·통행 방향·반구·문자·영어권. 어느 특징이든 같은 순서로 셉니다	特徵有5種：地區・行駛方向・半球・文字・英語圈。所有特徵都以同一排列順序計算
+1206	Points = base × multiplier. Rarer features have higher base points, and longer chains raise the multiplier	Points = base × multiplicateur. Les caractéristiques rares valent plus, les longues chaînes augmentent le multiplicateur	Punkte = Grundwert × Multiplikator. Seltene Merkmale haben höhere Grundpunkte, längere Ketten erhöhen den Multiplikator	Puntos = base × multiplicador. Los rasgos raros tienen más puntos base y las cadenas largas suben el multiplicador	Pontos = base × multiplicador. Características raras têm mais pontos base e cadeias longas aumentam o multiplicador	점수는 「기본점 × 배율」. 적은 특징일수록 기본점이 높고, 길게 이어질수록 배율이 올라가요	分數＝「基本分×倍率」。越少見的特徵基本分越高，連得越長倍率越高
+1207	In turn, swap one card from your hand with a "table card", or discard and draw from the deck. You may also do nothing. Played cards stay on the table for others to take (3 turns each with 2 players, 2 each with 3–4)	À tour de rôle, échangez une carte de votre main avec une « carte du centre », ou défaussez et piochez. Vous pouvez aussi passer. Les cartes jouées restent au centre pour les autres (3 tours chacun à 2, 2 tours à 3–4)	Reihum eine Handkarte gegen eine „Tischkarte“ tauschen oder abwerfen und vom Stapel ziehen. Man kann auch aussetzen. Gespielte Karten bleiben auf dem Tisch für die anderen (zu zweit je 3, zu dritt/viert je 2 Züge)	Por turnos, cambia una carta de tu mano por una «carta de la mesa», o descarta y roba del mazo. También puedes no hacer nada. Las cartas jugadas quedan en la mesa para los demás (3 turnos cada uno con 2, 2 con 3–4)	Na sua vez, troque uma carta da mão por uma "carta da mesa", ou descarte e compre do baralho. Também pode passar. As cartas jogadas ficam na mesa para os outros (3 vezes cada com 2, 2 vezes com 3–4)	순서대로 손패 1장을 「필드 카드」와 교환하거나, 버리고 덱에서 뽑아요. 안 해도 돼요. 낸 카드는 필드에 남고 다른 사람도 가져갈 수 있어요(2명이면 3번씩, 3·4명이면 2번씩)	依序把1張手牌和「場上的牌」交換，或丟掉後從牌堆抽牌。也可以不做。打出的牌會留在場上，其他人也能拿（2人各3次，3・4人各2次）
+1208	After swapping, everyone rearranges and reveals at the same time. Countries of the same group side by side (like Nordic or crescent flags) give a 	Après les échanges, tout le monde réorganise et révèle en même temps. Des pays du même groupe côte à côte (drapeaux nordiques, croissants…) donnent un 	Nach dem Tauschen ordnen alle gleichzeitig um und decken auf. Länder derselben Gruppe nebeneinander (z. B. nordische oder Halbmond-Flaggen) geben einen 	Tras los cambios, todos reordenan y revelan a la vez. Países del mismo grupo juntos (banderas nórdicas, con media luna…) dan un 	Depois das trocas, todos reorganizam e revelam ao mesmo tempo. Países do mesmo grupo lado a lado (bandeiras nórdicas, com crescente…) dão 	교환이 끝나면 전원이 동시에 재배치해 공개. 북유럽이나 초승달 국기 등 같은 그룹이 이웃하면 	交換結束後，全員同時重新排列並公開。北歐或新月國旗等同群組相鄰，就有
+1209	special combo	bonus de combinaison spéciale	Spezialkombinations-	combo especial	bônus de combinação especial	특수 역	特殊役
+1210	 bonus	 	Bonus	 bonus	 	 보너스	的獎勵
+1211	4 rounds with 2 or 4 players, 3 rounds with 3. Highest total wins	4 manches à 2 ou 4 joueurs, 3 manches à 3. Le plus haut total gagne	4 Runden zu zweit oder viert, 3 Runden zu dritt. Die höchste Summe gewinnt	4 rondas con 2 o 4 jugadores, 3 con 3. Gana el total más alto	4 rodadas com 2 ou 4 jogadores, 3 com 3. Vence o maior total	2명·4명은 4라운드, 3명은 3라운드. 합계 점수가 가장 많은 사람이 승리	2人・4人為4回合，3人為3回合。總分最高者獲勝
+1212	Move cards by dragging or double-tapping (card to move → target spot). Long-press to see detailed features	Déplacez les cartes en glissant ou en touchant deux fois (carte → emplacement). Appui long pour voir les détails	Karten ziehen oder zweimal tippen (Karte → Zielplatz). Lange drücken für Details	Mueve cartas arrastrando o tocando dos veces (carta → lugar). Mantén pulsado para ver los rasgos	Mova cartas arrastando ou tocando duas vezes (carta → lugar). Toque longo mostra os detalhes	카드는 드래그하거나 2번 탭(옮길 카드 → 놓을 곳)으로 움직여요. 길게 누르면 자세한 특징을 볼 수 있어요	卡牌可用拖曳或點兩下（要移動的牌→要放的位置）移動。長按可查看詳細特徵
+1213	Score table · list of special combos	Tableau des points · liste des combinaisons spéciales	Punktetabelle · Liste der Spezialkombinationen	Tabla de puntos · lista de combinaciones especiales	Tabela de pontos · lista de combinações especiais	점수표·특수 역 목록	分數表・特殊役一覽
+1214	Original: kogayoshihiro "GeoCombo"	Original : kogayoshihiro « GeoCombo »	Original: kogayoshihiro „GeoCombo“	Original: kogayoshihiro «GeoCombo»	Original: kogayoshihiro "GeoCombo"	원안: kogayoshihiro 『GeoCombo』	原案：kogayoshihiro『GeoCombo』
+1215	Rearrange	Réorganiser	Umordnen	Reordenar	Reorganizar	재배치	重新排列
+1216	Swaps {0}/{1}	Échanges {0}/{1}	Tausch {0}/{1}	Cambios {0}/{1}	Trocas {0}/{1}	교환 {0}/{1}	交換 {0}/{1}
+1217	Round {0}	Manche {0}	Runde {0}	Ronda {0}	Rodada {0}	제{0}라운드	第{0}回合
+1218	Deck {0}	Pioche {0}	Stapel {0}	Mazo {0}	Baralho {0}	덱 {0}장	牌堆 {0}張
+1219	Score table	Tableau des points	Punktetabelle	Tabla de puntos	Tabela de pontos	점수표	分數表
+1220	Table cards	Cartes du centre	Tischkarten	Cartas de la mesa	Cartas da mesa	필드 카드	場上的牌
+1221	Tap a card to see that country's combos	Touchez une carte pour voir ses combinaisons	Tippe auf eine Karte, um die Kombinationen des Landes zu sehen	Toca una carta para ver las combinaciones de ese país	Toque numa carta para ver as combinações do país	카드를 누르면 그 나라의 역이 나와요	點選卡牌會顯示該國的役
+1222	 ({0} in hand)	 ({0} en main)	 ({0} auf der Hand)	 ({0} en la mano)	 ({0} na mão)	 (손패에 {0}장)	（手牌中{0}張）
+1223	Combos for {0}: {1}	Combinaisons de {0} : {1}	Kombinationen für {0}: {1}	Combinaciones de {0}: {1}	Combinações de {0}: {1}	{0}의 역: {1}	{0}的役：{1}
+1224	With the current order	Avec l'ordre actuel	Mit der aktuellen Reihenfolge	Con el orden actual	Com a ordem atual	지금 배치로	以目前的排列
+1225	 pts	 pts	 P	 pts	 pts	점	分
+1226	Swap these 2 cards	Échanger ces 2 cartes	Diese 2 Karten tauschen	Cambiar estas 2 cartas	Trocar estas 2 cartas	이 2장을 교환	交換這2張
+1227	Pick one from your hand and one from the table	Choisissez une carte de la main et une du centre	Wähle eine Hand- und eine Tischkarte	Elige una de tu mano y una de la mesa	Escolha uma da mão e uma da mesa	손패와 필드에서 1장씩 고르기	手牌和場上各選1張
+1228	Draw from the deck	Piocher	Vom Stapel ziehen	Robar del mazo	Comprar do baralho	덱에서 뽑기	從牌堆抽牌
+1229	Pass	Passer	Passen	Pasar	Passar	패스	跳過
+1230	Confirm this order	Valider cet ordre	Diese Reihenfolge bestätigen	Confirmar este orden	Confirmar esta ordem	이 배치로 결정	以此排列確定
+1231	Swap one card from your hand with one on the table	Échanger une carte de la main avec une du centre	Eine Handkarte gegen eine Tischkarte tauschen	Cambia una carta de tu mano por una de la mesa	Troque uma carta da mão por uma da mesa	손패 1장과 필드 1장을 교환	1張手牌與場上1張交換
+1232	Played {0}, took {1}	A joué {0}, a pris {1}	{0} gespielt, {1} genommen	Jugó {0} y tomó {1}	Jogou {0} e pegou {1}	{0}를 내고 {1}를 가져갔다	打出{0}，拿走{1}
+1233	Discarded {0}, drew {1}	A défaussé {0}, a pioché {1}	{0} abgeworfen, {1} gezogen	Descartó {0} y robó {1}	Descartou {0} e comprou {1}	{0}를 버리고 {1}를 뽑았다	丟掉{0}，抽到{1}
+1234	Discarded one and drew from the deck	A défaussé une carte et pioché	Eine abgeworfen und vom Stapel gezogen	Descartó una y robó del mazo	Descartou uma e comprou do baralho	1장 버리고 덱에서 뽑았다	丟掉1張，從牌堆抽牌
+1235	{0} swaps first	{0} commence les échanges	{0} tauscht zuerst	{0} cambia primero	{0} troca primeiro	{0}부터 교환합니다	從{0}開始交換
+1236	Your turn	À vous	Du bist dran	Tu turno	Sua vez	당신의 차례	輪到你
+1237	Look at the flags and choose a card to swap	Regardez les drapeaux et choisissez une carte à échanger	Sieh dir die Flaggen an und wähle eine Karte zum Tauschen	Mira las banderas y elige una carta para cambiar	Veja as bandeiras e escolha uma carta para trocar	국기를 보고 교환할 카드를 고르세요	看國旗，選擇要交換的牌
+1238	Pick one card from your hand and one from the table to swap	Choisissez une carte de la main et une du centre à échanger	Wähle eine Hand- und eine Tischkarte zum Tauschen	Elige una carta de tu mano y una de la mesa para cambiar	Escolha uma carta da mão e uma da mesa para trocar	손패 1장과 필드 카드 1장을 골라 교환	選1張手牌和1張場上的牌交換
+1239	{0}'s turn	Au tour de {0}	{0} ist dran	Turno de {0}	Vez de {0}	{0}의 차례	輪到{0}
+1240	You can rearrange your hand while waiting	Vous pouvez réorganiser votre main en attendant	Du kannst deine Hand beim Warten umordnen	Puedes reordenar tu mano mientras esperas	Você pode reorganizar a mão enquanto espera	기다리는 동안에도 손패를 재배치할 수 있어요	等待時也能重新排列手牌
+1241	Swapped	Échangé	Getauscht	Cambiado	Trocado	교환했어요	已交換
+1242	Passed	Passé	Gepasst	Pasó	Passou	패스했어요	已跳過
+1243	Put countries with the same feature next to each other. Points stay secret until the reveal	Placez côte à côte les pays ayant la même caractéristique. Les points restent secrets jusqu'à la révélation	Lege Länder mit gleichem Merkmal nebeneinander. Die Punkte bleiben bis zur Aufdeckung geheim	Pon juntos los países con el mismo rasgo. Los puntos son secretos hasta revelarlos	Coloque juntos países com a mesma característica. Os pontos ficam secretos até a revelação	같은 특징의 나라가 이웃하도록. 점수는 공개 때까지 비밀	讓相同特徵的國家相鄰。分數在公開前保密
+1244	Drag cards or double-tap to move them	Glissez les cartes ou touchez deux fois pour les déplacer	Karten ziehen oder zweimal tippen zum Verschieben	Arrastra las cartas o toca dos veces para moverlas	Arraste as cartas ou toque duas vezes para mover	카드를 드래그하거나 2번 탭으로 움직이기	拖曳卡牌或點兩下來移動
+1245	Round {0} results	Résultats de la manche {0}	Ergebnis Runde {0}	Resultados de la ronda {0}	Resultados da rodada {0}	제{0}라운드 결과	第{0}回合結果
+1246	Reveal!	Révélation !	Aufdecken!	¡Revelación!	Revelar!	공개!	公開！
+1247	The best order would give {0} pts	Le meilleur ordre donnerait {0} pts	Die beste Reihenfolge ergäbe {0} P	El mejor orden daría {0} pts	A melhor ordem daria {0} pts	가장 좋은 배치라면 {0}점	最佳排列為{0}分
+1248	⭐ That's the best order!	⭐ C'est le meilleur ordre !	⭐ Das ist die beste Reihenfolge!	⭐ ¡Es el mejor orden!	⭐ É a melhor ordem!	⭐ 가장 좋은 배치예요!	⭐ 這是最佳排列！
+1249	Round {0}: {1} pts (#{2})	Manche {0} : {1} pts ({2}e)	Runde {0}: {1} P (Platz {2})	Ronda {0}: {1} pts (n.º {2})	Rodada {0}: {1} pts ({2}º)	제{0}라운드: {1}점({2}위)	第{0}回合：{1}分（第{2}名）
+1250	1st this round!	1er de cette manche !	Erster in dieser Runde!	¡1.º en esta ronda!	1º nesta rodada!	이번 라운드 1위!	本回合第1名！
+1251	1st: {0}	1er : {0}	Erster: {0}	1.º: {0}	1º: {0}	1위는 {0}	第1名是{0}
+1252	Long-press a card to see its detailed features	Appui long sur une carte pour voir les détails	Karte lange drücken, um die Details zu sehen	Mantén pulsada una carta para ver sus rasgos	Toque longo numa carta mostra os detalhes	카드를 길게 누르면 자세한 특징을 볼 수 있어요	長按卡牌可查看詳細特徵
+1253	Next round	Manche suivante	Nächste Runde	Siguiente ronda	Próxima rodada	다음 라운드로	前往下一回合
+1254	To results	Vers les résultats	Zum Ergebnis	Ver resultados	Ver resultados	결과로	前往結果
+1255	Best order {0} times	Meilleur ordre {0} fois	Beste Reihenfolge {0}-mal	Mejor orden {0} veces	Melhor ordem {0} vezes	가장 좋은 배치 {0}회	最佳排列{0}次
+1256	Total: {0} pts{1}	Total : {0} pts{1}	Gesamt: {0} P{1}	Total: {0} pts{1}	Total: {0} pts{1}	합계: {0}점{1}	總計：{0}分{1}
+1257	 (flags only)	 (drapeaux seulement)	 (nur Flaggen)	 (solo banderas)	 (só bandeiras)	 (국기만)	（只有國旗）
+1258	{0} pts{1}	{0} pts{1}	{0} P{1}	{0} pts{1}	{0} pts{1}	{0}점{1}	{0}分{1}
+1259	Sea	Mer	Meer	Mar	Mar	바다	海
+1260	Island nations and countries surrounded by sea	Îles et pays entourés par la mer	Inselstaaten und vom Meer umgebene Länder	Países insulares y rodeados de mar	Países insulares e cercados pelo mar	섬나라와 바다로 둘러싸인 나라	島國與被海包圍的國家
+1261	Mountains	Montagne	Berge	Montaña	Montanha	산	山
+1262	Countries with high mountains	Pays avec de hautes montagnes	Länder mit hohen Bergen	Países con montañas altas	Países com montanhas altas	높은 산이 있는 나라	有高山的國家
+1263	Desert	Désert	Wüste	Desierto	Deserto	사막	沙漠
+1264	Countries with deserts	Pays avec des déserts	Länder mit Wüsten	Países con desiertos	Países com desertos	사막이 있는 나라	有沙漠的國家
+1265	Snow	Neige	Schnee	Nieve	Neve	눈	雪
+1266	Cold, snowy countries	Pays froids et enneigés	Kalte, schneereiche Länder	Países fríos y nevados	Países frios e com muita neve	추워서 눈이 많은 나라	寒冷多雪的國家
+1267	Normal stadium	Stade normal	Normales Stadion	Estadio normal	Estádio normal	보통 스타디움	普通競技場
+1268	Same conditions for every country	Mêmes conditions pour tous	Gleiche Bedingungen für alle Länder	Mismas condiciones para todos	Mesmas condições para todos	모든 나라가 같은 조건	所有國家條件相同
+1269	Sea stadium	Stade maritime	Meeresstadion	Estadio marino	Estádio do mar	바다 스타디움	海洋競技場
+1270	Favors island nations. Others lose spin in the water in the middle	Avantage aux îles. Les autres perdent de la rotation dans l'eau au centre	Begünstigt Inselstaaten. Andere verlieren im Wasser in der Mitte Drehung	Favorece a países insulares. Los demás pierden giro en el agua del centro	Favorece países insulares. Os outros perdem giro na água do centro	섬나라에 유리. 다른 나라는 가운데 물에서 회전이 떨어져요	對島國有利。其他國家在中央水域會轉速下降
+1271	Mountain stadium	Stade montagne	Bergstadion	Estadio de montaña	Estádio da montanha	산 스타디움	山岳競技場
+1272	Favors countries with high mountains. Others roll off the mountain in the middle	Avantage aux pays montagneux. Les autres dégringolent de la montagne au centre	Begünstigt Länder mit hohen Bergen. Andere rollen vom Berg in der Mitte	Favorece a países con montañas altas. Los demás ruedan desde la montaña del centro	Favorece países com montanhas altas. Os outros rolam da montanha do centro	높은 산이 있는 나라에 유리. 다른 나라는 가운데 산에서 굴러떨어져요	對有高山的國家有利。其他國家會從中央山上滾落
+1273	Desert stadium	Stade désert	Wüstenstadion	Estadio desértico	Estádio do deserto	사막 스타디움	沙漠競技場
+1274	Favors countries with deserts. Others stop early in the sand	Avantage aux pays désertiques. Les autres s'arrêtent vite dans le sable	Begünstigt Länder mit Wüsten. Andere stoppen schnell im Sand	Favorece a países con desiertos. Los demás se frenan pronto en la arena	Favorece países com desertos. Os outros param cedo na areia	사막이 있는 나라에 유리. 다른 나라는 모래에서 빨리 멈춰요	對有沙漠的國家有利。其他國家在沙中會很快停下
+1275	Ice stadium	Stade de glace	Eisstadion	Estadio de hielo	Estádio de gelo	얼음 스타디움	冰上競技場
+1276	Favors snowy countries. Slippery, easy to fly out of the ring	Avantage aux pays enneigés. Glissant, on sort facilement	Begünstigt Schneeländer. Rutschig, man fliegt leicht hinaus	Favorece a países nevados. Resbala y es fácil salirse	Favorece países com neve. Escorregadio, fácil sair da arena	눈 나라에 유리. 미끄러워 장외로 튀어 나가기 쉬워요	對雪國有利。很滑，容易飛出場外
+1277	Iron Wall	Mur de fer	Eisenwand	Muro de hierro	Muralha de ferro	철벽	鐵壁
+1278	Unbreakable and heavier for 2 seconds. Right before a hit	Incassable et plus lourd pendant 2 s. Juste avant un choc	2 Sekunden unzerstörbar und schwerer. Kurz vor dem Aufprall	Irrompible y más pesado 2 s. Justo antes de un choque	Inquebrável e mais pesado por 2 s. Logo antes de um choque	2초간 부서지지 않고 무거워져요. 부딪히기 직전에	2秒內不會壞且變重。在撞擊前使用
+1279	Big Spin	Grande rotation	Großer Wirbel	Gran giro	Grande giro	대회전	大回轉
+1280	Double attack for 2 seconds. When the opponent is close	Attaque doublée pendant 2 s. Quand l'adversaire est proche	2 Sekunden doppelter Angriff. Wenn der Gegner nah ist	Ataque doble 2 s. Cuando el rival está cerca	Ataque dobrado por 2 s. Quando o adversário está perto	2초간 공격 2배. 상대가 가까울 때	2秒內攻擊2倍。對手靠近時使用
+1281	Charge	Charge	Ansturm	Embestida	Investida	돌격	突擊
+1282	Ram the nearest opponent. When they're at the edge	Percutez l'adversaire le plus proche. Quand il est au bord	Ramme den nächsten Gegner. Wenn er am Rand ist	Embiste al rival más cercano. Cuando está en el borde	Acerte o adversário mais próximo. Quando ele está na borda	가장 가까운 상대에게 몸통 박치기. 상대가 가장자리에 있을 때	撞向最近的對手。對手在邊緣時使用
+1283	Shockwave	Onde de choc	Schockwelle	Onda expansiva	Onda de choque	충격파	衝擊波
+1284	Knock back everyone around. When surrounded	Repousse tout le monde autour. Quand on est entouré	Stößt alle in der Nähe weg. Wenn du umzingelt bist	Repele a todos alrededor. Cuando te rodean	Empurra todos ao redor. Quando cercado	주위를 튕겨 내요. 둘러싸였을 때	彈飛周圍。被包圍時使用
+1285	Revive	Renaissance	Erholung	Revivir	Reviver	부활	復活
+1286	Restore spin and body. When weakened	Restaure rotation et corps. Quand on faiblit	Stellt Drehung und Körper wieder her. Wenn du geschwächt bist	Recupera giro y cuerpo. Cuando estás débil	Recupera giro e corpo. Quando enfraquecido	회전과 몸을 회복. 약해졌을 때	回復轉速與身體。虛弱時使用
+1287	Jump to dodge and land on the opponent. When in danger	Saute pour esquiver et retombe sur l'adversaire. En cas de danger	Springen, ausweichen und auf dem Gegner landen. In Gefahr	Salta para esquivar y cae sobre el rival. En peligro	Pula para desviar e cai sobre o adversário. Em perigo	뛰어올라 피하고 상대 위에 떨어져요. 위험할 때	跳起閃避並落在對手上方。危險時使用
+1288	Weight	Poids	Gewicht	Peso	Peso	무게	重量
+1289	Stamina	Endurance	Ausdauer	Aguante	Resistência	끈기	耐力
+1290	Attack	Attaque	Angriff	Ataque	Ataque	공격	攻擊
+1291	Country Tops	Toupies pays	Länderkreisel	Peonzas país	Piões país	나라 팽이	國家陀螺
+1292	Crash country-shaped tops into each other	Faites s'entrechoquer des toupies en forme de pays	Länderförmige Kreisel prallen aufeinander	Choca peonzas con forma de país	Faça piões em forma de país se chocarem	나라 모양 팽이를 서로 부딪치기	讓國家形狀的陀螺互相碰撞
+1293	Pick 1 of 14 countries and spin. You lose if it stops, breaks or leaves the ring. Last one spinning wins	Choisissez 1 pays parmi 14 et lancez. On perd si la toupie s'arrête, se brise ou sort. Le dernier qui tourne gagne	Wähle 1 von 14 Ländern und drehe. Wer stoppt, zerbricht oder hinausfliegt, verliert. Wer zuletzt dreht, gewinnt	Elige 1 de 14 países y gira. Pierdes si se para, se rompe o sale. Gana el último que gire	Escolha 1 de 14 países e gire. Perde quem parar, quebrar ou sair. Vence o último girando	14개국 중 1개를 골라 돌려요. 회전이 멈추거나, 부서지거나, 장외로 나가면 패배. 끝까지 돌던 사람이 승리	從14國中選1國旋轉。停止轉動、壞掉或出場外就輸。轉到最後的人獲勝
+1294	With 2 players, first to 2 wins; with 3–4, total points over 3 rounds (used countries can't be reused)	À 2, le premier à 2 victoires ; à 3–4, total des points sur 3 manches (un pays utilisé ne peut plus servir)	Zu zweit gewinnt, wer zuerst 2-mal siegt; zu dritt/viert zählt die Summe aus 3 Runden (benutzte Länder sind gesperrt)	Con 2, gana quien llegue a 2 victorias; con 3–4, suma de 3 rondas (los países usados no se repiten)	Com 2, vence quem ganhar 2 primeiro; com 3–4, soma de 3 rodadas (países usados não se repetem)	2명이면 먼저 2번 이긴 쪽, 3~4명이면 3회전 합계 점수로 결정(쓴 나라는 다시 못 써요)	2人時先贏2次者勝，3～4人以3回合總分決定（用過的國家不能再用）
+1295	Large countries are heavy. Spiky countries attack hard. Round countries spin long	Les grands pays sont lourds, les pays pointus attaquent fort, les pays ronds tournent longtemps	Große Länder sind schwer, zackige greifen stark an, runde drehen lange	Los países grandes pesan, los puntiagudos atacan fuerte, los redondos giran mucho	Países grandes são pesados, pontudos atacam forte, redondos giram muito	면적이 큰 나라는 무거워요. 뾰족한 나라는 공격이 강해요. 둥근 나라는 오래 돌아요	面積大的國家較重，尖的國家攻擊強，圓的國家轉得久
+1296	Stop two meters to set angle and power	Arrêtez deux jauges pour régler l'angle et la puissance	Stoppe zwei Anzeigen für Winkel und Kraft	Detén dos medidores para fijar ángulo y fuerza	Pare dois medidores para definir ângulo e força	2개의 미터를 멈춰 각도와 기세를 정해요	停下2個量表決定角度與力道
+1297	Countries suited to the stadium terrain have an advantage	Les pays adaptés au terrain du stade sont avantagés	Länder, die zum Stadiongelände passen, sind im Vorteil	Los países adecuados al terreno del estadio tienen ventaja	Países adequados ao terreno do estádio têm vantagem	스타디움 지형에 맞는 나라가 유리해요	適合競技場地形的國家較有利
+1298	Special move once per round. It fires 1–2 seconds after you press	Coup spécial une fois par manche. Il part 1–2 s après l'appui	Spezialattacke einmal pro Runde. Sie wird 1–2 s nach dem Drücken ausgelöst	Movimiento especial una vez por ronda. Sale 1–2 s después de pulsar	Golpe especial uma vez por rodada. Sai 1–2 s depois de tocar	필살기는 1회전에 1번만. 누르고 1~2초 모았다가 나가요	必殺技每回合只能用1次。按下後蓄力1～2秒才發動
+1299	Round {0}	Manche {0}	Runde {0}	Ronda {0}	Rodada {0}	제{0}회전	第{0}回合
+1300	Pick a country and stop the meter twice	Choisissez un pays et arrêtez la jauge deux fois	Wähle ein Land und stoppe die Anzeige zweimal	Elige un país y detén el medidor dos veces	Escolha um país e pare o medidor duas vezes	나라를 고르고 미터를 2번 멈춰 주세요	請選擇國家，並停下量表2次
+1301	Special move: 	Coup spécial : 	Spezialattacke: 	Movimiento especial: 	Golpe especial: 	필살기: 	必殺技：
+1302	{0} advantage	Avantage {0}	{0}-Vorteil	Ventaja {0}	Vantagem {0}	{0} 유리	{0}有利
+1303	Pick a country to see its special move	Choisissez un pays pour voir son coup spécial	Wähle ein Land, um seine Spezialattacke zu sehen	Elige un país para ver su movimiento especial	Escolha um país para ver seu golpe especial	나라를 고르면 필살기가 나와요	選擇國家會顯示必殺技
+1304	Angle	Angle	Winkel	Ángulo	Ângulo	각도	角度
+1305	Power	Puissance	Kraft	Fuerza	Força	기세	力道
+1306	Stop angle	Arrêter l'angle	Winkel stoppen	Fijar ángulo	Parar ângulo	각도 멈추기	停下角度
+1307	Stop power and spin!	Arrêter la puissance et lancer !	Kraft stoppen und drehen!	¡Fija la fuerza y gira!	Pare a força e gire!	기세를 멈추고 돌려라!	停下力道，轉起來！
+1308	vs	vs	vs	vs	vs	대	對
+1309	You: {0} (power {1})	Vous : {0} (puissance {1})	Du: {0} (Kraft {1})	Tú: {0} (fuerza {1})	Você: {0} (força {1})	당신: {0}(기세 {1})	你：{0}（力道{1}）
+1310	{0} special move "{1}"	{0} coup spécial « {1} »	{0} Spezialattacke „{1}“	{0} movimiento especial «{1}»	{0} golpe especial "{1}"	{0} 필살기 「{1}」	{0} 必殺技「{1}」
+1311	Charging…	Charge…	Lädt auf…	Cargando…	Carregando…	모으는 중…	蓄力中…
+1312	Had the most spin left	Il restait le plus de rotation	Hatte die meiste Drehung übrig	Le quedaba más giro	Tinha mais giro sobrando	회전이 많이 남아 있었다	剩餘轉速最多
+1313	Broke it!	Brisé !	Zerbrochen!	¡Lo rompiste!	Quebrou!	부쉈다!	擊碎了！
+1314	{0} shattered	{0} a volé en éclats	{0} zersplittert	{0} se hizo añicos	{0} se despedaçou	{0}가 산산조각	{0}粉碎了
+1315	Knocked out of the ring!	Éjecté du terrain !	Aus dem Ring geschleudert!	¡Lo sacaste del ring!	Jogou para fora!	장외로 튕겨 냈다!	彈出場外！
+1316	{0} flew away	{0} s'est envolé	{0} ist weggeflogen	{0} salió volando	{0} saiu voando	{0}가 날아갔다	{0}飛走了
+1317	Kept spinning to the end!	A tourné jusqu'au bout !	Bis zum Ende gedreht!	¡Siguió girando hasta el final!	Girou até o fim!	끝까지 돌았다!	轉到最後！
+1318	{0} stopped spinning	{0} s'est arrêté	{0} hat aufgehört zu drehen	{0} dejó de girar	{0} parou de girar	{0}의 회전이 멈췄다	{0}停止轉動
+1319	Terrain advantage	Avantage du terrain	Geländevorteil	Ventaja del terreno	Vantagem do terreno	지형 유리	地形有利
+1320	Heavy country	Pays lourd	Schweres Land	País pesado	País pesado	무거운 나라	較重的國家
+1321	Weight {0}	Poids {0}	Gewicht {0}	Peso {0}	Peso {0}	무게 {0}	重量 {0}
+1322	Strong attack	Attaque forte	Starker Angriff	Ataque fuerte	Ataque forte	공격이 강하다	攻擊強
+1323	Attack {0}	Attaque {0}	Angriff {0}	Ataque {0}	Ataque {0}	공격 {0}	攻擊 {0}
+1324	Good stamina	Bonne endurance	Gute Ausdauer	Buen aguante	Boa resistência	끈기가 좋다	耐力好
+1325	Stamina {0}	Endurance {0}	Ausdauer {0}	Aguante {0}	Resistência {0}	끈기 {0}	耐力 {0}
+1326	You win!	Vous gagnez !	Du gewinnst!	¡Ganas!	Você venceu!	당신의 승리!	你贏了！
+1327	Opponent wins	L'adversaire gagne	Der Gegner gewinnt	Gana el rival	O adversário venceu	상대의 승리	對手贏了
+1328	{0} is 1st (you are #{1})	{0} est 1er (vous êtes {1}e)	{0} ist Erster (du bist Platz {1})	{0} es 1.º (tú eres n.º {1})	{0} é 1º (você é {1}º)	{0}가 1위(당신은 {1}위)	{0}第1名（你第{1}名）
+1329	{0} remained	{0} est resté	{0} ist übrig	Quedó {0}	{0} restou	{0}가 남았습니다	剩下{0}
+1330	 (broken)	 (brisé)	 (zerbrochen)	 (roto)	 (quebrado)	 (부서짐)	（被擊碎）
+1331	 (out of ring)	 (hors du terrain)	 (aus dem Ring)	 (fuera del ring)	 (fora da arena)	 (장외)	（場外）
+1332	Round {0}: {1} {2}{3}	Manche {0} : {1} {2}{3}	Runde {0}: {1} {2}{3}	Ronda {0}: {1} {2}{3}	Rodada {0}: {1} {2}{3}	제{0}회전: {1} {2}{3}	第{0}回合：{1} {2}{3}
+1333	About Tokyo to Osaka	Environ Tokyo–Osaka	Etwa Tokio–Osaka	Como de Tokio a Osaka	Como de Tóquio a Osaka	도쿄에서 오사카 정도	約東京到大阪
+1334	About Tokyo to Seoul	Environ Tokyo–Séoul	Etwa Tokio–Seoul	Como de Tokio a Seúl	Como de Tóquio a Seul	도쿄에서 서울 정도	約東京到首爾
+1335	About Tokyo to Taipei	Environ Tokyo–Taipei	Etwa Tokio–Taipeh	Como de Tokio a Taipéi	Como de Tóquio a Taipé	도쿄에서 타이베이 정도	約東京到台北
+1336	About Tokyo to Manila	Environ Tokyo–Manille	Etwa Tokio–Manila	Como de Tokio a Manila	Como de Tóquio a Manila	도쿄에서 마닐라 정도	約東京到馬尼拉
+1337	About Tokyo to Bangkok	Environ Tokyo–Bangkok	Etwa Tokio–Bangkok	Como de Tokio a Bangkok	Como de Tóquio a Bangkok	도쿄에서 방콕 정도	約東京到曼谷
+1338	About Tokyo to Delhi	Environ Tokyo–Delhi	Etwa Tokio–Delhi	Como de Tokio a Delhi	Como de Tóquio a Délhi	도쿄에서 델리 정도	約東京到德里
+1339	About Tokyo to Sydney	Environ Tokyo–Sydney	Etwa Tokio–Sydney	Como de Tokio a Sídney	Como de Tóquio a Sydney	도쿄에서 시드니 정도	約東京到雪梨
+1340	About Tokyo to Paris	Environ Tokyo–Paris	Etwa Tokio–Paris	Como de Tokio a París	Como de Tóquio a Paris	도쿄에서 파리 정도	約東京到巴黎
+1341	About Tokyo to New York	Environ Tokyo–New York	Etwa Tokio–New York	Como de Tokio a Nueva York	Como de Tóquio a Nova York	도쿄에서 뉴욕 정도	約東京到紐約
+1342	About Tokyo to Buenos Aires	Environ Tokyo–Buenos Aires	Etwa Tokio–Buenos Aires	Como de Tokio a Buenos Aires	Como de Tóquio a Buenos Aires	도쿄에서 부에노스아이레스 정도	約東京到布宜諾斯艾利斯
+1343	Halfway around the Earth	La moitié du tour de la Terre	Halb um die Erde	Media vuelta a la Tierra	Meia volta na Terra	지구 반 바퀴	繞地球半圈
+1344	About Tokyo to Mt. Fuji	Environ Tokyo–mont Fuji	Etwa Tokio–Fuji	Como de Tokio al monte Fuji	Como de Tóquio ao monte Fuji	도쿄에서 후지산 정도	約東京到富士山
+1345	Rolling	Roulade	Rollen	Rodar	Rolagem	구르기	滾動
+1346	Rides the wind	Porté par le vent	Vom Wind getragen	Lo lleva el viento	Levado pelo vento	바람을 타기	乘風
+1347	Bomb	Bombe	Bombe	Bomba	Bomba	폭탄	炸彈
+1348	Explodes and launches you far forward	Explose et projette loin en avant	Explodiert und schleudert weit nach vorn	Explota y te lanza muy lejos	Explode e lança bem para frente	폭발해 크게 앞으로	爆炸後大幅前進
+1349	Banana	Banane	Banane	Plátano	Banana	바나나	香蕉
+1350	Slips on landing	Glisse à l'atterrissage	Rutscht bei der Landung	Resbala al aterrizar	Escorrega ao pousar	착지에서 미끄러져요	落地時打滑
+1351	Balloon	Ballon	Ballon	Globo	Balão	풍선	氣球
+1352	Floats for a while	Flotte un moment	Schwebt eine Weile	Flota un rato	Flutua por um tempo	잠시 떠요	漂浮一段時間
+1353	Whirlwind	Tourbillon	Wirbelwind	Remolino	Redemoinho	회오리바람	旋風
+1354	Lifts you up	Vous soulève	Hebt dich hoch	Te eleva	Levanta você	위로 말아 올려요	往上捲起
+1355	Magnet	Aimant	Magnet	Imán	Ímã	자석	磁鐵
+1356	Pulls you back	Vous tire en arrière	Zieht dich zurück	Te tira hacia atrás	Puxa você para trás	뒤로 끌어당겨요	被拉回後方
+1357	Rock	Rocher	Felsen	Roca	Rocha	바위	岩石
+1358	Hits it and almost stops	Le heurte et s'arrête presque	Prallt dagegen und stoppt fast	Choca y casi se para	Bate e quase para	부딪혀 멈출 뻔해요	撞上後幾乎停下
+1359	Eagle	Aigle	Adler	Águila	Águia	독수리	老鷹
+1360	Grabs you and carries you	Vous attrape et vous transporte	Packt dich und trägt dich	Te agarra y te lleva	Agarra e carrega você	붙잡아 옮겨 줘요	抓住你帶著走
+1361	Rocket	Fusée	Rakete	Cohete	Foguete	로켓	火箭
+1362	Sudden acceleration	Accélération soudaine	Plötzliche Beschleunigung	Aceleración repentina	Aceleração repentina	단숨에 가속	一口氣加速
+1363	Big wave	Grosse vague	Große Welle	Gran ola	Onda gigante	큰 파도	大浪
+1364	Bounces across the sea	Rebondit sur la mer	Hüpft übers Meer	Rebota sobre el mar	Quica sobre o mar	바다 위를 튀며 나아가요	在海面上彈跳前進
+1365	Star	Étoile	Stern	Estrella	Estrela	스타	星星
+1366	Nothing can stop you	Rien ne vous arrête	Nichts hält dich auf	Nada te detiene	Nada te atrapalha	무엇에도 방해받지 않아요	不受任何阻礙
+1367	Country Launch	Lancer de pays	Länderschleuder	Lanzamiento de país	Lançamento de país	나라 날리기	國家飛飛
+1368	Fling a country far with a slingshot	Propulsez un pays au loin avec un lance-pierre	Schleudere ein Land mit einer Steinschleuder weit weg	Lanza un país lejos con un tirachinas	Lance um país longe com um estilingue	새총으로 나라를 멀리 날리기	用彈弓把國家射得遠遠的
+1369	Pick 1 of 12 countries, pull back and release. Total distance over 3 throws decides	Choisissez 1 pays parmi 12, tirez et lâchez. La distance totale sur 3 lancers décide	Wähle 1 von 12 Ländern, zieh zurück und lass los. Die Gesamtstrecke aus 3 Würfen entscheidet	Elige 1 de 12 países, tira hacia atrás y suelta. Decide la distancia total en 3 lanzamientos	Escolha 1 de 12 países, puxe e solte. Vence a maior distância total em 3 lançamentos	12개국 중 1개를 골라 뒤로 당겼다 놓아요. 3번의 합계 거리로 승부	從12國中選1國，往後拉再放開。以3次總距離決勝
+1370	Pull harder to fly farther, but over 100 it slips out	Plus on tire, plus ça va loin, mais au-delà de 100 ça vous échappe	Je stärker du ziehst, desto weiter, aber über 100 rutscht es raus	Cuanto más tires, más lejos, pero por encima de 100 se escapa	Quanto mais puxar, mais longe, mas acima de 100 escapa	당길수록 세게 날아요. 단, 100을 넘으면 빠져 버려요	拉得越用力飛得越遠。但超過100會脫手
+1371	Round countries roll well, long thin ones ride the wind. Light countries are affected more by wind	Les pays ronds roulent bien, les pays longs et fins planent. Les pays légers subissent plus le vent	Runde Länder rollen gut, lange dünne segeln im Wind. Leichte Länder spüren den Wind stärker	Los países redondos ruedan bien, los alargados planean. Los ligeros notan más el viento	Países redondos rolam bem, os longos e finos planam. Os leves sentem mais o vento	둥근 나라는 잘 구르고, 가늘고 긴 나라는 바람을 타요. 가벼운 나라는 바람의 영향이 커요	圓的國家滾得好，細長的國家能乘風。輕的國家受風影響大
+1372	Passing a "?" triggers one of 10 items (different for each player)	Passer un « ? » déclenche l'un des 10 objets (différent pour chacun)	Ein „?“ löst einen von 10 Gegenständen aus (für jeden anders)	Pasar por un «?» activa uno de 10 objetos (distinto para cada uno)	Passar por um "?" ativa um de 10 itens (diferente para cada um)	도중의 「?」를 지나면 10종류 아이템 중 하나가 일어나요(내용은 사람마다 달라요)	通過途中的「？」會發生10種道具之一（每個人不同）
+1373	{0}°	{0}°	{0}°	{0}°	{0}°	{0}도	{0}度
+1374	Blocked by Star!	Annulé par l'étoile !	Vom Stern blockiert!	¡Anulado por la estrella!	Anulado pela estrela!	스타로 무효!	被星星抵銷！
+1375	Pull back further	Tirez davantage en arrière	Weiter zurückziehen	Tira más hacia atrás	Puxe mais para trás	더 뒤로 당겨 주세요	請再往後拉
+1376	Headwind	Vent de face	Gegenwind	Viento en contra	Vento contra	맞바람	逆風
+1377	Light and long countries fly well	Les pays légers et allongés volent bien	Leichte und lange Länder fliegen gut	Los países ligeros y alargados vuelan bien	Países leves e longos voam bem	가벼운 나라·가늘고 긴 나라가 잘 날아요	輕的國家・細長的國家飛得好
+1378	Heavy and round countries do well	Les pays lourds et ronds s'en sortent bien	Schwere und runde Länder sind im Vorteil	Los países pesados y redondos van bien	Países pesados e redondos se dão bem	무거운 나라·둥근 나라가 유리해요	重的國家・圓的國家較適合
+1379	No wind	Pas de vent	Kein Wind	Sin viento	Sem vento	바람 없음	無風
+1380	A contest of country shapes alone	Un duel de formes de pays uniquement	Nur die Länderform zählt	Solo cuenta la forma del país	Só a forma do país conta	나라 모양만의 승부	只比國家形狀
+1381	Pass a "?" for an item	Passez un « ? » pour un objet	Ein „?“ bringt einen Gegenstand	Pasa por un «?» para un objeto	Passe por um "?" para ganhar item	「?」를 지나면 아이템	通過「？」得到道具
+1382	Throw {0}	Lancer {0}	Wurf {0}	Lanzamiento {0}	Lançamento {0}	{0}번째	第{0}次
+1383	Pick a country, then pull the screen toward the bottom left and release	Choisissez un pays, puis tirez l'écran vers le bas à gauche et lâchez	Wähle ein Land, zieh dann den Bildschirm nach links unten und lass los	Elige un país, tira de la pantalla hacia abajo a la izquierda y suelta	Escolha um país, puxe a tela para baixo à esquerda e solte	나라를 고르고 화면을 왼쪽 아래로 당겼다 놓기	選擇國家後，把畫面往左下拉再放開
+1384	It slipped out!	Ça a glissé !	Rausgerutscht!	¡Se escapó!	Escapou!	빠져 버렸다!	脫手了！
+1385	1st this throw!	1er sur ce lancer !	Erster bei diesem Wurf!	¡1.º en este lanzamiento!	1º neste lançamento!	이번 회 1위!	這次第1名！
+1386	1st: {0} km	1er : {0} km	Erster: {0} km	1.º: {0} km	1º: {0} km	1위는 {0}km	第1名 {0}km
+1387	 ({0} items)	 ({0} objets)	 ({0} Gegenstände)	 ({0} objetos)	 ({0} itens)	 (아이템 {0}개)	（道具{0}個）
+1388	Throw {0}: {1} {2} km{3}	Lancer {0} : {1} {2} km{3}	Wurf {0}: {1} {2} km{3}	Lanzamiento {0}: {1} {2} km{3}	Lançamento {0}: {1} {2} km{3}	{0}번째: {1} {2}km{3}	第{0}次：{1} {2}km{3}
+1389	Total {0} km	Total {0} km	Gesamt {0} km	Total {0} km	Total {0} km	합계 {0}km	總計 {0}km
+1390	Star flags	Drapeaux étoilés	Sternflaggen	Banderas con estrellas	Bandeiras com estrelas	별 국기	星星國旗
+1391	Cross flags	Drapeaux à croix	Kreuzflaggen	Banderas con cruz	Bandeiras com cruz	십자 국기	十字國旗
+1392	Tricolor flags	Drapeaux tricolores	Trikoloren	Banderas tricolores	Bandeiras tricolores	삼색기	三色旗
+1393	Moon flags	Drapeaux à lune	Mondflaggen	Banderas con luna	Bandeiras com lua	달 국기	月亮國旗
+1394	Island nations	Pays insulaires	Inselstaaten	Países insulares	Países insulares	섬나라	島國
+1395	Landlocked countries	Pays enclavés	Binnenstaaten	Países sin litoral	Países sem litoral	내륙국	內陸國
+1396	Equatorial countries	Pays de l'équateur	Äquatorländer	Países ecuatoriales	Países equatoriais	적도의 나라	赤道國家
+1397	Giant countries	Pays géants	Riesenländer	Países gigantes	Países gigantes	거대국	巨大國家
+1398	Microstates	Micro-États	Zwergstaaten	Microestados	Microestados	미니 국가	迷你國家
+1399	Red bands	Bandes rouges	Rote Streifen	Franjas rojas	Faixas vermelhas	빨간 띠	紅帶

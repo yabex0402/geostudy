@@ -1,0 +1,200 @@
+600	Yellow diamond warning signs are found only in Ireland in Europe
+601	Gates with rounded corners (UK: square) / narrow country lanes with a strip of grass in the middle
+602	Cream-white houses with black roofs
+603	Yellow electric-shock warning stickers on poles show no person (UK: a person being shocked)
+604	"SPEED LIMIT" signs. Units are miles, so numbers are smaller, many ending in 5. Typical of the US (Canada: "MAXIMUM").
+605	"NO PASSING ZONE" on a sideways yellow triangle. A US-only sign.
+606	"YIELD" written in an inverted triangle with a red border. The yield sign in the US and Ireland (Canada: no text; UK: "GIVE WAY").
+607	A wide black board with a white arrow and "ONE WAY". The US always includes the text (Canada sometimes doesn't).
+608	Black arrows (one or both ways) on a rectangular yellow board. T-junction sign. The US shape (Canada: diamond).
+609	White posts with orange tops marking fiber-optic cables. Almost only the US (rarely Canada).
+610	Construction drums with orange and white horizontal stripes on a black rubber base. The most common type in the US.
+611	Big cylindrical metal transformers on wooden poles. Typical of the US and Canada (not in Europe).
+612	"MAXIMUM" speed signs. Units are km, so numbers are bigger. Typical of Canada (US: "SPEED LIMIT").
+613	Yellow diamond with a black checkered border and arrows. T-junction sign, Canada only.
+614	Roadside diamond markers (various colors). Seen in Ontario.
+615	White cylinder with two black bands, common at intersections. Typical of Alberta (sometimes yellow between the bands).
+616	Bollard with a black top, then gray and orange bands. Typical of Manitoba.
+617	Thin white posts on guardrails with a red or green reflector on top. Typical of Quebec.
+618	Octagonal concrete poles, often with text engraved on the side. The most common in Mexico (also Colombia).
+619	Small white cylinder with a black bottom, sometimes with a yellow reflective band. Mexico-only bollard.
+620	A single solid yellow center line with white edge lines. The most common road type in Mexico (also in Japan).
+621	"ALTO" on stop signs. Mexico, Panama, Costa Rica, Guatemala (South America and Puerto Rico: "PARE").
+622	Tall white kilometer post with black text and a black border. Typical of Mexico.
+623	Green direction signs with big white capital letters and a national-road shield reading "MEXICO". Typical of Mexico.
+624	Square concrete pole with a long groove low down and small holes higher up, sometimes painted white at the bottom. The most common in Brazil (also Paraguay).
+625	Blue plate with the road number (BR-…) and "km". Roadside kilometer post. Typical of Brazil.
+626	Poles painted pink or green (or both). Guatemala.
+627	Orange boards with three black circles instead of bollards. Costa Rica.
+628	A strangely realistic "eye" on a red octagon. Panama only.
+629	Square concrete pole shaped like an upside-down "L" at the top. Dominican Republic.
+630	Tall green distance marker with "km" on top and digits stacked below. Puerto Rico.
+631	Just one solid yellow center line, no edge lines. Drives on the left. Bermuda.
+632	Blue street sign on top of a yellow post. Curaçao.
+633	Red arrow chevrons on white. In the Americas, Argentina only.
+634	Distance marker with a black top reading "Km" and only the distance on the white part below; no road number. Bolivia.
+635	All lines yellow, both center and edge. Chile, in national parks and snowy areas.
+636	White metal posts crossed behind the signs. Colombia.
+637	Round bollard with two red stripes. Ecuador.
+638	Black-and-white striped sign posts. In South America, Peru only.
+639	Triangular concrete bollards painted red or yellow. Peru.
+640	Three lines: a white dashed line between double yellow lines. In the Americas, Uruguay only.
+641	Interstates: even numbers run east–west, smaller to the south; odd numbers run north–south, smaller to the west / US routes are the opposite
+642	More people east of the Missouri River / about half the states have no front plate
+643	Cotton: southeastern coast, lower Mississippi, west Texas / rice: only north-central California and the lower Mississippi
+644	Eastern white pine: New England, Great Lakes, Appalachians / southern pine: southeast / grass that turns brown in winter: the South
+645	Sagebrush: western interior / saguaro cactus: southern Arizona / Douglas fir: northwest / Spanish moss: the deep South
+646	National parks: brown guardrails and signs / Texas: rough "salt-and-pepper" pavement / blue-and-yellow county-road shields: some states
+647	Quebec: French signs, yellow fire-hydrant markers, square roadside markers
+648	Ontario: white square below kilometer posts, black "km/h" strip below speed signs
+649	Front plates: required in BC, Manitoba, Ontario etc. / not required in Alberta, Saskatchewan, Quebec or the eastern maritime provinces
+650	Transformer orientation: BC and New Brunswick face the road / PEI and Nova Scotia at 45°
+651	More Gen 2 and Gen 3 coverage than the US
+652	Many Nahuatl place names (lots of x and tl, ending in -ec or -tlan)
+653	OXXO (convenience stores) and Pemex (gas stations)
+654	Very many cacti / black or white cylindrical water tanks on roofs
+655	A rare Latin American country with Gen 2 coverage
+656	Lots of yellow on curbs and bridge railings
+657	Coverage mostly in the eastern half; little in the Amazon
+658	Red soil: almost nationwide (not much of the northeast or Rio Grande do Sul)
+659	Area codes split regions by first digit; codes ending in 1 are state capitals or big cities
+660	State road numbers carry the state's 2 letters (SP, MG etc.). Postal codes (CEP) run counterclockwise from São Paulo
+661	Northeast: dry soil with low trees and cacti (caatinga) / Acre: small grassy hills / Roraima: grassland and distant mountains
+662	Coffee: Minas Gerais / round poles: the south, especially São Paulo / wooden poles: Rio Grande do Sul, Roraima, Amazonas, Rio
+663	White post with a red reflector on the front and a gray reflector on the back. Australia's bollard (New Zealand's red reflector wraps around to the back).
+664	Speed limit: a red circle and black number on a big white rectangle. Typical of Australia (New Zealand has no rectangle).
+665	Green arrow-shaped direction signs with yellow road numbers (letter + number like A2). Typical of Australia (New Zealand: numbers in a red shield).
+666	Lines are almost all white. Edge lines sometimes have fine rumble strips. Australia (also New Zealand).
+667	White bollard with a red band wrapping around the top, plus a thin yellow or white reflector. New Zealand only.
+668	Concrete pole with one long groove from top to bottom, often wrapped with a silver plate (possum guard). Typical of New Zealand.
+669	"GIVE WAY" in red letters. The New Zealand version (Australia and the UK: black letters).
+670	Black arrow chevrons on yellow with a thin black border and a speed number. Typical of New Zealand (Australia: no border).
+671	Blue street-name plates with white text on white posts, common in rural areas. Typical of New Zealand (almost none in Australia).
+672	Green direction signs with state-highway numbers in a red shield. Typical of New Zealand (Australia: yellow letter + number).
+673	Blue street signs and wooden poles. Northern Mariana Islands (Guam: green signs).
+674	Area codes: 02 = New South Wales and ACT, 03 = Victoria and Tasmania, 07 = Queensland, 08 = WA, SA and NT
+675	Plate and bus-stop designs differ by state
+676	South Australia to southern Western Australia: dry shrubs and wide-spreading eucalyptus, orange-ish sandy soil (whitish soil east of Adelaide)
+677	South of the Yorke Peninsula to Echuca: green or golden fields / northern Queensland coast: palms and deep-green tropics
+678	Inland New South Wales: flat, soil redder the further inland, pale green shrubs
+679	Area codes: 09 = Auckland and north, 07/06 = central North Island, 04 = Wellington, 03 = South Island (02 = mobiles)
+680	State-highway numbers increase from north to south (2-digit numbers 1X–9X run north to south)
+681	The first digit of Fonterra (dairy farm) sign numbers shows the region
+682	Auckland, Wellington and Christchurch have different bus-stop shapes
+683	Lots of ferns in forests / intersections with white inverted triangles (give way) painted on the road
+684	Black-and-yellow striped sign posts. In southern Africa, Botswana only.
+685	Three lines: a white dashed line between two solid white lines, plus yellow edge lines. Southern African countries only.
+686	"Bird poles" with many crossbars and white insulators lined up like a row of birds. South Africa.
+687	Small stone bollards at intersections and roadsides. Namibia.
+688	Red-and-white cylindrical bollards. Rwanda.
+689	Town-entrance signs: white with a thick pink border. Senegal.
+690	White distance markers with a red top, showing the road number and distance to town. Senegal.
+691	White concrete markers with a rounded top; the top is red, yellow or green. Tunisia.
+692	Plates with white letters on black. Tunisia.
+693	Domains
+694	Which country's domain?
+695	URL endings on signs and shops (.jp etc.)
+696	Phone numbers
+697	Which country writes phone numbers this way?
+698	How phone numbers are written on signs
+699	The UK uses ".uk", not ".gb".
+700	"{0}" is the domain of {1}.
+701	A 2-digit area code in parentheses, mobiles start with 9, and a "-" before the last 4 digits. The Brazilian format.
+702	3 digits in parentheses, then 3-4. The format of "+1" countries like the US and Canada.
+703	10 digits starting with 0, split into five pairs. The French format (overseas territories too).
+704	Starts with 8, 3 digits in parentheses, ending in pairs. The format of Russia and other former Soviet countries.
+705	3 digits starting with 0 in parentheses, ending in pairs. The Ukrainian format.
+706	3-3-2-2 starting with 0. The Swiss format.
+707	Mobiles starting with 090, 080 or 070, separated by "-". The Japanese format.
+708	Mobiles starting with 010, separated by "-". The Korean format.
+709	10 digits starting with 08 or 09, as 3-3-4. The Thai mobile format.
+710	Mobiles starting with 08, split into groups of 4. The Indonesian format.
+711	11 digits starting with 09, as 4-3-4. The Philippine mobile format.
+712	Area code 02–08 in parentheses, then 4-4. The Taiwanese format (higher numbers further south; mobiles 09).
+713	10-digit mobiles split into two groups of 5. The Indian format.
+714	10 digits as 2-4-4. The Mexico City format (55 is Mexico City).
+715	0 followed by a 3-digit area code in parentheses, ending in pairs. The Turkish format.
+716	Starting with 06 is Hungary's domestic format.
+717	8 digits split into four pairs. The Norwegian and Danish format.
+718	10-digit mobiles starting with 04, as 4-3-3. The Australian format.
+719	An area code starting with 0, then 4-4. The UK (London) format.
+720	Yellow center lines (dashed or solid)
+721	A type found in many countries in Asia and the Americas.
+722	A single solid yellow center line
+723	Also found in other countries in Asia and the Americas.
+724	A double yellow center line with
+725	Also found in South Korea and Latin America.
+726	Often a double line in the middle
+727	Concrete divided into large squares
+728	The most common pole in India
+729	Italy has a similar shape.
+730	Black arrow chevrons on yellow. Neighboring countries
+731	A color also used in the US, Australia and elsewhere.
+732	Yellow (orange) arrow chevrons on black
+733	Very many yellow arrows on black
+734	Several yellow arrows on black
+735	Red arrows on white (chevrons)
+736	Red arrows on white are also found in Europe and elsewhere.
+737	Red arrow chevrons on white. Jordan
+738	Red arrow chevrons on white. Poland
+739	Red arrow chevrons on white (the tips
+740	Red arrow chevrons on white. In the Americas
+741	Black arrow chevrons on white. Montenegro
+742	"YIELD" on an inverted triangle. Ireland
+743	Missing picture: 
+744	The basic type: white with just the EU blue band. Check for other decorations and use the scenery to decide.
+745	Blue bands without stars on both ends (some types have a red band on the left). The front plate is longer than Italy's.
+746	Crest on the left, small blue text (country name) at the bottom.
+747	Red lines top and bottom = the red-white-red flag. Crest in the middle.
+748	Red letters are Belgium only. "Belgium is red."
+749	Plain white plate with no band or crest.
+750	Red-and-white checkerboard in the middle = the crest on the flag.
+751	White front, yellow back like the UK, but with an EU band.
+752	Red border = the red of the flag. "Denmark has a red frame."
+753	Yellow means a work vehicle. The "parrot" type, yellow only on the left part, is Denmark only.
+754	Short white plate with blue letters, no blue band on the left (Åland Islands).
+755	Blue band without stars, with the Faroese flag and "FO".
+756	Black border and a slightly short shape.
+757	Blue bands on both left and right (the left stands out). The right shows the department number. Old types have no right band and a yellow rear (rare now).
+758	Two round stickers stacked in the middle. Long and narrow with thin letters.
+759	UK type (white front, yellow back) with a blue band without stars (GBZ).
+760	Small flag and crest in the middle (new type).
+761	Blue letters and blue border, small flag on the left.
+762	White front and back with a blue band on the left ("IRL"). Small county name on top (in Irish).
+763	White front, yellow back like the UK; the difference is a red band on the left.
+764	Blue bands on both ends. The front plate is clearly short (France: smaller right band, longer front).
+765	UK type with a crest in the white part on the left. Numbers start with "J".
+766	White letters on black plus a crest. "Liechtenstein is black."
+767	Yellow front and back. Same as the Netherlands, so use the scenery and language.
+768	Malta drives on the left — a big hint.
+769	Light blue letters and crest on white; country name at the bottom on the rear only.
+770	Blue band without stars and a crest in the middle. Similar to Serbia.
+771	Yellow front and back. "The cheese country is yellow."
+772	Blue band without stars (NMK).
+773	The blue band holds a flag instead of stars.
+774	Green plates are work vehicles (often vans). In Europe, green means Norway first.
+775	Yellow band on the far right (type used until 2020). New cars have only the blue band on the left.
+776	Blue letters on white with a crest on the left.
+777	Blue band without stars and a crest. Similar to Montenegro.
+778	EU band and a crest between the characters.
+779	Green border (slightly older type). "Slovenia is green."
+780	White with just a blue band on the left; no region marking (Portugal: yellow on the right; Italy: blue on both ends).
+781	Yellow plates are taxis.
+782	Rear plates have crests on both ends. Front plates are long and narrow without crests.
+783	Blue band without stars, with "TR".
+784	Blue-and-yellow flag and "UA" on the left.
+785	White front, yellow back. With or without a blue band on the left; also a green band (zero-emission cars). Ireland is white front and back.
+786	Two rows of black Bengali text on white (private cars). A squarish shape.
+787	Turquoise plates are rickshaws, unique to Bangladesh. Black plates also exist.
+788	White letters on red. "Bhutan is red" (taxis may be yellow).
+789	Blue letters on white: province name in Khmer on top, English below. Can look all white when blurry. Government cars are green.
+790	Black letters on yellow. Same size as Australian plates.
+791	Long white plate with black letters (private cars). Small "IND" and a hologram on the left.
+792	Yellow means commercial vehicles.
+793	Green means electric vehicles.
+794	White letters on black (old type; the new type is white).
+795	Yellow with a blue band on the left. "Israel is yellow + blue."
+796	Green letters on white. Small and tall.
+797	Black letters on yellow = kei cars (light vehicles).
+798	Black on white. Letter shapes similar to the UK.
+799	White. Small light-blue flag and "KZ" on the left, region-number square on the right. When blurry, white with a bit of blue.
