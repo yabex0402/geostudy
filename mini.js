@@ -19,8 +19,10 @@ const nm=a=>(GS.WB.get(a)||byA.get(a)).ja;
 const weight=a=>Math.max(1,Math.min(10,Math.round((1+9*(Math.log10(D[a].a)-2.6)/4.6)*2)/2)); // 面積 → 重さ 1〜10
 const round=a=>Math.max(1,Math.min(10,Math.round(D[a].c*12)));                               // 丸さ 1〜10
 const long=a=>Math.max(1,Math.min(10,Math.round((D[a].r-60)/14)+1));                         // 細長さ 1〜10
-const fmtA=n=>n>=1e4?(n/1e4>=100?Math.round(n/1e4).toLocaleString():(n/1e4).toFixed(1))+"万km²":n.toLocaleString()+"km²";
-const fmtP=n=>n>=1e8?(n/1e8).toFixed(1)+"億人":n>=1e4?Math.round(n/1e4).toLocaleString()+"万人":n.toLocaleString()+"人";
+// 日本語以外は、その言語の短い数字の書き方（例：3.1M・3,1 mi）
+const I1=window.I18N&&I18N.lang!=="ja"?new Intl.NumberFormat(I18N.loc,{notation:"compact",maximumFractionDigits:1}):null;
+const fmtA=n=>I1?I1.format(n)+" km²":n>=1e4?(n/1e4>=100?Math.round(n/1e4).toLocaleString():(n/1e4).toFixed(1))+"万km²":n.toLocaleString()+"km²";
+const fmtP=n=>I1?I1.format(n):n>=1e8?(n/1e8).toFixed(1)+"億人":n>=1e4?Math.round(n/1e4).toLocaleString()+"万人":n.toLocaleString()+"人";
 
 // ---------- 国の形の絵（国旗入りのステッカー） ----------
 const spr=new Map();

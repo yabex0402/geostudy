@@ -32,7 +32,7 @@ function cpuDrop(st,a){const c=[];for(let i=0;i<7;i++){const x=(Math.random()-.5
 window.MINI.add("tower",{nm:"国つみ",ds:"国の形を積んで、落としたら負け",art:'<svg viewBox="0 0 48 48"><path d="M6 42h36" stroke="#0f1a2c" stroke-width="5" stroke-linecap="round"/><path d="M11 40l3-11 12-3 11 6-2 8z" fill="#2fa894" stroke="#0f1a2c" stroke-width="3" stroke-linejoin="round"/><path d="M15 26l5-9 12 2 3 8z" fill="#ffcc33" stroke="#0f1a2c" stroke-width="3" stroke-linejoin="round"/><path d="M21 15l3-10 8 4-2 8z" fill="#e8453c" stroke="#0f1a2c" stroke-width="3" stroke-linejoin="round"/></svg>',
   rule:["順番に、国の形を台の上へ落として積む（2〜4人）","左右に動かして、45度ずつ回して、「落とす」。20秒たつと自動で落ちる","自分の番で、どれか1つでも台から落ちたら負け。ほかの全員の勝ち","面積が大きい国ほど、形も大きくて重い"],
   async play(m){
-    if(!window.Matter)await load("lib/physics.min.js?v=1.8.1");chk(m);
+    if(!window.Matter)await load("lib/physics.min.js?v=1.8.2");chk(m);
     const r=rng(m.seed),me=m.me,N=m.ps.length,first=r()*N|0,seq=[];while(seq.length<60)seq.push(...shuffle(SHAPES,r));
     let st=[],e=null,hold=null,cam=0;const cnt=m.ps.map(()=>0);FX.tension=0;
     m.draw=(c,W,H,t,dt)=>{const z=Math.min(1.5,W/430,H/470),top=e?topOf(e):Math.min(0,...st.map(s=>s[2]-40)),want=Math.max(0,-top*z-(H*.42));cam+=(want-cam)*Math.min(1,dt*4);const cx=W/2,gy=H-70+cam;m.z=z;
@@ -93,7 +93,7 @@ window.MINI.add("card",{nm:"国カード",ds:"手札10枚、面積で勝負",dom
     const fxOn=(el,k,ic)=>{SND[EF[k]]();el.classList.add("fx-"+k);const b=document.createElement("div");b.className="mgfxb "+k;b.innerHTML=Array.from({length:k==="cont"?12:7},(_,i)=>`<i style="--a:${i*(360/(k==="cont"?12:7))}deg;--d:${i*25}ms">${ic}</i>`).join("");el.append(b);setTimeout(()=>b.remove(),1200)};
     for(let k=0;k<5;k++){
       const f=fs[k],small=sm[k];fact();
-      const head=`<div class="mgf"><div class="mgfc ${f||"no"}"><i>${f?FIELD[f].ic:"🗺️"}</i><b>${f?FIELD[f].nm:"ふつうの場"}</b><span>${f?FIELD[f].d+"が強さ3倍":"場の効果なし"}</span></div><div class="mgfw${small?" sm":""}"><i>${small?"🐜":"🐘"}</i>${small?"小さいほうが勝ち":"大きいほうが勝ち"}</div></div>`;
+      const head=`<div class="mgf"><div class="mgfc ${f||"no"}"><i>${f?FIELD[f].ic:"🗺️"}</i><b>${f?FIELD[f].nm:"ふつうの場"}</b><span>${f?FIELD[f].d+"<wbr>が強さ3倍":"場の効果なし"}</span></div><div class="mgfw${small?" sm":""}"><i>${small?"🐜":"🐘"}</i>${small?"小さいほうが勝ち":"大きいほうが勝ち"}</div></div>`;
       const hint=a=>{const o=[];if(f&&FIELD[f].s.has(a))o.push(FIELD[f].ic+"×3");const l=pre[me][pre[me].length-1];if(l&&D[l].n.includes(a))o.push("🤝×2");if(same(me,a))o.push("🌍×10");if(!small&&a===small1(hand[me]))o.push("⚡");return o.length?`<u>${o.join(" ")}</u>`:""};
       dom.innerHTML=head+`<div class="mgtb n${N}">${od.map(i=>`<div class="mgsw"><em style="--pc:${i===me?"var(--yel)":"#fff"}">${i===me?"あなた":window.LOOK.esc(m.ps[i].name)}</em><div class="mgsl" data-i="${i}"></div></div>`).join("")}</div>`;
       msg(`第${k+1}回：1枚えらんでください`,pre[me].length?`前に出した国：${nm(pre[me][pre[me].length-1])}`:"");

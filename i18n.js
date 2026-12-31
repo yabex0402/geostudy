@@ -97,12 +97,12 @@ function fit(el){
   for(const c of parts)if(FS.has(c))c.style.fontSize="";
   if(over(el)){
     for(const c of parts)if(!FS.has(c))FS.set(c,parseFloat(getComputedStyle(c).fontSize));
-    for(let k=.94;k>=.6&&over(el);k-=.06)for(const c of parts)c.style.fontSize=(FS.get(c)*k).toFixed(1)+"px";
+    const lo=el.matches(".gch b,.mjt b,.gcg em,.gcc")?.48:.6;for(let k=.94;k>=lo&&over(el);k-=.06)for(const c of parts)c.style.fontSize=(FS.get(c)*k).toFixed(1)+"px";
   }
   FK.set(el,FG+"|"+el.textContent+"|"+el.clientWidth);
 }
-let ft=0;
-function fitAll(){ft=0;for(const el of document.querySelectorAll("button,.pill"))if(el.offsetParent&&el.clientWidth>0)fit(el)}
+let ft=0;const FITSEL="button,.pill,.bnr,.gcg em,.gcc,.mjt b,.gch b,.mgb i,.mgfc span,.mgfc b";
+function fitAll(){ft=0;for(const el of document.querySelectorAll(FITSEL))if(el.offsetParent&&el.clientWidth>0)fit(el)}
 function fitSoon(){if(!ft)ft=setTimeout(fitAll,120)}
 addEventListener("resize",fitSoon);addEventListener("load",()=>{FG++;fitSoon()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{FG++;fitSoon()});
