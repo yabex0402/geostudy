@@ -7,6 +7,8 @@
 const LANGS={ja:"日本語",en:"English",fr:"Français",de:"Deutsch",es:"Español",pt:"Português",ko:"한국어",zh:"繁體中文"};
 const LOC={ja:"ja",en:"en",fr:"fr",de:"de",es:"es",pt:"pt",ko:"ko",zh:"zh-Hant"};
 function pick(){
+  // URLの ?lang=en などがあれば、それを使って保存する（検索結果から来た人向け）
+  try{const u=new URLSearchParams(location.search).get("lang");if(LANGS[u]){localStorage.setItem("geo-lang",u);return u}}catch(e){}
   let s="";try{s=localStorage.getItem("geo-lang")||""}catch(e){}
   if(LANGS[s])return s;
   for(const l of (navigator.languages||[navigator.language||"ja"])){const b=String(l).toLowerCase().split("-")[0];if(LANGS[b])return b}
@@ -109,7 +111,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{FG++;fitS
 let Q=new Set(),qd=false;
 function flush(){qd=false;const L=[...Q];Q.clear();for(const n of L)if(n.isConnected)doNode(n);if(JP.test(document.title))document.title=tr(document.title);fitSoon()}
 const mo=new MutationObserver(ms=>{fitSoon();for(const m of ms){if(m.type==="childList")m.addedNodes.forEach(n=>Q.add(n));else Q.add(m.target)}if(!qd){qd=true;queueMicrotask(flush)}});
-function start(){doNode(document.body);if(JP.test(document.title))document.title=tr(document.title);mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});new MutationObserver(fitSoon).observe(document.body,{subtree:true,attributes:true,attributeFilter:["hidden","class"]});fitSoon()}
+function start(){for(const m of document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]'))if(JP.test(m.content))m.content=tr(m.content);doNode(document.body);if(JP.test(document.title))document.title=tr(document.title);mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});new MutationObserver(fitSoon).observe(document.body,{subtree:true,attributes:true,attributeFilter:["hidden","class"]});fitSoon()}
 if(document.body)start();else document.addEventListener("DOMContentLoaded",start);
 // キャンバスに描く文字・確認の窓も訳す
 const C2=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;

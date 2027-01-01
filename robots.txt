@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yabex0402.github.io/geostudy/sitemap.xml
