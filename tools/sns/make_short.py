@@ -16,7 +16,8 @@ REG={"en":{"eu":"Europe","as":"Asia","af":"Africa","na":"North America","sa":"So
 NAMEFIX={"Hong Kong SAR China":"Hong Kong","Macao SAR China":"Macau","Palestinian Territories":"Palestine"}
 TXT={"en":{"hook":"GUESS THE COUNTRY!","ans":"IT'S","url":"geostudy.app","cta":"Practice 130+ countries FREE","say_hook":"Guess the country!","say_ans":"It's {n}, in {r}!","say_cta":"Practice free at geo study dot app!"},
      "ja":{"hook":"この国旗、どこの国？","ans":"正解は","url":"geostudy.app","cta":"130か国以上を無料で練習！","say_hook":"この国旗、どこの国？","say_ans":"{r}にある、{n}が正解！","say_cta":"ジオスタディで、無料で練習しよう！"}}
-T_HOOK,T_THINK,T_ANS,T_CTA,END=0.0,0.9,3.9,9.4,12.9
+T_THUMB=0.25  # 最初の決めの絵（サムネになりやすい）
+T_HOOK,T_THINK,T_ANS,T_CTA,END=0.25,1.15,4.15,9.65,13.15
 ZOOM=1.3  # 地球儀ズームの秒数
 def ease(t): t=max(0,min(1,t));return 1-(1-t)**3
 def back(t): t=max(0,min(1,t));c=1.9;return 1+(c+1)*(t-1)**3+c*(t-1)**2
@@ -114,14 +115,16 @@ def resample(s,sr):
     x=np.linspace(0,len(s)-1,int(len(s)*SR/sr));return np.interp(x,np.arange(len(s)),s)
 # ---------- 本体 ----------
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("--lang",default="en");ap.add_argument("--cat",default="flag");ap.add_argument("--cc");ap.add_argument("--out",default=os.path.join(H,"out"));ap.add_argument("--voice")
+    ap=argparse.ArgumentParser();ap.add_argument("--lang",default="en");ap.add_argument("--cat",default="flag");ap.add_argument("--cc");ap.add_argument("--out",default=os.path.join(H,"out"));ap.add_argument("--voice");ap.add_argument("--avoid",default="",help="選ばない国（カンマ区切り）")
     A=ap.parse_args();L=A.lang;X=TXT[L]
     data=json.load(open(os.path.join(H,"data.json")))
     up=os.path.join(H,"used.json");used=json.load(open(up)) if os.path.exists(up) else {}
     if "en" in used and isinstance(used["en"],list): used={"flag":used}  # 古い形
     ul=used.setdefault(A.cat,{}).setdefault(L,[])
     if A.cc: c=next(x for x in data if x["cc"]==A.cc)
-    else: c=random.choice([x for x in data if x["cc"] not in ul] or data)
+    else:
+        av=set(A.avoid.split(","))
+        c=random.choice([x for x in data if x["cc"] not in ul and x["cc"] not in av] or [x for x in data if x["cc"] not in av])
     name=c["ja"] if L=="ja" else NAMEFIX.get(c["en"],c["en"])
     memo=c["memo_ja"] if L=="ja" else c["memo_en"]
     m=re.search(r"[「\"](.+?)[」\"]",memo);memo_say=m.group(1) if m else memo   # 合言葉（「」の中）だけ読む
@@ -160,6 +163,7 @@ def main():
     for i,l in enumerate(mlines): md.text((W//2,22+i*LH),l,font=mf,fill=INK,anchor="ma")
     url=text_img(X["url"],font("en",130),GOLD,stroke=12,glow=RED+(255,))
     cta=text_img(X["cta"],fit_font(X["cta"],L,66,W-120,8),WHITE,stroke=8)
+    qmark=text_img("?",font("en",330),GOLD,stroke=16,glow=RED+(255,))
     nums=[text_img(str(n),font("en",330),WHITE,stroke=16,glow=RED+(255,)) for n in (3,2,1)]
     bg=Image.new("RGBA",(W,HH),NAVY+(255,));dots(bg)
     spot=spotlight(W//2,820,520,(70,110,170,140))
@@ -187,20 +191,23 @@ def main():
         t=i/FPS;im=bg.copy();sx=sy=0;flash=0
         def shake(t0,amp=28,dur=.35):
             k=max(0,1-(t-t0)/dur) if t>=t0 else 0;return (amp*k*math.sin(t*90),amp*k*math.cos(t*73))
-        if t<T_ANS:
+        if t<T_THUMB:   # サムネ用の決めの絵（動かさない）
+            im.alpha_composite(rays(W//2,820));im.alpha_composite(spot);paste_c(im,fglow,W//2,820,1.05);paste_c(im,flag,W//2,820,1.05)
+            paste_c(im,hook,W//2,380,1.08);paste_c(im,qmark,W//2,1390)
+        elif t<T_ANS:
             im.alpha_composite(rays(W//2,820,rot=t*.4));im.alpha_composite(spot)
             sx,sy=shake(T_HOOK);a,b=shake(T_THINK,14,.2);sx+=a;sy+=b
-            k=1.35-0.35*ease(t/0.25) if t<0.25 else 1+0.015*math.sin(t*8)
+            th=t-T_HOOK;k=1.35-0.35*ease(th/0.25) if th<0.25 else 1+0.015*math.sin(t*8)
             pulse=0.6+0.4*math.sin(t*10);paste_c(im,fglow,W//2+sx,820+sy,k,pulse)
             paste_c(im,flag,W//2+sx,820+sy,k)
-            paste_c(im,hook,W//2,380,back((t-0.1)/0.35))
+            paste_c(im,hook,W//2,380,back((t-T_HOOK-0.1)/0.35))
             if t>=T_THINK:
                 n=min(2,int(t-T_THINK));tt=(t-T_THINK)-n
                 paste_c(im,nums[n],W//2,1390,1.6-0.6*ease(tt/0.2),1-max(0,(tt-0.75)/0.25))
                 bw=W-260;y=1600;d=ImageDraw.Draw(im);left=1-(t-T_THINK)/3
                 d.rounded_rectangle((130,y,130+bw,y+30),15,fill=(14,22,36,255))
                 d.rounded_rectangle((130,y,130+max(30,int(bw*left)),y+30),15,fill=RED if left<.34 else GOLD)
-            if t<0.08: flash=1-t/0.08
+            if 0<=t-T_HOOK<0.08: flash=1-(t-T_HOOK)/0.08
         elif t<T_CTA:
             tt=t-T_ANS;im.alpha_composite(rays(W//2,980,36,(255,204,64,38),rot=t*.6));im.alpha_composite(spotlight(W//2,980,560,(255,204,64,70)))
             sx,sy=shake(T_ANS,34,.4)
@@ -220,6 +227,7 @@ def main():
         if t<T_CTA: paste_c(im,lg_s,W//2,110)
         rgb=im.convert("RGB")
         if flash>0: rgb=Image.blend(rgb,Image.new("RGB",(W,HH),WHITE),min(1,flash)*.8)
+        if i==0: rgb.save(vid.replace(".mp4","_thumb.jpg"),quality=92)
         ff.stdin.write(rgb.tobytes())
     ff.stdin.close();ff.wait()
     if L=="en":
@@ -228,7 +236,7 @@ def main():
     else:
         title="この国旗、どこの国？3秒で当てて！🌍 #shorts"
         desc="3秒で分かる？🔥\nジオゲッサーの練習ができる無料クイズ 👉 https://geostudy.app\n\n#ジオゲッサー #geoguessr #国旗 #国旗クイズ #地理 #クイズ #shorts"
-    meta={"video":vid,"cat":A.cat,"lang":L,"cc":c["cc"],"answer":name,"title":title,"description":desc}
+    meta={"video":vid,"thumb":vid.replace(".mp4","_thumb.jpg"),"cat":A.cat,"lang":L,"cc":c["cc"],"answer":name,"title":title,"description":desc}
     json.dump(meta,open(vid.replace(".mp4",".json"),"w"),ensure_ascii=False,indent=1)
     ul.append(c["cc"]);json.dump(used,open(up,"w"))
     shutil.rmtree(tmp);print(json.dumps(meta,ensure_ascii=False))
