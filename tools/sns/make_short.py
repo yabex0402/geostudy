@@ -130,7 +130,7 @@ def main():
     m=re.search(r"[「\"](.+?)[」\"]",memo);memo_say=m.group(1) if m else memo   # 合言葉（「」の中）だけ読む
     tmp=tempfile.mkdtemp();os.makedirs(A.out,exist_ok=True)
     # 素材
-    subprocess.run(["rsvg-convert","-w","880",os.path.join(H,"flags",c["cc"]+".svg"),"-o",tmp+"/flag.png"],check=True)
+    subprocess.run(["rsvg-convert","-w","740",os.path.join(H,"flags",c["cc"]+".svg"),"-o",tmp+"/flag.png"],check=True)
     f0=Image.open(tmp+"/flag.png").convert("RGBA")
     flag=Image.new("RGBA",(f0.width+28,f0.height+28),INK+(255,));flag.alpha_composite(f0,(14,14))
     fg=Image.new("RGBA",(flag.width+160,flag.height+160),(0,0,0,0));ImageDraw.Draw(fg).rounded_rectangle((50,50,fg.width-50,fg.height-50),30,fill=GOLD+(255,))
@@ -154,19 +154,19 @@ def main():
     mm=re.match(r"(.*?)\s*([「\"].*)$",memo);segs=[s for s in ((mm.group(1),mm.group(2)) if mm else (memo,)) if s]
     sz=46
     while True:
-        mf=font(L,sz);mlines=[l for s in segs for l in wrap(s,mf,W-180,L)]
+        mf=font(L,sz);mlines=[l for s in segs for l in wrap(s,mf,W-340,L)]
         if len(mlines)<=3 or sz<=34: break
         sz-=3
     mlines=mlines[:3]
     LH=int(sz*1.45);memo_im=Image.new("RGBA",(W,LH*len(mlines)+40),(0,0,0,0));md=ImageDraw.Draw(memo_im)
-    md.rounded_rectangle((50,0,W-50,memo_im.height),36,fill=CREAM+(245,),outline=INK,width=6)
-    for i,l in enumerate(mlines): md.text((W//2,22+i*LH),l,font=mf,fill=INK,anchor="ma")
+    md.rounded_rectangle((110,0,W-170,memo_im.height),36,fill=CREAM+(245,),outline=INK,width=6)
+    for i,l in enumerate(mlines): md.text((W//2-30,22+i*LH),l,font=mf,fill=INK,anchor="ma")
     url=text_img(X["url"],font("en",130),GOLD,stroke=12,glow=RED+(255,))
-    cta=text_img(X["cta"],fit_font(X["cta"],L,66,W-120,8),WHITE,stroke=8)
+    cta=text_img(X["cta"],fit_font(X["cta"],L,62,W-300,8),WHITE,stroke=8)
     qmark=text_img("?",font("en",330),GOLD,stroke=16,glow=RED+(255,))
     nums=[text_img(str(n),font("en",330),WHITE,stroke=16,glow=RED+(255,)) for n in (3,2,1)]
     bg=Image.new("RGBA",(W,HH),NAVY+(255,));dots(bg)
-    spot=spotlight(W//2,820,520,(70,110,170,140))
+    spot=spotlight(W//2,760,480,(70,110,170,140))
     # 紙吹雪
     rng=np.random.default_rng(7);CONF=[(W/2,760,rng.uniform(-1,1)*1500,rng.uniform(-2200,-600),rng.choice([0,1,2,3]),rng.uniform(10,22)) for _ in range(90)]
     CC=[RED,GOLD,CREAM,(90,170,255)]
@@ -192,37 +192,37 @@ def main():
         def shake(t0,amp=28,dur=.35):
             k=max(0,1-(t-t0)/dur) if t>=t0 else 0;return (amp*k*math.sin(t*90),amp*k*math.cos(t*73))
         if t<T_THUMB:   # サムネ用の決めの絵（動かさない）
-            im.alpha_composite(rays(W//2,820));im.alpha_composite(spot);paste_c(im,fglow,W//2,820,1.05);paste_c(im,flag,W//2,820,1.05)
-            paste_c(im,hook,W//2,380,1.08);paste_c(im,qmark,W//2,1390)
+            im.alpha_composite(rays(W//2,760));im.alpha_composite(spot);paste_c(im,fglow,W//2,760,1.05);paste_c(im,flag,W//2,760,1.05)
+            paste_c(im,hook,W//2,380,1.08);paste_c(im,qmark,W//2,1170)
         elif t<T_ANS:
-            im.alpha_composite(rays(W//2,820,rot=t*.4));im.alpha_composite(spot)
+            im.alpha_composite(rays(W//2,760,rot=t*.4));im.alpha_composite(spot)
             sx,sy=shake(T_HOOK);a,b=shake(T_THINK,14,.2);sx+=a;sy+=b
             th=t-T_HOOK;k=1.35-0.35*ease(th/0.25) if th<0.25 else 1+0.015*math.sin(t*8)
-            pulse=0.6+0.4*math.sin(t*10);paste_c(im,fglow,W//2+sx,820+sy,k,pulse)
-            paste_c(im,flag,W//2+sx,820+sy,k)
+            pulse=0.6+0.4*math.sin(t*10);paste_c(im,fglow,W//2+sx,760+sy,k,pulse)
+            paste_c(im,flag,W//2+sx,760+sy,k)
             paste_c(im,hook,W//2,380,back((t-T_HOOK-0.1)/0.35))
             if t>=T_THINK:
                 n=min(2,int(t-T_THINK));tt=(t-T_THINK)-n
-                paste_c(im,nums[n],W//2,1390,1.6-0.6*ease(tt/0.2),1-max(0,(tt-0.75)/0.25))
-                bw=W-260;y=1600;d=ImageDraw.Draw(im);left=1-(t-T_THINK)/3
-                d.rounded_rectangle((130,y,130+bw,y+30),15,fill=(14,22,36,255))
-                d.rounded_rectangle((130,y,130+max(30,int(bw*left)),y+30),15,fill=RED if left<.34 else GOLD)
+                paste_c(im,nums[n],W//2,1150,1.6-0.6*ease(tt/0.2),1-max(0,(tt-0.75)/0.25))
+                bw=760;y=1320;d=ImageDraw.Draw(im);left=1-(t-T_THINK)/3
+                d.rounded_rectangle((160,y,160+bw,y+30),15,fill=(14,22,36,255))
+                d.rounded_rectangle((160,y,160+max(30,int(bw*left)),y+30),15,fill=RED if left<.34 else GOLD)
             if 0<=t-T_HOOK<0.08: flash=1-(t-T_HOOK)/0.08
         elif t<T_CTA:
-            tt=t-T_ANS;im.alpha_composite(rays(W//2,980,36,(255,204,64,38),rot=t*.6));im.alpha_composite(spotlight(W//2,980,560,(255,204,64,70)))
+            tt=t-T_ANS;im.alpha_composite(rays(W//2,860,36,(255,204,64,38),rot=t*.6));im.alpha_composite(spotlight(W//2,860,500,(255,204,64,70)))
             sx,sy=shake(T_ANS,34,.4)
-            gi=min(NZ-1,int(tt*FPS));paste_c(im,globes[gi],W//2+sx,960+sy,0.55+0.3*ease(tt/0.5))
-            paste_c(im,flag,W-210+sx,1230+sy,0.3*back((tt-0.3)/0.3))
+            gi=min(NZ-1,int(tt*FPS));paste_c(im,globes[gi],W//2+sx,870+sy,0.5+0.26*ease(tt/0.5))
+            paste_c(im,flag,250+sx,1130+sy,0.3*back((tt-0.3)/0.3))
             paste_c(im,ans,W//2,290,back(tt/0.25));paste_c(im,nm,W//2+sx*.5,420+sy*.5,back((tt-0.05)/0.3));paste_c(im,chip,W//2,555,back((tt-0.4)/0.3))
-            if t>=t_memo-0.1: paste_c(im,memo_im,W//2,1440,back((t-t_memo+0.1)/0.3))
+            if t>=t_memo-0.1: paste_c(im,memo_im,W//2,1300,back((t-t_memo+0.1)/0.3))
             for (x0,y0,vx,vy,ci,s) in CONF:
                 ct=tt;x=x0+vx*ct;y=y0+vy*ct+1800*ct*ct
                 if 0<y<HH: ImageDraw.Draw(im).rectangle((x,y,x+s,y+s*0.6),fill=CC[ci]+(255,))
             if tt<0.12: flash=1-tt/0.12
         else:
             tt=t-T_CTA;im.alpha_composite(rays(W//2,900,rot=t*.4));im.alpha_composite(spot)
-            paste_c(im,lg_b,W//2,700,back(tt/0.3));paste_c(im,url,W//2,1040,back((tt-0.1)/0.3)*(1+0.04*math.sin(tt*12)))
-            paste_c(im,cta,W//2,1220,back((tt-0.25)/0.3))
+            paste_c(im,lg_b,W//2,620,back(tt/0.3));paste_c(im,url,W//2,930,back((tt-0.1)/0.3)*(1+0.04*math.sin(tt*12)))
+            paste_c(im,cta,W//2,1040,back((tt-0.25)/0.3))
             if tt<0.08: flash=(1-tt/0.08)*.7
         if t<T_CTA: paste_c(im,lg_s,W//2,110)
         rgb=im.convert("RGB")
