@@ -44,7 +44,7 @@ for(const m of FEATM)MODES[m]={name:window.FEAT_ED[m].name,q:window.FEAT_ED[m].q
 
 // 文字・言語編：選んだときだけデータを読み込む
 let LQ=null;
-const LANG_FILES=["chars.js?v=1.8.4"];
+const LANG_FILES=["chars.js?v=1.8.5"];
 function loadLang(){
   if(LQ)return Promise.resolve();
   if(loadLang.p)return loadLang.p;
@@ -199,7 +199,7 @@ function draw(){
 }
 // 詳細編：地図の読みこみと、地方の地図を描く部品
 const MAPS={},JADJ={hk:["th"],th:["hk","kt","cb"],kt:["th","cb"],cb:["th","kt","kk"],kk:["cb","cg","sk"],cg:["kk","sk","ks"],sk:["kk","cg","ks"],ks:["cg","sk"]};
-function jLoad(id="jreg"){if(MAPS[id])return Promise.resolve(MAPS[id]);return fetch(DETAIL[id].file+"?v=1.8.4").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(t=>(MAPS[id]=t))}
+function jLoad(id="jreg"){if(MAPS[id])return Promise.resolve(MAPS[id]);return fetch(DETAIL[id].file+"?v=1.8.5").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(t=>(MAPS[id]=t))}
 function regGeo(id,Wd,Hd){const t=MAPS[id],R=DETAIL[id],features=topojson.feature(t,t.objects.pref).features;
   const fit={type:"FeatureCollection",features:R.flat?features.filter(f=>f.id!=="13"):features}; // 東京の遠い島々（小笠原など）は枠の外
   const pj=R.flat?d3.geoIdentity():d3.geoMercator().rotate([-d3.geoCentroid(fit)[0],0]);
@@ -1939,11 +1939,11 @@ async function delMine(){let id="";try{id=localStorage.getItem("geo-uid")||""}ca
 window.GS={delMine,WB,who,shN,okName,codeH,largestPart,geoCen,merc,MLAT,isAdmin,showRank,rankTour,rkPath,trv,seeded,edCards,get feats(){return feats},get rand(){return B},loadScript,inGame:()=>!!(B&&B.on||RC&&RC.on||mgOn()||st.playing),dbURL:FBCFG.databaseURL,WS,store,save,MODES,C,byA,flagURL,escH,today,mon,fb,renderProf,renderTitle,isFeat,featReady,FX,get B(){return B},get mode(){return mode},get st(){return st},get RC(){return RC},menu,hidePanels,toHome,srvNow,fbErr,netHold,netFree,TS,newCode,newSeed,takeNick,nickHTML,addHist,confetti};
 // ---- 息抜きモード：開いたときだけ読みこむ ----
 let mgP=null;
-function loadMini(){if(!mgP){const l=document.createElement("link");l.rel="stylesheet";l.href="mini.css?v=1.8.4";document.head.append(l);
-  mgP=["mini-data.js","mini.js","mini-koma.js","mini-tower.js","mapv.js","mini-solo.js","mini-mj.js","mini-geo.js"].reduce((p,f)=>p.then(()=>loadScript(f+"?v=1.8.4")),Promise.resolve());mgP.catch(()=>{mgP=null})}return mgP}
+function loadMini(){if(!mgP){const l=document.createElement("link");l.rel="stylesheet";l.href="mini.css?v=1.8.5";document.head.append(l);
+  mgP=["mini-data.js","mini.js","mini-koma.js","mini-tower.js","mapv.js","mini-solo.js","mini-mj.js","mini-geo.js"].reduce((p,f)=>p.then(()=>loadScript(f+"?v=1.8.5")),Promise.resolve());mgP.catch(()=>{mgP=null})}return mgP}
 const netErr=()=>netMsg("読み込めませんでした。通信を確かめて、もう一度押してください。");
 $("goTour").onclick=()=>{FX.SFX.tap();loadMini().then(()=>MINI.open("","tour"),netErr)};
-let cmP=null;const loadCmap=()=>cmP||(cmP=loadScript("cmap.js?v=1.8.4"),cmP.catch(()=>{cmP=null}),cmP);
+let cmP=null;const loadCmap=()=>cmP||(cmP=loadScript("cmap.js?v=1.8.5"),cmP.catch(()=>{cmP=null}),cmP);
 $("goCmap").onclick=()=>{FX.SFX.tap();loadCmap().then(()=>CMAP.open(),netErr)};
 $("goLinks").onclick=()=>{FX.SFX.tap();toHome("links")};
 {const m=/^#m-([a-z0-9]{10})$/.exec(location.hash);if(m)loadCmap().then(()=>CMAP.view(m[1]),netErr)}
