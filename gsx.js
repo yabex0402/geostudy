@@ -241,8 +241,10 @@ let gUser="",syncT=0,loading=false,cloudOk=false; // cloudOk：預けた記録�
 const isG=u=>u&&!u.isAnonymous;
 function cloudPut(){if(loading||!cloudOk)return;GS.fb().then(({db})=>{const u=firebase.auth().currentUser;if(!isG(u))return;
   db.ref("users/"+u.uid).set({d:JSON.stringify(store),ts:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{})}).catch(()=>{})}
-function saved(){clearTimeout(syncT);if(gUser)syncT=setTimeout(cloudPut,4000)}
-function sync(){if(gUser){clearTimeout(syncT);cloudPut()}}
+// クラウド保存は1分に1回までにまとめる（同時接続を減らす）。画面を閉じる・隠すときはすぐ保存
+function saved(){if(!gUser||syncT)return;syncT=setTimeout(()=>{syncT=0;cloudPut()},60000)}
+function sync(){if(gUser){clearTimeout(syncT);syncT=0;cloudPut()}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&syncT)sync()});
 // 前の版でこわれた国別の成績を直す（[3]→[3,3]、[5,2,6,3]→[5,2]）
 function fixC(v){if(!Array.isArray(v))return null;const n=v.filter(i=>typeof i==="number"&&i>=0).slice(0,2);if(!n.length)return null;return n.length<2?[n[0],n[0]]:[Math.max(...n),Math.min(...n)]}
 {const c=GS.store.prof&&GS.store.prof.c||{};for(const k of Object.keys(c)){const f=fixC(c[k]);if(f)c[k]=f;else delete c[k]}}
@@ -301,7 +303,7 @@ const gFlag=v=>{try{if(v===undefined)return localStorage.getItem("geo-g");localS
 setTimeout(()=>{
   const g=gFlag(),cur=GS.mon(0),needG=g==="1"||(g===null&&store.prof&&store.prof.plays>0),needR=store.rkChk!==cur&&!!(store.rk2&&store.rk2[GS.mon(-1)]);
   if(!needG&&!needR){if(g===null)gFlag("0");if(store.rkChk!==cur){store.rkChk=cur;save()}return}
-  GS.fb().then(async()=>{const u=firebase.auth().currentUser;gFlag(isG(u)?"1":"0");if(isG(u)){await loadCloud();gUser="1";renderProf();if(!store.tester)tester()}rankAwards()}).catch(()=>{})},1500);
+  GS.fb().then(async()=>{const u=firebase.auth().currentUser;gFlag(isG(u)?"1":"0");if(isG(u)){await loadCloud();gUser="1";renderProf();if(!store.tester){const d=new Date().toDateString();if(store.tChk!==d){store.tChk=d;save();tester()}}}rankAwards()}).catch(()=>{})},1500);
 
 window.GSX={mini,calHTML,awN,awNm,wsBadge,tester,ev,look,rkTitle,renderProf,renderTitle:()=>{},sync,saved,toast,lvOf:()=>lvOf(S.xp)};
 check();renderProf();{const h=document.getElementById("hCal");if(h)h.innerHTML=calHTML()}
