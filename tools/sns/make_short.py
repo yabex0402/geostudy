@@ -1,148 +1,199 @@
-# GEO STUDY のショート動画（国旗クイズ型）を1本作る
-#   python3 make_short.py --lang en|ja [--cc al] [--out 出力フォルダ]
-# 流れ：タイトル → 国旗を見せて5秒カウントダウン → 答え（国名・地球儀・覚え方）→ geostudy.app の案内
-import json, os, random, subprocess, argparse, math, wave, tempfile, shutil
+# GEO STUDY のショート動画を1本作る（型：国旗クイズ・約10秒・声つき）
+#   python3 make_short.py --lang en|ja [--cat flag] [--cc al] [--out 出力フォルダ]
+# 流れ：つかみ（国旗がドン）0.9秒 → 考える3秒（3・2・1）→ 正解（国名・地球儀ズーム・覚え方）4秒 → 案内2秒
+import json, os, random, subprocess, argparse, math, wave, tempfile, shutil, re
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 H=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.join(H,"..","..")
 W,HH,FPS=1080,1920,30
-NAVY=(27,44,71);CREAM=(246,241,228);INK=(29,38,48);RED=(230,72,62);GRAY=(80,90,105);DOT=(38,58,90)
-FEN="/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
+NAVY=(27,44,71);CREAM=(246,241,228);INK=(29,38,48);RED=(230,72,62);GOLD=(255,204,64);DOT=(38,58,90);WHITE=(255,255,255)
+FEN="/usr/share/fonts/opentype/inter/Inter-Black.otf"
 FJA="/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
-FJB="/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
-def font(lang,sz,bold=True):
-    if lang=="ja": return ImageFont.truetype(FJA if bold else FJB,sz,index=0)
-    return ImageFont.truetype(FEN,sz)
+def font(lang,sz):
+    if lang=="ja": return ImageFont.truetype(FJA,sz,index=0)
+    return ImageFont.truetype(FEN if os.path.exists(FEN) else "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf",sz)
 NAMEFIX={"Hong Kong SAR China":"Hong Kong","Macao SAR China":"Macau","Palestinian Territories":"Palestine"}
-TXT={
- "en":{"t1":"GUESS THE","t2":"COUNTRY!","sub":"Flag quiz","q":"Which country\nhas this flag?","ans":"ANSWER","cta1":"Practice 130+ countries","cta2":"for free","url":"geostudy.app","cta3":"Follow for daily quizzes!"},
- "ja":{"t1":"この国旗、","t2":"どこの国？","sub":"国旗クイズ","q":"どこの国の\n国旗でしょう？","ans":"正解は…","cta1":"130か国以上を","cta2":"無料で練習できる","url":"geostudy.app","cta3":"フォローして毎日クイズ！"}}
-def dots(im,step=40):
+TXT={"en":{"hook":"GUESS THE COUNTRY!","ans":"IT'S","url":"geostudy.app","cta":"Practice 130+ countries FREE","say_hook":"Guess the country!","say_ans":"It's {n}!","say_cta":"Practice free at geo study dot app!"},
+     "ja":{"hook":"この国旗、どこの国？","ans":"正解は","url":"geostudy.app","cta":"130か国以上を無料で練習！","say_hook":"この国旗、どこの国？","say_ans":"正解は、{n}！","say_cta":"ジオスタディで、無料で練習しよう！"}}
+T_HOOK,T_THINK,T_ANS,T_CTA,END=0.0,0.9,3.9,7.9,10.0
+def ease(t): t=max(0,min(1,t));return 1-(1-t)**3
+def back(t): t=max(0,min(1,t));c=1.9;return 1+(c+1)*(t-1)**3+c*(t-1)**2
+def dots(im,step=44):
     d=ImageDraw.Draw(im)
     for y in range(step//2,im.height,step):
         for x in range(step//2,im.width,step): d.ellipse((x-3,y-3,x+3,y+3),fill=DOT)
-def card(im,box,r=60):
-    d=ImageDraw.Draw(im);x0,y0,x1,y1=box
-    d.rounded_rectangle((x0+8,y0+14,x1+8,y1+14),r,fill=(14,22,36))
-    d.rounded_rectangle(box,r,fill=CREAM,outline=INK,width=8)
-def ctext(d,cx,y,t,f,col,anchor="ma"):
-    d.text((cx,y),t,font=f,fill=col,anchor=anchor)
-def wrap(d,t,f,maxw,lang):
-    lines=[];cur=""
-    units=list(t) if lang=="ja" else t.split(" ")
-    for u in units:
+def text_img(t,f,col,stroke=10,glow=None,pad=40):
+    """文字の画像（太いふち＋光るふち）"""
+    d=ImageDraw.Draw(Image.new("L",(1,1)));x0,y0,x1,y1=d.textbbox((0,0),t,font=f,stroke_width=stroke)
+    w,h=x1-x0+pad*2,y1-y0+pad*2;im=Image.new("RGBA",(w,h),(0,0,0,0))
+    if glow:
+        g=Image.new("RGBA",(w,h),(0,0,0,0));ImageDraw.Draw(g).text((pad-x0,pad-y0),t,font=f,fill=glow,stroke_width=stroke+14,stroke_fill=glow)
+        g=g.filter(ImageFilter.GaussianBlur(18));im.alpha_composite(g)
+    ImageDraw.Draw(im).text((pad-x0,pad-y0),t,font=f,fill=col,stroke_width=stroke,stroke_fill=INK);return im
+def fit_font(t,lang,sz,maxw,stroke=10):
+    d=ImageDraw.Draw(Image.new("L",(1,1)))
+    while sz>40:
+        f=font(lang,sz);b=d.textbbox((0,0),t,font=f,stroke_width=stroke)
+        if b[2]-b[0]<=maxw: return f
+        sz-=4
+    return font(lang,sz)
+def wrap(t,f,maxw,lang):
+    d=ImageDraw.Draw(Image.new("L",(1,1)));lines=[];cur=""
+    for u in (list(t) if lang=="ja" else t.split(" ")):
         nxt=(cur+u) if lang=="ja" else (cur+" "+u if cur else u)
         if d.textlength(nxt,font=f)<=maxw: cur=nxt
         else: lines.append(cur);cur=u
     if cur: lines.append(cur)
     return lines
-def svg2png(svg,w,out): subprocess.run(["rsvg-convert","-w",str(w),svg,"-o",out],check=True)
-def ease(t): return 1-(1-t)**3
-def pop(t): # 0→1 で少し行き過ぎて戻る
-    t=max(0,min(1,t));return 1+0.12*math.sin(t*math.pi)*(1-t) if t>0 else 0
+def paste_c(im,src,cx,cy,k=1.0,alpha=1.0):
+    if k<=0.01 or alpha<=0.01: return
+    s=src if k==1 else src.resize((max(1,int(src.width*k)),max(1,int(src.height*k))),Image.BILINEAR)
+    if alpha<1: s=s.copy();a=s.getchannel("A").point(lambda v:int(v*alpha));s.putalpha(a)
+    im.alpha_composite(s,(int(cx-s.width/2),int(cy-s.height/2)))
+def rays(cx,cy,n=28,col=(255,255,255,40),rot=0):
+    im=Image.new("RGBA",(W,HH),(0,0,0,0));d=ImageDraw.Draw(im);R=2400
+    for i in range(n):
+        a0=rot+i*2*math.pi/n;a1=a0+math.pi/n*0.55
+        d.polygon([(cx,cy),(cx+R*math.cos(a0),cy+R*math.sin(a0)),(cx+R*math.cos(a1),cy+R*math.sin(a1))],fill=col)
+    return im
+def spotlight(cx,cy,r,col):
+    im=Image.new("RGBA",(W,HH),(0,0,0,0));ImageDraw.Draw(im).ellipse((cx-r,cy-r,cx+r,cy+r),fill=col)
+    return im.filter(ImageFilter.GaussianBlur(r//3))
 # ---------- 音 ----------
-SR=44100
-def tone(f,dur,vol=.3,dec=8,typ="sine"):
-    t=np.arange(int(SR*dur))/SR;w=np.sin(2*np.pi*f*t) if typ=="sine" else np.sign(np.sin(2*np.pi*f*t))*.5
-    return w*np.exp(-t*dec)*vol
-def make_audio(total,marks,path):
+SR=24000
+def env(n,dec):return np.exp(-np.arange(n)/SR*dec)
+def tone(f,dur,vol=.3,dec=8,sq=False):
+    t=np.arange(int(SR*dur))/SR;w=np.sin(2*np.pi*f*t)
+    if sq: w=np.sign(w)*.6
+    return w*env(len(t),dec)*vol
+def boom(vol=.9):
+    t=np.arange(int(SR*.7))/SR;f=120*np.exp(-t*6)+40
+    return np.sin(2*np.pi*np.cumsum(f)/SR)*env(len(t),5)*vol+np.random.randn(len(t))*env(len(t),30)*.25
+def riser(dur,vol=.25):
+    t=np.arange(int(SR*dur))/SR;f=200+600*(t/dur)**2
+    return (np.sin(2*np.pi*np.cumsum(f)/SR)*.5+np.random.randn(len(t))*.25)*(t/dur)**1.5*vol
+def mix(total,parts):
     a=np.zeros(int(SR*total)+SR)
-    def add(s,at):
-        i=int(at*SR);a[i:i+len(s)]+=s[:len(a)-i]
-    # うすい伴奏（コード）
-    t=np.arange(len(a))/SR
-    for f in (110,164.8,220): a+=np.sin(2*np.pi*f*t)*0.025*(0.6+0.4*np.sin(2*np.pi*t/4))
-    add(np.concatenate([tone(300+i*40,.02,.15,1) for i in range(20)]),0.0)           # シュッ
-    add(tone(880,.25,.3,12)+tone(1320,.25,.15,12),marks["q"])                          # ポン
-    for k in range(5): add(tone(1000 if k<4 else 1400,.12,.25,30,"square"),marks["q"]+1+k)  # カチ
-    for i,f in enumerate((523,659,784,1047)): add(tone(f,.6,.25,5),marks["a"]+i*.08)   # 正解チャイム
-    add(tone(660,.8,.2,4)+tone(990,.8,.12,4),marks["c"])                               # ベル
-    a=np.clip(a,-1,1);a[-int(SR*.4):]*=np.linspace(1,0,int(SR*.4))
-    with wave.open(path,"wb") as w:
-        w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((a[:int(SR*total)]*32000).astype(np.int16).tobytes())
+    for s,at in parts:
+        i=int(at*SR);n=min(len(s),len(a)-i)
+        if n>0: a[i:i+n]+=s[:n]
+    t=np.arange(len(a))/SR  # 低いビート（ずっと）
+    for b in np.arange(0,total,0.5): 
+        i=int(b*SR);k=tone(55,.25,.35,14);n=min(len(k),len(a)-i);a[i:i+n]+=k[:n]
+    a=a[:int(SR*total)];a=np.tanh(a*1.2)*.9;a[-int(SR*.3):]*=np.linspace(1,0,int(SR*.3))
+    return a
+def save_wav(a,p):
+    with wave.open(p,"wb") as w: w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(a,-1,1)*32000).astype(np.int16).tobytes())
+def resample(s,sr):
+    if sr==SR: return s
+    x=np.linspace(0,len(s)-1,int(len(s)*SR/sr));return np.interp(x,np.arange(len(s)),s)
 # ---------- 本体 ----------
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("--lang",default="en");ap.add_argument("--cc");ap.add_argument("--out",default=os.path.join(H,"out"))
+    ap=argparse.ArgumentParser();ap.add_argument("--lang",default="en");ap.add_argument("--cat",default="flag");ap.add_argument("--cc");ap.add_argument("--out",default=os.path.join(H,"out"));ap.add_argument("--voice")
     A=ap.parse_args();L=A.lang;X=TXT[L]
     data=json.load(open(os.path.join(H,"data.json")))
-    used_p=os.path.join(H,"used.json");used=json.load(open(used_p)) if os.path.exists(used_p) else {"en":[],"ja":[]}
+    up=os.path.join(H,"used.json");used=json.load(open(up)) if os.path.exists(up) else {}
+    if "en" in used and isinstance(used["en"],list): used={"flag":used}  # 古い形
+    ul=used.setdefault(A.cat,{}).setdefault(L,[])
     if A.cc: c=next(x for x in data if x["cc"]==A.cc)
-    else:
-        pool=[x for x in data if x["cc"] not in used[L]] or data
-        c=random.choice(pool)
+    else: c=random.choice([x for x in data if x["cc"] not in ul] or data)
     name=c["ja"] if L=="ja" else NAMEFIX.get(c["en"],c["en"])
     memo=c["memo_ja"] if L=="ja" else c["memo_en"]
+    m=re.search(r"[「\"](.+?)[」\"]",memo);memo_say=m.group(1) if m else memo   # 合言葉（「」の中）だけ読む
     tmp=tempfile.mkdtemp();os.makedirs(A.out,exist_ok=True)
-    svg2png(os.path.join(H,"flags",c["cc"]+".svg"),820,tmp+"/flag.png")
-    subprocess.run(["node",os.path.join(H,"globe.js"),c["mid"],tmp+"/g.svg","2.2"],check=True,capture_output=True)
-    svg2png(tmp+"/g.svg",700,tmp+"/globe.png")
-    flag=Image.open(tmp+"/flag.png").convert("RGBA");globe=Image.open(tmp+"/globe.png").convert("RGBA")
+    # 素材
+    subprocess.run(["rsvg-convert","-w","880",os.path.join(H,"flags",c["cc"]+".svg"),"-o",tmp+"/flag.png"],check=True)
+    f0=Image.open(tmp+"/flag.png").convert("RGBA")
+    flag=Image.new("RGBA",(f0.width+28,f0.height+28),INK+(255,));flag.alpha_composite(f0,(14,14))
+    fg=Image.new("RGBA",(flag.width+160,flag.height+160),(0,0,0,0));ImageDraw.Draw(fg).rounded_rectangle((50,50,fg.width-50,fg.height-50),30,fill=GOLD+(255,))
+    fglow=fg.filter(ImageFilter.GaussianBlur(30))
+    r=subprocess.run(["node",os.path.join(H,"globe.js"),c["mid"],tmp+"/a.svg","1"],check=True,capture_output=True,text=True)
+    area=float(r.stdout.strip() or 0) or 0.01
+    zmax=max(1.3,min(8.0,0.7/math.sqrt(area)))   # 国の大きさに合わせて、地球全体から国までズーム
+    ZS=[zmax**ease(i/13) for i in range(14)];globes=[]
+    for i,z in enumerate(ZS):
+        subprocess.run(["node",os.path.join(H,"globe.js"),c["mid"],f"{tmp}/g{i}.svg",f"{z:.3f}"],check=True,capture_output=True)
+        subprocess.run(["rsvg-convert","-w","880",f"{tmp}/g{i}.svg","-o",f"{tmp}/g{i}.png"],check=True)
+        globes.append(Image.open(f"{tmp}/g{i}.png").convert("RGBA"))
     logo=Image.open(os.path.join(ROOT,"logo.png")).convert("RGBA")
-    def logo_w(w): return logo.resize((w,logo.height*w//logo.width),Image.LANCZOS)
-    bg=Image.new("RGB",(W,HH),NAVY);dots(bg);lg=logo_w(440);bg.paste(lg,((W-lg.width)//2,90),lg)
-    CB=(70,330,W-70,1540)  # カードの位置
-    def framed(flag_w):
-        f=flag.resize((flag_w,flag.height*flag_w//flag.width),Image.LANCZOS)
-        fr=Image.new("RGBA",(f.width+20,f.height+20),INK+(255,));fr.paste(f,(10,10),f);return fr
-    # 場面1：タイトル
-    s1=bg.copy();card(s1,CB);d=ImageDraw.Draw(s1)
-    ctext(d,W//2,660,X["t1"],font(L,130),INK);ctext(d,W//2,830,X["t2"],font(L,150),RED)
-    ctext(d,W//2,1080,X["sub"],font(L,70,False),GRAY)
-    # 場面2：問題
-    s2=bg.copy();card(s2,CB);d=ImageDraw.Draw(s2);fr=framed(800);s2.paste(fr,((W-fr.width)//2,500),fr)
-    y=500+fr.height+60
-    for i,l in enumerate(X["q"].split("\n")): ctext(d,W//2,y+i*95,l,font(L,80),INK)
-    qy=y+2*95+30
-    # 場面3：答え
-    s3=bg.copy();card(s3,CB);d=ImageDraw.Draw(s3)
-    ctext(d,W//2,380,X["ans"],font(L,56,False),GRAY)
-    fs=130
-    while d.textlength(name,font=font(L,fs))>W-240 and fs>60: fs-=6
-    ctext(d,W//2,450,name,font(L,fs),RED)
-    fr2=framed(300);gl=globe.resize((620,620),Image.LANCZOS)
-    G0=460+fs+40;s3.paste(gl,((W-620)//2,G0),gl);s3.paste(fr2,(W-160-fr2.width,G0+620-fr2.height+10),fr2)
-    my=G0+620+50;mf=font(L,50 if L=="en" else 48,False)
-    for i,l in enumerate(wrap(d,memo,mf,W-260,L)[:4]): ctext(d,W//2,my+i*66,l,mf,INK)
-    # 場面4：案内
-    s4=bg.copy();card(s4,CB);d=ImageDraw.Draw(s4);lb=logo_w(760);s4.paste(lb,((W-lb.width)//2,460),lb)
-    ctext(d,W//2,460+lb.height+90,X["cta1"],font(L,66),INK);ctext(d,W//2,460+lb.height+180,X["cta2"],font(L,66),INK)
-    ctext(d,W//2,460+lb.height+320,X["url"],font("en",110),RED);ctext(d,W//2,460+lb.height+500,X["cta3"],font(L,56,False),GRAY)
-    # 時間割（秒）
-    T1,T2,T3,T4,END=0,1.4,7.4,14.4,18.0
-    make_audio(END,{"q":T2,"a":T3,"c":T4},tmp+"/a.wav")
-    vid=os.path.join(A.out,f"short_{L}_{c['cc']}.mp4")
+    lg_s=logo.resize((400,logo.height*400//logo.width),Image.LANCZOS);lg_b=logo.resize((860,logo.height*860//logo.width),Image.LANCZOS)
+    hook=text_img(X["hook"],fit_font(X["hook"],L,112,W-100),WHITE,glow=RED+(255,))
+    ans=text_img(X["ans"],font(L,70),GOLD,stroke=8)
+    nm=text_img(name,fit_font(name,L,150,W-90,12),WHITE,stroke=12,glow=GOLD+(255,))
+    mf=font(L,54 if L=="en" else 52);mlines=wrap(memo,mf,W-180,L)[:3]
+    memo_im=Image.new("RGBA",(W,80*len(mlines)+40),(0,0,0,0));md=ImageDraw.Draw(memo_im)
+    md.rounded_rectangle((50,0,W-50,memo_im.height),36,fill=CREAM+(245,),outline=INK,width=6)
+    for i,l in enumerate(mlines): md.text((W//2,24+i*80),l,font=mf,fill=INK,anchor="ma")
+    url=text_img(X["url"],font("en",130),GOLD,stroke=12,glow=RED+(255,))
+    cta=text_img(X["cta"],fit_font(X["cta"],L,66,W-120,8),WHITE,stroke=8)
+    nums=[text_img(str(n),font("en",330),WHITE,stroke=16,glow=RED+(255,)) for n in (3,2,1)]
+    bg=Image.new("RGBA",(W,HH),NAVY+(255,));dots(bg)
+    spot=spotlight(W//2,820,520,(70,110,170,140))
+    # 紙吹雪
+    rng=np.random.default_rng(7);CONF=[(W/2,760,rng.uniform(-1,1)*1500,rng.uniform(-2200,-600),rng.choice([0,1,2,3]),rng.uniform(10,22)) for _ in range(90)]
+    CC=[RED,GOLD,CREAM,(90,170,255)]
+    # 声と音
+    def v(t,sp=1.15):
+        s,sr=__import__("tts").say(t,L,sp,A.voice);return resample(s,sr)*1.6
+    import sys;sys.path.insert(0,H)
+    vh=v(X["say_hook"],1.2);va=v(X["say_ans"].format(n=name),1.1);vm=v(memo_say,1.15);vc=v(X["say_cta"],1.2)
+    t_memo=T_ANS+len(va)/SR+0.15
+    parts=[(boom(),T_HOOK),(vh,T_HOOK+0.05),(riser(3.0),T_THINK)]
+    for k in range(3): parts.append((tone(1200,.1,.35,30,True),T_THINK+k))
+    parts+=[(boom(1.0),T_ANS),(sum(tone(f,.7,.2,4) for f in (523,)),T_ANS)]
+    for i,f in enumerate((523,659,784,1047)): parts.append((tone(f,.5,.18,5),T_ANS+.05+i*.07))
+    parts+=[(va,T_ANS+0.1),(vm,t_memo),(boom(.6),T_CTA),(vc,T_CTA+0.05)]
+    save_wav(mix(END,parts),tmp+"/a.wav")
+    vid=os.path.join(A.out,f"short_{A.cat}_{L}_{c['cc']}.mp4")
     ff=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{HH}","-r",str(FPS),"-i","-","-i",tmp+"/a.wav",
         "-c:v","libx264","-preset","veryfast","-pix_fmt","yuv420p","-crf","20","-c:a","aac","-b:a","160k","-shortest",vid],stdin=subprocess.PIPE)
-    def popin(base,t,top=330):
-        p=t/0.35
-        k=(0.75+0.25*ease(p)+0.08*math.sin(math.pi*p)) if p<1 else 1
-        if k==1: return base
-        im=bg.copy();crop=base.crop((0,top,W,HH));cw,ch=int(W*k),int(crop.height*k)
-        sc=crop.resize((cw,ch));im.paste(sc,((W-cw)//2,top-(ch-crop.height)//2));return im
-    n=int(END*FPS)
-    for i in range(n):
-        t=i/FPS
-        if t<T2: im=popin(s1,t-T1)
-        elif t<T3:
-            im=popin(s2,t-T2).copy() if t-T2<0.35 else s2.copy();d=ImageDraw.Draw(im)
-            left=max(0,5-(t-T2-1));num=str(max(1,math.ceil(left))) if t-T2>=1 else "5"
-            bw=W-300;x0=150;d.rounded_rectangle((x0,qy,x0+bw,qy+34),17,fill=(220,212,196))
-            d.rounded_rectangle((x0,qy,x0+int(bw*min(1,left/5)),qy+34),17,fill=RED)
-            d.ellipse((W//2-85,330-85,W//2+85,330+85),fill=RED,outline=INK,width=8)
-            ctext(d,W//2,330,num,font("en",110),CREAM,"mm")
-        elif t<T4: im=popin(s3,t-T3)
-        else: im=popin(s4,t-T4)
-        ff.stdin.write(im.convert("RGB").tobytes())
+    for i in range(int(END*FPS)):
+        t=i/FPS;im=bg.copy();sx=sy=0;flash=0
+        def shake(t0,amp=28,dur=.35):
+            k=max(0,1-(t-t0)/dur) if t>=t0 else 0;return (amp*k*math.sin(t*90),amp*k*math.cos(t*73))
+        if t<T_ANS:
+            im.alpha_composite(rays(W//2,820,rot=t*.4));im.alpha_composite(spot)
+            sx,sy=shake(T_HOOK);a,b=shake(T_THINK,14,.2);sx+=a;sy+=b
+            k=1.35-0.35*ease(t/0.25) if t<0.25 else 1+0.015*math.sin(t*8)
+            pulse=0.6+0.4*math.sin(t*10);paste_c(im,fglow,W//2+sx,820+sy,k,pulse)
+            paste_c(im,flag,W//2+sx,820+sy,k)
+            paste_c(im,hook,W//2,380,back((t-0.1)/0.35))
+            if t>=T_THINK:
+                n=min(2,int(t-T_THINK));tt=(t-T_THINK)-n
+                paste_c(im,nums[n],W//2,1390,1.6-0.6*ease(tt/0.2),1-max(0,(tt-0.75)/0.25))
+                bw=W-260;y=1600;d=ImageDraw.Draw(im);left=1-(t-T_THINK)/3
+                d.rounded_rectangle((130,y,130+bw,y+30),15,fill=(14,22,36,255))
+                d.rounded_rectangle((130,y,130+max(30,int(bw*left)),y+30),15,fill=RED if left<.34 else GOLD)
+            if t<0.08: flash=1-t/0.08
+        elif t<T_CTA:
+            tt=t-T_ANS;im.alpha_composite(rays(W//2,980,36,(255,204,64,38),rot=t*.6));im.alpha_composite(spotlight(W//2,980,560,(255,204,64,70)))
+            sx,sy=shake(T_ANS,34,.4)
+            gi=min(13,int(tt/0.9*13));paste_c(im,globes[gi],W//2+sx,930+sy,0.55+0.32*ease(tt/0.5))
+            paste_c(im,flag,W-210+sx,1230+sy,0.3*back((tt-0.3)/0.3))
+            paste_c(im,ans,W//2,300,back(tt/0.25));paste_c(im,nm,W//2+sx*.5,440+sy*.5,back((tt-0.05)/0.3))
+            if t>=t_memo-0.1: paste_c(im,memo_im,W//2,1440,back((t-t_memo+0.1)/0.3))
+            for (x0,y0,vx,vy,ci,s) in CONF:
+                ct=tt;x=x0+vx*ct;y=y0+vy*ct+1800*ct*ct
+                if 0<y<HH: ImageDraw.Draw(im).rectangle((x,y,x+s,y+s*0.6),fill=CC[ci]+(255,))
+            if tt<0.12: flash=1-tt/0.12
+        else:
+            tt=t-T_CTA;im.alpha_composite(rays(W//2,900,rot=t*.4));im.alpha_composite(spot)
+            paste_c(im,lg_b,W//2,700,back(tt/0.3));paste_c(im,url,W//2,1040,back((tt-0.1)/0.3)*(1+0.04*math.sin(tt*12)))
+            paste_c(im,cta,W//2,1220,back((tt-0.25)/0.3))
+            if tt<0.08: flash=(1-tt/0.08)*.7
+        if t<T_CTA: paste_c(im,lg_s,W//2,110)
+        rgb=im.convert("RGB")
+        if flash>0: rgb=Image.blend(rgb,Image.new("RGB",(W,HH),WHITE),min(1,flash)*.8)
+        ff.stdin.write(rgb.tobytes())
     ff.stdin.close();ff.wait()
-    # 投稿用の文
     if L=="en":
         title="Guess the country from its flag! 🌍 #shorts"
-        desc=f"Can you guess it in 5 seconds? Answer in the video!\nPractice flags, license plates, signs & more for GeoGuessr 👉 https://geostudy.app\n\n#geoguessr #geography #flags #flagquiz #quiz #shorts"
+        desc="Can you get it in 3 seconds? 🔥\nPractice flags, license plates, signs & more for GeoGuessr 👉 https://geostudy.app\n\n#geoguessr #geography #flags #flagquiz #quiz #shorts"
     else:
-        title="この国旗、どこの国？5秒で当てて！🌍 #shorts"
-        desc=f"答えは動画の中で！\nジオゲッサーの練習ができる無料クイズ 👉 https://geostudy.app\n\n#ジオゲッサー #geoguessr #国旗 #国旗クイズ #地理 #クイズ #shorts"
-    meta={"video":vid,"lang":L,"cc":c["cc"],"answer":name,"title":title,"description":desc}
+        title="この国旗、どこの国？3秒で当てて！🌍 #shorts"
+        desc="3秒で分かる？🔥\nジオゲッサーの練習ができる無料クイズ 👉 https://geostudy.app\n\n#ジオゲッサー #geoguessr #国旗 #国旗クイズ #地理 #クイズ #shorts"
+    meta={"video":vid,"cat":A.cat,"lang":L,"cc":c["cc"],"answer":name,"title":title,"description":desc}
     json.dump(meta,open(vid.replace(".mp4",".json"),"w"),ensure_ascii=False,indent=1)
-    used[L].append(c["cc"]);json.dump(used,open(used_p,"w"))
+    ul.append(c["cc"]);json.dump(used,open(up,"w"))
     shutil.rmtree(tmp);print(json.dumps(meta,ensure_ascii=False))
 if __name__=="__main__": main()

@@ -21,4 +21,4 @@ for(const f of fc.features){if(f===tgt)continue;const d=p(f);if(d)s+=`<path d="$
 if(tgt){const d=p(tgt);if(d)s+=`<path d="${d}" fill="${RED}" stroke="${LINE}" stroke-width="2"/>`;
   const [x,y]=proj(cen);const k=1.6;  // ピン
   s+=`<g transform="translate(${x},${y}) scale(${k})"><path d="M0 0 C -6 -14 -18 -20 -18 -34 A18 18 0 1 1 18 -34 C 18 -20 6 -14 0 0Z" fill="${RED}" stroke="${LINE}" stroke-width="3"/><circle cx="0" cy="-34" r="7" fill="#fff"/></g>`}
-s+=`</g></svg>`;fs.writeFileSync(out,s);console.log(tgt?"ok":"notfound");
+s+=`</g></svg>`;fs.writeFileSync(out,s);console.log(tgt?String(d3.geoArea(tgt)):"0");
