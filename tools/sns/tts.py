@@ -2,7 +2,7 @@
 import os, subprocess, numpy as np
 H=os.path.dirname(os.path.abspath(__file__));MD=os.path.join(H,"models")
 URL="https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
-VOICE={"en":"am_michael","ja":"jm_kumo"}
+VOICE={"en":"am_fenrir","ja":"jf_alpha"}
 _k=None;_g=None
 def _get():
     global _k

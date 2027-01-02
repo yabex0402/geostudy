@@ -12,10 +12,12 @@ FJA="/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 def font(lang,sz):
     if lang=="ja": return ImageFont.truetype(FJA,sz,index=0)
     return ImageFont.truetype(FEN if os.path.exists(FEN) else "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf",sz)
+REG={"en":{"eu":"Europe","as":"Asia","af":"Africa","na":"North America","sa":"South America","oc":"Oceania"},"ja":{"eu":"ヨーロッパ","as":"アジア","af":"アフリカ","na":"北アメリカ","sa":"南アメリカ","oc":"オセアニア"}}
 NAMEFIX={"Hong Kong SAR China":"Hong Kong","Macao SAR China":"Macau","Palestinian Territories":"Palestine"}
-TXT={"en":{"hook":"GUESS THE COUNTRY!","ans":"IT'S","url":"geostudy.app","cta":"Practice 130+ countries FREE","say_hook":"Guess the country!","say_ans":"It's {n}!","say_cta":"Practice free at geo study dot app!"},
-     "ja":{"hook":"この国旗、どこの国？","ans":"正解は","url":"geostudy.app","cta":"130か国以上を無料で練習！","say_hook":"この国旗、どこの国？","say_ans":"正解は、{n}！","say_cta":"ジオスタディで、無料で練習しよう！"}}
-T_HOOK,T_THINK,T_ANS,T_CTA,END=0.0,0.9,3.9,7.9,10.0
+TXT={"en":{"hook":"GUESS THE COUNTRY!","ans":"IT'S","url":"geostudy.app","cta":"Practice 130+ countries FREE","say_hook":"Guess the country!","say_ans":"It's {n}, in {r}!","say_cta":"Practice free at geo study dot app!"},
+     "ja":{"hook":"この国旗、どこの国？","ans":"正解は","url":"geostudy.app","cta":"130か国以上を無料で練習！","say_hook":"この国旗、どこの国？","say_ans":"{r}にある、{n}が正解！","say_cta":"ジオスタディで、無料で練習しよう！"}}
+T_HOOK,T_THINK,T_ANS,T_CTA,END=0.0,0.9,3.9,9.4,12.9
+ZOOM=1.3  # 地球儀ズームの秒数
 def ease(t): t=max(0,min(1,t));return 1-(1-t)**3
 def back(t): t=max(0,min(1,t));c=1.9;return 1+(c+1)*(t-1)**3+c*(t-1)**2
 def dots(im,step=44):
@@ -37,12 +39,27 @@ def fit_font(t,lang,sz,maxw,stroke=10):
         if b[2]-b[0]<=maxw: return f
         sz-=4
     return font(lang,sz)
+_bp=None
 def wrap(t,f,maxw,lang):
+    """改行：日本語は文節ごと（BudouX）、英語は単語ごと。「 や " の前は、行の半分を過ぎていたら改行"""
+    global _bp
     d=ImageDraw.Draw(Image.new("L",(1,1)));lines=[];cur=""
-    for u in (list(t) if lang=="ja" else t.split(" ")):
-        nxt=(cur+u) if lang=="ja" else (cur+" "+u if cur else u)
-        if d.textlength(nxt,font=f)<=maxw: cur=nxt
-        else: lines.append(cur);cur=u
+    if lang=="ja":
+        if _bp is None:
+            import budoux;_bp=budoux.load_default_japanese_parser()
+        units=_bp.parse(t);j=""
+    else: units=t.split(" ");j=" "
+    for u in units:
+        nxt=cur+(j if cur else "")+u
+        q=u[:1] in "「\"" and cur and d.textlength(cur,font=f)>maxw*0.45
+        if d.textlength(nxt,font=f)<=maxw and not q: cur=nxt
+        else:
+            if cur: lines.append(cur)
+            cur=u
+            while d.textlength(cur,font=f)>maxw:   # 1つが長すぎるときだけ文字で切る
+                k=len(cur)
+                while k>1 and d.textlength(cur[:k],font=f)>maxw: k-=1
+                lines.append(cur[:k]);cur=cur[k:]
     if cur: lines.append(cur)
     return lines
 def paste_c(im,src,cx,cy,k=1.0,alpha=1.0):
@@ -69,6 +86,14 @@ def tone(f,dur,vol=.3,dec=8,sq=False):
 def boom(vol=.9):
     t=np.arange(int(SR*.7))/SR;f=120*np.exp(-t*6)+40
     return np.sin(2*np.pi*np.cumsum(f)/SR)*env(len(t),5)*vol+np.random.randn(len(t))*env(len(t),30)*.25
+def deng(vol=.5):
+    """正解の「デン！」（和音を強くたたく音）"""
+    t=np.arange(int(SR*.9))/SR;s=np.zeros(len(t))
+    for f in (130.8,196,261.6,329.6,392,523.3):
+        ph=(t*f)%1;s+=(2*ph-1)*.35+np.sin(2*np.pi*f*t)*.4
+    s=np.tanh(s*1.5)*env(len(t),3.2)*vol
+    b=boom(.8);s[:len(b)]+=b
+    return s
 def riser(dur,vol=.25):
     t=np.arange(int(SR*dur))/SR;f=200+600*(t/dur)**2
     return (np.sin(2*np.pi*np.cumsum(f)/SR)*.5+np.random.randn(len(t))*.25)*(t/dur)**1.5*vol
@@ -110,7 +135,7 @@ def main():
     r=subprocess.run(["node",os.path.join(H,"globe.js"),c["mid"],tmp+"/a.svg","1"],check=True,capture_output=True,text=True)
     area=float(r.stdout.strip() or 0) or 0.01
     zmax=max(1.3,min(8.0,0.7/math.sqrt(area)))   # 国の大きさに合わせて、地球全体から国までズーム
-    ZS=[zmax**ease(i/13) for i in range(14)];globes=[]
+    NZ=int(ZOOM*FPS)+1;ZS=[zmax**ease(i/(NZ-1)) for i in range(NZ)];globes=[]
     for i,z in enumerate(ZS):
         subprocess.run(["node",os.path.join(H,"globe.js"),c["mid"],f"{tmp}/g{i}.svg",f"{z:.3f}"],check=True,capture_output=True)
         subprocess.run(["rsvg-convert","-w","880",f"{tmp}/g{i}.svg","-o",f"{tmp}/g{i}.png"],check=True)
@@ -120,10 +145,19 @@ def main():
     hook=text_img(X["hook"],fit_font(X["hook"],L,112,W-100),WHITE,glow=RED+(255,))
     ans=text_img(X["ans"],font(L,70),GOLD,stroke=8)
     nm=text_img(name,fit_font(name,L,150,W-90,12),WHITE,stroke=12,glow=GOLD+(255,))
-    mf=font(L,54 if L=="en" else 52);mlines=wrap(memo,mf,W-180,L)[:3]
-    memo_im=Image.new("RGBA",(W,80*len(mlines)+40),(0,0,0,0));md=ImageDraw.Draw(memo_im)
+    rg_txt=("📍 " if False else "")+REG[L][c["reg"]]
+    chip=text_img(rg_txt,font(L,56),CREAM,stroke=8)
+    # 覚え方：説明と合言葉（「」の部分）は行を分ける。3行に収まるまで文字を小さくする
+    mm=re.match(r"(.*?)\s*([「\"].*)$",memo);segs=[s for s in ((mm.group(1),mm.group(2)) if mm else (memo,)) if s]
+    sz=54
+    while True:
+        mf=font(L,sz);mlines=[l for s in segs for l in wrap(s,mf,W-180,L)]
+        if len(mlines)<=3 or sz<=38: break
+        sz-=3
+    mlines=mlines[:3]
+    LH=int(sz*1.45);memo_im=Image.new("RGBA",(W,LH*len(mlines)+40),(0,0,0,0));md=ImageDraw.Draw(memo_im)
     md.rounded_rectangle((50,0,W-50,memo_im.height),36,fill=CREAM+(245,),outline=INK,width=6)
-    for i,l in enumerate(mlines): md.text((W//2,24+i*80),l,font=mf,fill=INK,anchor="ma")
+    for i,l in enumerate(mlines): md.text((W//2,22+i*LH),l,font=mf,fill=INK,anchor="ma")
     url=text_img(X["url"],font("en",130),GOLD,stroke=12,glow=RED+(255,))
     cta=text_img(X["cta"],fit_font(X["cta"],L,66,W-120,8),WHITE,stroke=8)
     nums=[text_img(str(n),font("en",330),WHITE,stroke=16,glow=RED+(255,)) for n in (3,2,1)]
@@ -136,13 +170,13 @@ def main():
     def v(t,sp=1.15):
         s,sr=__import__("tts").say(t,L,sp,A.voice);return resample(s,sr)*1.6
     import sys;sys.path.insert(0,H)
-    vh=v(X["say_hook"],1.2);va=v(X["say_ans"].format(n=name),1.1);vm=v(memo_say,1.15);vc=v(X["say_cta"],1.2)
-    t_memo=T_ANS+len(va)/SR+0.15
+    vh=v(X["say_hook"],1.2);rg=REG[L][c["reg"]];va=v(X["say_ans"].format(n=name,r=rg),1.05);vm=v(memo_say,1.15);vc=v(X["say_cta"],1.2)
+    t_memo=max(T_ANS+2.2,T_ANS+0.4+len(va)/SR+0.3)
     parts=[(boom(),T_HOOK),(vh,T_HOOK+0.05),(riser(3.0),T_THINK)]
     for k in range(3): parts.append((tone(1200,.1,.35,30,True),T_THINK+k))
-    parts+=[(boom(1.0),T_ANS),(sum(tone(f,.7,.2,4) for f in (523,)),T_ANS)]
+    parts+=[(deng(),T_ANS)]
     for i,f in enumerate((523,659,784,1047)): parts.append((tone(f,.5,.18,5),T_ANS+.05+i*.07))
-    parts+=[(va,T_ANS+0.1),(vm,t_memo),(boom(.6),T_CTA),(vc,T_CTA+0.05)]
+    parts+=[(va,T_ANS+0.4),(vm,t_memo),(boom(.6),T_CTA),(vc,T_CTA+0.05)]
     save_wav(mix(END,parts),tmp+"/a.wav")
     vid=os.path.join(A.out,f"short_{A.cat}_{L}_{c['cc']}.mp4")
     ff=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{HH}","-r",str(FPS),"-i","-","-i",tmp+"/a.wav",
@@ -168,9 +202,9 @@ def main():
         elif t<T_CTA:
             tt=t-T_ANS;im.alpha_composite(rays(W//2,980,36,(255,204,64,38),rot=t*.6));im.alpha_composite(spotlight(W//2,980,560,(255,204,64,70)))
             sx,sy=shake(T_ANS,34,.4)
-            gi=min(13,int(tt/0.9*13));paste_c(im,globes[gi],W//2+sx,930+sy,0.55+0.32*ease(tt/0.5))
+            gi=min(NZ-1,int(tt*FPS));paste_c(im,globes[gi],W//2+sx,960+sy,0.55+0.3*ease(tt/0.5))
             paste_c(im,flag,W-210+sx,1230+sy,0.3*back((tt-0.3)/0.3))
-            paste_c(im,ans,W//2,300,back(tt/0.25));paste_c(im,nm,W//2+sx*.5,440+sy*.5,back((tt-0.05)/0.3))
+            paste_c(im,ans,W//2,290,back(tt/0.25));paste_c(im,nm,W//2+sx*.5,420+sy*.5,back((tt-0.05)/0.3));paste_c(im,chip,W//2,555,back((tt-0.4)/0.3))
             if t>=t_memo-0.1: paste_c(im,memo_im,W//2,1440,back((t-t_memo+0.1)/0.3))
             for (x0,y0,vx,vy,ci,s) in CONF:
                 ct=tt;x=x0+vx*ct;y=y0+vy*ct+1800*ct*ct
