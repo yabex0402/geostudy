@@ -149,10 +149,10 @@ def main():
     chip=text_img(rg_txt,font(L,56),CREAM,stroke=8)
     # 覚え方：説明と合言葉（「」の部分）は行を分ける。3行に収まるまで文字を小さくする
     mm=re.match(r"(.*?)\s*([「\"].*)$",memo);segs=[s for s in ((mm.group(1),mm.group(2)) if mm else (memo,)) if s]
-    sz=54
+    sz=46
     while True:
         mf=font(L,sz);mlines=[l for s in segs for l in wrap(s,mf,W-180,L)]
-        if len(mlines)<=3 or sz<=38: break
+        if len(mlines)<=3 or sz<=34: break
         sz-=3
     mlines=mlines[:3]
     LH=int(sz*1.45);memo_im=Image.new("RGBA",(W,LH*len(mlines)+40),(0,0,0,0));md=ImageDraw.Draw(memo_im)
@@ -172,6 +172,8 @@ def main():
     import sys;sys.path.insert(0,H)
     vh=v(X["say_hook"],1.2);rg=REG[L][c["reg"]];va=v(X["say_ans"].format(n=name,r=rg),1.05);vm=v(memo_say,1.15);vc=v(X["say_cta"],1.2)
     t_memo=max(T_ANS+2.2,T_ANS+0.4+len(va)/SR+0.3)
+    global T_CTA,END
+    T_CTA=max(T_CTA,t_memo+len(vm)/SR+0.5);END=T_CTA+3.5   # 説明の読み上げが終わってから案内へ
     parts=[(boom(),T_HOOK),(vh,T_HOOK+0.05),(riser(3.0),T_THINK)]
     for k in range(3): parts.append((tone(1200,.1,.35,30,True),T_THINK+k))
     parts+=[(deng(),T_ANS)]
